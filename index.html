@@ -174,6 +174,7 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 .src{margin:12px 0 0}details.gl{margin:6px 0 0}details.gl summary{cursor:pointer;list-style:none}details.gl summary::-webkit-details-marker{display:none}details.gl summary span{color:#86651c;text-decoration:underline}details.gl[open] summary span{display:none}
 .mt .disp.P{color:#4f6a1f;font-weight:500;flex-basis:100%;margin-top:3px}
 .item .alg{margin-top:3px}
+#pDesc .dl{display:block;padding:7px 0;border-bottom:1px dotted #cfd8b8}#pDesc .dl:last-child{border:0}#pDesc .dl b{color:#4f6a1f}
 </style>
 </head>
 <body>
@@ -390,6 +391,8 @@ hasPh=!!thumbSrc(x);photo(fk(x));
 $("pCat").textContent=x.cat;
 $("pName").textContent=nm(x);
 const jn=x.d?(/[.!?]$/.test(x.d)?" ":". "):"";$("pDesc").textContent=(x.d||"")+(x.si===1&&DISP[x.n]?jn+dispTxt(x.n)+".":x.si>=2?jn+"Encomende até 24h antes. Pagamento antecipado.":"");
+// Descrição longa: uma informação por linha (17/12/2026)
+{const t=$("pDesc").textContent,L=t.split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/).reduce((r,l)=>(r.length&&r[r.length-1]==="À pronta entrega."?r[r.length-1]+=" "+l:r.push(l),r),[]);if(t.length>110&&L.length>1)$("pDesc").innerHTML=L.map(l=>{const i=l.indexOf(": ");return'<span class="dl">'+(i>0&&i<14?"<b>"+e(l.slice(0,i+1))+"</b>"+e(l.slice(i+1)):e(l))+"</span>"}).join("")}
 const al=alerg(x);$("pAl").hidden=!al;$("pAl").textContent=al?"Alergia: "+al.map(a=>a[0]+(a[1]?" ("+a[1]+")":"")).join(" e "):"";
 $("pNote").hidden=!x.f;$("pNote").textContent=x.f?"A conferir: "+x.f:"";
 let opts=x.o;
