@@ -404,7 +404,7 @@ const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e
 let sab="",opc=null;
 const wa=()=>{const q=x.p==="consulte"||x.n==="Bolos artísticos";$("pWa").hidden=x.si<1;$("pAviso").hidden=x.si<1;$("pAviso").textContent=q&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido e retirada na Unidade Gentil. A mensagem já vai com o produto e o tamanho: complete com o dia em que quer buscar e aguarde a confirmação.";$("pWa").textContent=q?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
 const t=[sab,opc&&!q&&(x.o||opts.length>1)?opc[0]:""].filter(Boolean).join(", "),p=opc?opc[1]:x.p;
-$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(q?"Olá! Gostaria de um orçamento: "+nm(x)+"\nData: \nNúmero de pessoas: "+(x.n==="Bolos artísticos"?"\nCobertura (chantininho ou glacê real): \nMassa: \nRecheio: \nTema da decoração: ":""):"Olá! Gostaria de pedir:\n• "+nm(x)+(t?" ("+t+")":"")+" - R$ "+p+"\nOutros itens: \n"+(x.si===1?"Data de retirada na Gentil: ":"Data: "))};
+$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(q?"Olá! Gostaria de um orçamento: "+nm(x):"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x))};
 showList(x.L);
 $("pOptT").textContent=x.si===2?"Escolha a opção":"Escolha o tamanho ou a opção";
 $("pFlT").textContent=x.si===2?"Escolha a opção":x.n==="Bolos artísticos"?"Escolha o tipo":"Escolha o sabor";
