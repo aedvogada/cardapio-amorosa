@@ -100,6 +100,8 @@ footer{font-size:14px;color:var(--soft);text-align:center;padding:20px 16px 40px
 .disp.E{background:var(--goldbg)}
 .gal{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}.sl{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always}.gal img{display:block;margin:0 auto;width:100%;height:auto;object-fit:cover}
 #pPh{position:relative}.galn{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:42px;height:42px;border-radius:50%;border:1px solid #d8d4c4;background:rgba(250,248,242,.92);color:#2a2a22;font-size:28px;line-height:1;padding:0 0 3px;cursor:pointer;display:none;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.2)}.gnav:hover{background:#fff}.gp{left:10px}.gx{right:10px}.gnav:disabled{opacity:0;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.gnav{display:grid}.gsw{display:none}}
 .aviso{margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}.inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:2px solid var(--gold);border-radius:12px;background:var(--card2);font-weight:800;cursor:pointer}.inteira[hidden],.aviso[hidden]{display:none}
 .plist{margin:0 0 14px;padding-left:1.2em;columns:2 200px;column-gap:24px}.plist li{padding:2px 0;break-inside:avoid}
 .pwa{display:block;text-align:center;margin-top:16px;padding:14px;font-size:16px;border-radius:12px}.pwa[hidden]{display:none}
@@ -174,6 +176,7 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 .src{margin:12px 0 0}details.gl{margin:6px 0 0}details.gl summary{cursor:pointer;list-style:none}details.gl summary::-webkit-details-marker{display:none}details.gl summary span{color:#86651c;text-decoration:underline}details.gl[open] summary span{display:none}
 .mt .disp.P{color:#4f6a1f;font-weight:500;flex-basis:100%;margin-top:3px}
 .item .alg{margin-top:3px}
+#pDesc .dl{display:block;padding:7px 0;border-bottom:1px dotted #cfd8b8}#pDesc .dl:last-child{border:0}#pDesc .dl b{color:#4f6a1f}
 </style>
 </head>
 <body>
@@ -200,10 +203,10 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 <h2>Unidades e contatos</h2>
 <div class="units">
 <div class="u"><h3>Unidade Gentil</h3><p>Av. Gentil Bittencourt, 2113, São Brás, Belém (PA)</p><p>Seg. a sáb. 8h às 20h</p><p>Dom. e feriados 9h às 18h</p><p>(91) 3249-6670 · (91) 3229-0107</p><p>WhatsApp (91) 98418-1505</p><a class="wa" href="https://wa.me/5591984181505" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-<div class="u"><h3>Unidade Pátio Belém</h3><p>Tv. Padre Eutíquio, 1078, Batista Campos, Belém (PA), 66023-710</p><p>Seg. a sáb. 10h às 21h30</p><p>Dom. e feriados 12h às 20h30</p><p>patiobelem@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0200</p><a class="wa" href="https://wa.me/5591989150200" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<div class="u"><h3>Unidade Pátio Belém</h3><p>Tv. Padre Eutíquio, 1078, Batista Campos, Belém (PA), 66023-710</p><p>Seg. a sáb. 10h às 21h30</p><p>Dom. e feriados 12h às 20h30</p><p>patiobelem@doceriaamorosa.com</p></div>
 <div class="u"><h3>Unidade Boaventura</h3><p>R. Boaventura da Silva, 341, Reduto, Belém (PA), 66053-050</p><p>Seg. a sáb. 9h às 21h</p><p>Dom. e feriados 10h às 19h</p><p>boaventura@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0275</p><a class="wa" href="https://wa.me/5591989150275" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
 </div>
-<p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada na Gentil.</p>
+<p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada ou entrega.</p>
 </div></section>
 <footer>Doceria Amorosa · Belém (PA) · Preços de 12/12/2026, sujeitos a alteração.<br>Nossos doces, salgados e pães contêm glúten e lactose.</footer>
 
@@ -377,7 +380,13 @@ let hasPh=false;
 // A altura do quadro acompanha a foto que está na tela, inclusive enquanto desliza
 const fit=()=>{const g=document.querySelector("#pPh .gal");if(!g)return;const H=[...g.children].map(c=>c.offsetHeight),p=Math.max(0,Math.min(H.length-1,g.scrollLeft/(g.clientWidth||1))),i=Math.floor(p),b=H[i+1]??H[i];g.style.height=H[i]+(b-H[i])*(p-i)+"px"};
 addEventListener("resize",fit);$("pPh").addEventListener("load",ev=>{const i=ev.target;if(i.naturalWidth>i.naturalHeight)i.style.aspectRatio="auto";fit()},true);$("pPh").addEventListener("scroll",fit,true);
-const photo=key=>{const L=[].concat(FOTOS[key]||FOTOS[key.split("|")[0]]||[]);$("panel").classList.toggle("np",!L.length);$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<span class="galn">${L.length} fotos · deslize</span>`:""}`:cake};
+// Setas da galeria (computador) e teclado
+const gal=()=>document.querySelector("#pPh .gal");
+const gIdx=g=>Math.round(g.scrollLeft/(g.clientWidth||1));
+const gUpd=()=>{const g=gal();if(!g)return;const n=g.children.length,i=Math.max(0,Math.min(n-1,gIdx(g))),c=document.querySelector("#pPh .gi");if(c)c.textContent=i+1;const p=document.querySelector("#pPh .gp"),x=document.querySelector("#pPh .gx");if(p)p.disabled=i<=0;if(x)x.disabled=i>=n-1};
+const gStep=d=>{const g=gal();if(!g||g.children.length<2)return;const j=Math.max(0,Math.min(g.children.length-1,gIdx(g)+d));g.scrollTo({left:j*g.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+$("pPh").addEventListener("scroll",gUpd,true);$("pPh").addEventListener("click",ev=>{const b=ev.target.closest(".gnav");if(b)gStep(b.classList.contains("gp")?-1:1)});
+const photo=key=>{const L=[].concat(FOTOS[key]||FOTOS[key.split("|")[0]]||[]);$("panel").classList.toggle("np",!L.length);$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<button type="button" class="gnav gp" aria-label="Foto anterior">‹</button><button type="button" class="gnav gx" aria-label="Próxima foto">›</button><span class="galn"><span class="gi">1</span> de ${L.length}<span class="gsw"> · deslize</span></span>`:""}`:cake;gUpd()};
 // Fatia (aba Comer na loja) -> produto inteiro (aba Levar ou encomendar)
 const INTEIRA={"Tortas (fatia)/Nega Maluca":"Torta Nega Maluca","Casadinho":"Torta Casadinho","Tortas (fatia)/Cupuaçu":"Torta Cupuaçu","Morango (pão de ló)":"Torta Morango","Tropical":"Torta Tropical","Morango (casquinha)":"Tortas de casquinha (25 cm)/Morango","Casquinha de cupuaçu":"Cupuaçu com queijo cuia","Casquinha de maracujá":"Maracujá com chocolate","Casquinha de limão":"Tortas de casquinha (25 cm)/Limão","Do Chef":"Torta Chef","Encantos do Pará":"Torta Encantos do Pará","Prestígio":"Torta Prestígio","Floresta Negra":"Torta Floresta Negra","Tortas (fatia)/Chantyfé":"Torta Chantifé","Bacuri":"Torta Bacuri","Castanha":"Torta Castanha","Negão":"Bolo Negão","Mestiço":"Bolo Mestiço","Goiabada com queijo cuia":"Bolo de Goiaba","Bolos (fatia)/Queijo":"Bolo de Queijo","Pão de Rosas (fatia)":[["Pão de Rosas (pacote)","Quer o pacote?"],["Pão de Rosas redondo","Quer o pão redondo?"]]};
 const inteiras=x=>{const a=x.si===0&&(INTEIRA[x.cat+"/"+x.n]||INTEIRA[x.n]);if(!a)return[];return(typeof a==="string"?[[a]]:a).map(([n,lb])=>({lb,it:all.find(y=>y.si===1&&(y.n===(REN[n]||n)||y.cat+"/"+y.n===n))})).filter(r=>r.it)};
@@ -390,6 +399,8 @@ hasPh=!!thumbSrc(x);photo(fk(x));
 $("pCat").textContent=x.cat;
 $("pName").textContent=nm(x);
 const jn=x.d?(/[.!?]$/.test(x.d)?" ":". "):"";$("pDesc").textContent=(x.d||"")+(x.si===1&&DISP[x.n]?jn+dispTxt(x.n)+".":x.si>=2?jn+"Encomende até 24h antes. Pagamento antecipado.":"");
+// Descrição longa: uma informação por linha (17/12/2026)
+{const t=$("pDesc").textContent,L=t.split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/).reduce((r,l)=>(r.length&&r[r.length-1]==="À pronta entrega."?r[r.length-1]+=" "+l:r.push(l),r),[]);if(t.length>110&&L.length>1)$("pDesc").innerHTML=L.map(l=>{const i=l.indexOf(": ");return'<span class="dl">'+(i>0&&i<14?"<b>"+e(l.slice(0,i+1))+"</b>"+e(l.slice(i+1)):e(l))+"</span>"}).join("")}
 const al=alerg(x);$("pAl").hidden=!al;$("pAl").textContent=al?"Alergia: "+al.map(a=>a[0]+(a[1]?" ("+a[1]+")":"")).join(" e "):"";
 $("pNote").hidden=!x.f;$("pNote").textContent=x.f?"A conferir: "+x.f:"";
 let opts=x.o;
@@ -399,9 +410,9 @@ if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio
 $("pOpts").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
 const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e(t)}</li>`).join(""):""};
 let sab="",opc=null;
-const wa=()=>{const q=x.p==="consulte"||x.n==="Bolos artísticos";$("pWa").hidden=x.si<1;$("pAviso").hidden=x.si<1;$("pAviso").textContent=q&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido e retirada na Unidade Gentil. A mensagem já vai com o produto e o tamanho: complete com o dia em que quer buscar e aguarde a confirmação.";$("pWa").textContent=q?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
+const wa=()=>{const q=x.p==="consulte"||x.n==="Bolos artísticos";$("pWa").hidden=x.si<1;$("pAviso").hidden=x.si<1;$("pAviso").textContent=q&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço). A loja confirma horário e taxa.";$("pWa").textContent=q?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
 const t=[sab,opc&&!q&&(x.o||opts.length>1)?opc[0]:""].filter(Boolean).join(", "),p=opc?opc[1]:x.p;
-$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(q?"Olá! Gostaria de um orçamento: "+nm(x)+"\nData: \nNúmero de pessoas: "+(x.n==="Bolos artísticos"?"\nCobertura (chantininho ou glacê real): \nMassa: \nRecheio: \nTema da decoração: ":""):"Olá! Gostaria de pedir:\n• "+nm(x)+(t?" ("+t+")":"")+" - R$ "+p+"\nOutros itens: \n"+(x.si===1?"Data de retirada na Gentil: ":"Data: "))};
+$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(q?"Olá! Gostaria de um orçamento: "+nm(x):"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x))};
 showList(x.L);
 $("pOptT").textContent=x.si===2?"Escolha a opção":"Escolha o tamanho ou a opção";
 $("pFlT").textContent=x.si===2?"Escolha a opção":x.n==="Bolos artísticos"?"Escolha o tipo":"Escolha o sabor";
@@ -425,7 +436,7 @@ $("q").addEventListener("input",render);
 $("list").addEventListener("click",ev=>{const b=ev.target.closest("[data-tab]");if(b){ev.stopPropagation();$("tab"+b.dataset.tab).click()}},true);
 $("x").addEventListener("click",close);$("ok").addEventListener("click",close);
 $("sheet").addEventListener("click",ev=>{if(ev.target===$("sheet"))close()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)close()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)close();if((ev.key==="ArrowLeft"||ev.key==="ArrowRight")&&!$("sheet").hidden&&!/INPUT|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();gStep(ev.key==="ArrowLeft"?-1:1)}});
 $("infoBtn").addEventListener("click",()=>$("unidades").scrollIntoView({behavior:"smooth"}));
 {const hi=S.findIndex(s=>s.id===location.hash.slice(1));if(hi>=0)tab=hi;}
 renderTabs();render();
