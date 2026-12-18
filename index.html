@@ -100,6 +100,8 @@ footer{font-size:14px;color:var(--soft);text-align:center;padding:20px 16px 40px
 .disp.E{background:var(--goldbg)}
 .gal{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}.sl{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always}.gal img{display:block;margin:0 auto;width:100%;height:auto;object-fit:cover}
 #pPh{position:relative}.galn{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:42px;height:42px;border-radius:50%;border:1px solid #d8d4c4;background:rgba(250,248,242,.92);color:#2a2a22;font-size:28px;line-height:1;padding:0 0 3px;cursor:pointer;display:none;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.2)}.gnav:hover{background:#fff}.gp{left:10px}.gx{right:10px}.gnav:disabled{opacity:0;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.gnav{display:grid}.gsw{display:none}}
 .aviso{margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}.inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:2px solid var(--gold);border-radius:12px;background:var(--card2);font-weight:800;cursor:pointer}.inteira[hidden],.aviso[hidden]{display:none}
 .plist{margin:0 0 14px;padding-left:1.2em;columns:2 200px;column-gap:24px}.plist li{padding:2px 0;break-inside:avoid}
 .pwa{display:block;text-align:center;margin-top:16px;padding:14px;font-size:16px;border-radius:12px}.pwa[hidden]{display:none}
@@ -378,7 +380,13 @@ let hasPh=false;
 // A altura do quadro acompanha a foto que está na tela, inclusive enquanto desliza
 const fit=()=>{const g=document.querySelector("#pPh .gal");if(!g)return;const H=[...g.children].map(c=>c.offsetHeight),p=Math.max(0,Math.min(H.length-1,g.scrollLeft/(g.clientWidth||1))),i=Math.floor(p),b=H[i+1]??H[i];g.style.height=H[i]+(b-H[i])*(p-i)+"px"};
 addEventListener("resize",fit);$("pPh").addEventListener("load",ev=>{const i=ev.target;if(i.naturalWidth>i.naturalHeight)i.style.aspectRatio="auto";fit()},true);$("pPh").addEventListener("scroll",fit,true);
-const photo=key=>{const L=[].concat(FOTOS[key]||FOTOS[key.split("|")[0]]||[]);$("panel").classList.toggle("np",!L.length);$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<span class="galn">${L.length} fotos · deslize</span>`:""}`:cake};
+// Setas da galeria (computador) e teclado
+const gal=()=>document.querySelector("#pPh .gal");
+const gIdx=g=>Math.round(g.scrollLeft/(g.clientWidth||1));
+const gUpd=()=>{const g=gal();if(!g)return;const n=g.children.length,i=Math.max(0,Math.min(n-1,gIdx(g))),c=document.querySelector("#pPh .gi");if(c)c.textContent=i+1;const p=document.querySelector("#pPh .gp"),x=document.querySelector("#pPh .gx");if(p)p.disabled=i<=0;if(x)x.disabled=i>=n-1};
+const gStep=d=>{const g=gal();if(!g||g.children.length<2)return;const j=Math.max(0,Math.min(g.children.length-1,gIdx(g)+d));g.scrollTo({left:j*g.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+$("pPh").addEventListener("scroll",gUpd,true);$("pPh").addEventListener("click",ev=>{const b=ev.target.closest(".gnav");if(b)gStep(b.classList.contains("gp")?-1:1)});
+const photo=key=>{const L=[].concat(FOTOS[key]||FOTOS[key.split("|")[0]]||[]);$("panel").classList.toggle("np",!L.length);$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<button type="button" class="gnav gp" aria-label="Foto anterior">‹</button><button type="button" class="gnav gx" aria-label="Próxima foto">›</button><span class="galn"><span class="gi">1</span> de ${L.length}<span class="gsw"> · deslize</span></span>`:""}`:cake;gUpd()};
 // Fatia (aba Comer na loja) -> produto inteiro (aba Levar ou encomendar)
 const INTEIRA={"Tortas (fatia)/Nega Maluca":"Torta Nega Maluca","Casadinho":"Torta Casadinho","Tortas (fatia)/Cupuaçu":"Torta Cupuaçu","Morango (pão de ló)":"Torta Morango","Tropical":"Torta Tropical","Morango (casquinha)":"Tortas de casquinha (25 cm)/Morango","Casquinha de cupuaçu":"Cupuaçu com queijo cuia","Casquinha de maracujá":"Maracujá com chocolate","Casquinha de limão":"Tortas de casquinha (25 cm)/Limão","Do Chef":"Torta Chef","Encantos do Pará":"Torta Encantos do Pará","Prestígio":"Torta Prestígio","Floresta Negra":"Torta Floresta Negra","Tortas (fatia)/Chantyfé":"Torta Chantifé","Bacuri":"Torta Bacuri","Castanha":"Torta Castanha","Negão":"Bolo Negão","Mestiço":"Bolo Mestiço","Goiabada com queijo cuia":"Bolo de Goiaba","Bolos (fatia)/Queijo":"Bolo de Queijo","Pão de Rosas (fatia)":[["Pão de Rosas (pacote)","Quer o pacote?"],["Pão de Rosas redondo","Quer o pão redondo?"]]};
 const inteiras=x=>{const a=x.si===0&&(INTEIRA[x.cat+"/"+x.n]||INTEIRA[x.n]);if(!a)return[];return(typeof a==="string"?[[a]]:a).map(([n,lb])=>({lb,it:all.find(y=>y.si===1&&(y.n===(REN[n]||n)||y.cat+"/"+y.n===n))})).filter(r=>r.it)};
@@ -428,7 +436,7 @@ $("q").addEventListener("input",render);
 $("list").addEventListener("click",ev=>{const b=ev.target.closest("[data-tab]");if(b){ev.stopPropagation();$("tab"+b.dataset.tab).click()}},true);
 $("x").addEventListener("click",close);$("ok").addEventListener("click",close);
 $("sheet").addEventListener("click",ev=>{if(ev.target===$("sheet"))close()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)close()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)close();if((ev.key==="ArrowLeft"||ev.key==="ArrowRight")&&!$("sheet").hidden&&!/INPUT|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();gStep(ev.key==="ArrowLeft"?-1:1)}});
 $("infoBtn").addEventListener("click",()=>$("unidades").scrollIntoView({behavior:"smooth"}));
 {const hi=S.findIndex(s=>s.id===location.hash.slice(1));if(hi>=0)tab=hi;}
 renderTabs();render();
