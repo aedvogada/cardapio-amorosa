@@ -187,7 +187,7 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"></label>
 <div class="chips" id="chips"></div>
 </div></div>
-<main class="wrap" id="list" role="tabpanel" tabindex="-1"></main>
+<main class="wrap" id="list" role="tabpanel" tabindex="-1"><p class="bq">Carregando o cardápio…</p></main>
 
 <section class="info" id="unidades"><div class="wrap">
 <h2>Unidades e contatos</h2>
@@ -682,6 +682,54 @@ const NOME={"0:Mais pedidos/Nega Maluca":"Torta Nega Maluca (fatia)","0:Tartelet
 // Fatia em Comer na loja -> produto inteiro em Para levar: [[produto, texto do botão]]
 const INTEIRA={"Tortas (fatia)/Nega Maluca":[["Torta Nega Maluca"]],"Casadinho":[["Torta de Casadinho"]],"Tortas (fatia)/Cupuaçu":[["Torta de Cupuaçu"]],"Morango (pão de ló)":[["Torta de Morango"]],"Tropical":[["Torta Tropical"]],"Morango (casquinha)":[["Morango"]],"Casquinha de cupuaçu":[["Cupuaçu com queijo cuia"]],"Casquinha de maracujá":[["Maracujá com chocolate"]],"Casquinha de limão":[["Limão"]],"Do Chef":[["Torta do Chef"]],"Encantos do Pará":[["Torta Encantos do Pará"]],"Prestígio":[["Torta Prestígio"]],"Floresta Negra":[["Torta Floresta Negra"]],"Bacuri":[["Torta de Bacuri"]],"Negão":[["Bolo Negão"]],"Mestiço":[["Bolo Mestiço"]],"Goiabada com queijo cuia":[["Bolo de Goiaba"]],"Queijo":[["Bolo de Queijo"]],"Pão de Rosas (fatia)":[["Pão de Rosas (pacote)","Quer o pacote?"],["Pão de Rosas redondo","Quer o pão redondo?"]]};
 
+// ===== PLANILHA DO GOOGLE =====
+// Produtos, preços, opções e descrições vêm da aba "Produtos" desta planilha.
+// Se a planilha não abrir (sem internet, link fechado, erro), o cardápio usa os dados acima.
+const PLANILHA="1oieoAPlA-syQrzMXeHLXuFg0goL0XBR5AuH8De9bF10";
+const URL_PLANILHA="https://docs.google.com/spreadsheets/d/"+PLANILHA+"/gviz/tq?tqx=out:csv&headers=1&sheet=Produtos";
+const lerCSV=t=>{const R=[];let r=[],v="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}
+else if(ch==='"')q=true;else if(ch===","){r.push(v);v=""}else if(ch==="\n"){r.push(v);R.push(r);r=[];v=""}else if(ch!=="\r")v+=ch}
+if(v||r.length){r.push(v);R.push(r)}return R};
+const precoTxt=v=>{v=String(v||"").replace(/R\$|\s/g,"");if(!/\d/.test(v))return null;
+const n=v.includes(",")?parseFloat(v.replace(/\./g,"").replace(",",".")):parseFloat(v);return isNaN(n)?null:n.toFixed(2).replace(".",",")};
+// Linhas da planilha -> categorias de cada aba (mesmo formato de S) e disponibilidade
+function daPlanilha(R){
+const sa=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const cab=R[0].map(sa),col=p=>cab.findIndex(h=>h.startsWith(p));
+const C={aba:col("aba"),cat:col("categ"),pr:col("produto"),sab:col("sabor"),op:col("op"),pre:col("preco"),d:col("descri"),disp:col("pronta"),ver:col("mostrar"),res:col("resumo"),its:col("itens")};
+if([C.aba,C.cat,C.pr,C.pre].some(i=>i<0))throw new Error("planilha sem as colunas esperadas");
+const cats=S.map(()=>new Map()),prods=new Map(),disp={};
+for(const row of R.slice(1)){const g=k=>C[k]<0?"":String(row[C[k]]??"").trim();
+const si=S.findIndex(s=>sa(s.t)===sa(g("aba"))),n=g("pr");if(si<0||!n||!g("cat"))continue;
+const k=si+"|"+g("cat")+"|"+n;let P=prods.get(k);
+if(!P){P={n,d:g("d").replace(/\r/g,""),r:g("res"),L:null,sab:new Map(),o:[],rows:0,disp:g("disp")};prods.set(k,P);
+if(!cats[si].has(g("cat")))cats[si].set(g("cat"),[]);cats[si].get(g("cat")).push(P)}
+if(/^n/i.test(sa(g("ver"))))continue;
+const its=g("its")?g("its").split(/\s*;\s*|\n/).filter(Boolean):null,pr=precoTxt(g("pre")),f=g("sab");P.rows++;
+if(f){let F=P.sab.get(f);if(!F){F={o:[],L:its};P.sab.set(f,F)}if(pr)F.o.push([g("op")||"Unidade",pr])}
+else{if(its&&!P.L)P.L=its;P.o.push([g("op"),pr])}
+if(si===1&&P.disp)disp[n]=/^p/i.test(sa(P.disp))?"P":/^e/i.test(sa(P.disp))?"E":undefined}
+const fim=P=>{const sab=[...P.sab].filter(([,F])=>F.o.length).map(([f,F])=>F.L?[f,F.o,F.L]:[f,F.o]);
+if(sab.length)return[P.n,null,P.d,null,sab,P.r,P.L];
+if(P.o.length===1&&!P.o[0][0])return[P.n,P.o[0][1],P.d,null,null,P.r,P.L];
+const o=P.o.filter(x=>x[1]).map(([a,b])=>[a||"Unidade",b]);return o.length?[P.n,null,P.d,o,null,P.r,P.L]:[P.n,null,P.d,null,null,P.r,P.L]};
+const novo=cats.map(m=>[...m].map(([cn,L])=>({n:cn,i:L.filter(P=>P.rows).map(fim)})).filter(c=>c.i.length));
+if(novo.reduce((a,c)=>a+c.reduce((b,x)=>b+x.i.length,0),0)<20)throw new Error("planilha com poucos produtos");
+return{novo,disp}}
+function usarPlanilha(txt){const{novo,disp}=daPlanilha(lerCSV(txt));
+novo.forEach((c,si)=>{if(c.length)S[si].c=c});
+for(const k in DISP)delete DISP[k];Object.assign(DISP,disp)}
+// Espera a planilha por até 4 segundos. Sem resposta, usa a última planilha lida neste aparelho ou os dados acima.
+(async()=>{let txt=null;
+try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),4000);
+const r=await fetch(URL_PLANILHA+"&t="+Date.now(),{signal:ac.signal,cache:"no-store"});clearTimeout(to);
+if(r.ok){const t=await r.text();daPlanilha(lerCSV(t));txt=t;try{localStorage.setItem("amorosa-planilha",t)}catch(_){}}}catch(_){}
+if(!txt)try{txt=localStorage.getItem("amorosa-planilha")}catch(_){}
+if(txt)try{usarPlanilha(txt)}catch(_){}
+iniciar()})();
+
+function iniciar(){
 // ===== Como funciona =====
 const ABA_NATAL=3;
 // Datas do fim de ano. Para conferir como fica num dia, abra o link com ?dia=2026-12-26
@@ -697,7 +745,7 @@ const lista=v=>v?v.split(" ").map(n=>"fotos/"+n+".jpg"):[];
 for(const k in FOTOS)FOTOS[k]=lista(FOTOS[k]);
 // "Mais pedidos" repete produtos que já estão em outra categoria da mesma aba
 for(const[aba,L]of Object.entries(MAIS_PEDIDOS)){const c=S[aba].c,de=L.map(([n,cat])=>c.find(x=>(!cat||x.n===cat)&&x.i.some(i=>i[0]===n)));
-c.unshift({n:"Mais pedidos",i:L.map(([n],j)=>de[j].i.find(i=>i[0]===n)),orig:de.map(x=>x.n)})}
+const ok=L.map((_,j)=>j).filter(j=>de[j]);if(ok.length)c.unshift({n:"Mais pedidos",i:ok.map(j=>de[j].i.find(i=>i[0]===L[j][0])),orig:ok.map(j=>de[j].n)})}
 const $=id=>document.getElementById(id);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=p=>parseFloat(p.replace(".","").replace(",","."))||0;
@@ -852,6 +900,7 @@ document.addEventListener("keydown",ev=>{if($("sheet").hidden)return;if(ev.key==
 $("infoBtn").addEventListener("click",()=>$("unidades").scrollIntoView({behavior:"smooth"}));
 {const b=$("topo"),f=()=>b.classList.toggle("on",scrollY>600);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",()=>scrollTo({top:0,behavior:suave()}))}
 renderTabs();render();chipsFade();
+}
 }
 </script>
 </body>
