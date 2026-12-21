@@ -76,7 +76,7 @@ section.cat{padding-top:34px}
 .item.np{grid-template-columns:minmax(0,1fr)}
 .nm{display:block;font-weight:700;font-size:16px}
 .go{color:var(--ouro);font-weight:400}
-.ds{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:14px;color:var(--soft)}
+.ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:14px;color:var(--soft)}
 .mt{display:flex;flex-wrap:wrap;align-items:baseline;margin-top:6px}
 .pr{display:inline-block;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
 .mt .sz{font-size:13px;color:#6b6858}
@@ -138,6 +138,32 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 .inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:1px solid var(--ouro);border-radius:4px;background:#fff;font-weight:500;cursor:pointer}
 .ok{display:block;width:calc(100% - 40px);margin:18px 20px 0;border:1px solid var(--linha);border-radius:4px;background:none;color:var(--ink);font-weight:500;padding:14px;min-height:48px;cursor:pointer}
 
+/* Computador: painel em duas colunas (foto à esquerda, escolhas à direita) */
+@media(min-width:900px){
+.panel{width:min(980px,94vw);height:min(640px,88vh);height:min(640px,88dvh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;overflow:hidden;position:relative}
+.panel>.ph{grid-column:1;grid-row:1/4;position:relative;height:100%;background:var(--menta)}
+.panel .gal{position:absolute;inset:0;height:100%!important}
+.panel .sl{height:100%}
+.panel .gal img{height:100%;aspect-ratio:auto!important;object-fit:contain;object-position:50% 50%!important}
+.panel .pbody{grid-column:2;grid-row:1;overflow:auto;padding:24px 24px 0}
+.panel .pcat,.panel h3{padding-right:52px}
+.panel .ok{grid-column:2;grid-row:2;width:calc(100% - 48px);margin:14px 24px 0}
+.panel .pfoot{grid-column:2;grid-row:3;margin-top:14px;padding-left:24px;padding-right:24px}
+.close{position:absolute;top:12px;right:12px;float:none;margin:0}
+.panel.np{width:min(560px,94vw);height:auto;grid-template-columns:minmax(0,1fr)}
+.panel.np .pbody,.panel.np .ok,.panel.np .pfoot{grid-column:1}
+}
+/* Computador: categorias em mais de uma linha, sem corte */
+@media(min-width:1024px){
+.chips{flex-wrap:wrap;overflow:visible;gap:4px 20px}
+.chips.mais{-webkit-mask-image:none;mask-image:none}
+}
+/* Celular: nomes curtos nas abas */
+.tabs .ts{display:none}
+@media(max-width:600px){.tabs .tl{display:none}.tabs .ts{display:inline}}
+/* Computador: capa de Natal mais baixa, botão visível sem rolar */
+@media(min-width:900px){.nt-hero .nt-capa{aspect-ratio:21/9;max-height:min(240px,30vh)}}
+
 /* Galeria de fotos do painel */
 #pPh{position:relative}
 .gal{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}
@@ -161,7 +187,7 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 .nt-topo h2{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .nt-hero h2{font-size:clamp(34px,9vw,46px);color:var(--fundo)}
 .nt-hero p{margin:0 auto;max-width:34ch;color:#e9e3cc;font-size:15px}
-.nt-hero .wa{margin-top:12px;background:var(--fundo);color:var(--olive);font-size:15px;padding:12px 18px;position:relative;z-index:1}
+.nt-hero .wa{border:0;cursor:pointer;margin-top:12px;background:var(--fundo);color:var(--olive);font-size:15px;padding:12px 18px;position:relative;z-index:1}
 .nt-como{margin:14px 0 0;border:1px solid var(--ouro);border-radius:6px;padding:16px 18px;background:#fff}
 .nt-como h3{font-size:24px;margin:0 0 6px}
 .nt-como ol{margin:0;padding-left:1.3em}
@@ -235,7 +261,7 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 //   resumo e itens: só em Cestas e Kits (texto curto da lista e o que vem dentro)
 //   Uma quebra de linha (\n) na descrição vira uma linha separada no painel.
 const S=[
-{id:"comer-na-loja",t:"Comer na loja",src:"Para consumir na loja. Tortas inteiras, encomendas e produtos para levar estão na aba Para levar.",c:[
+{id:"comer-na-loja",t:"Comer na loja",ts:"Na loja",src:"Para consumir na loja. Tortas inteiras, encomendas e produtos para levar estão na aba Para levar.",c:[
 {n:"Tortas (fatia)",i:[
 ["Nega Maluca","31,00","Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate."],
 ["Casadinho","31,00","Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho."],
@@ -326,7 +352,7 @@ const S=[
 ["Refrigerante lata","8,00","Coca-Cola, Fanta, Guaraná ou Soda"],
 ["Suco natural",null,"Laranja, abacaxi com hortelã, cupuaçu, goiaba, acerola, maracujá ou graviola",[["Só a fruta","16,50"],["Com leite","19,50"]]],
 ["Suco de uva integral (Perini)","18,00"]]}]},
-{id:"levar-ou-encomendar",t:"Para levar",src:"Pedidos pelo WhatsApp da Unidade Gentil. Produtos por encomenda: peça até 24h antes (bolos artísticos, até 5 dias antes).",c:[
+{id:"levar-ou-encomendar",t:"Para levar",ts:"Para levar",src:"Pedidos pelo WhatsApp da Unidade Gentil. Produtos por encomenda: peça até 24h antes (bolos artísticos, até 5 dias antes).",c:[
 {n:"Tortas",i:[
 ["Torta de Casadinho",null,"Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho.",[["Mini 12 cm","70,00"],["Pequena 18 cm","210,00"],["Média 25 cm","300,00"]]],
 ["Torta Nega Maluca",null,"Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate.",[["Mini 12 cm","70,00"],["Pequena 18 cm","210,00"],["Média 25 cm","300,00"]]],
@@ -414,7 +440,7 @@ const S=[
 ["Cone de suspiro","20,00"],
 ["Pirulito de suspiro","20,00"],
 ["Pirulito de alfajor","20,00"]]}]},
-{id:"cestas-kits",t:"Cestas e Kits",src:"Somente por encomenda, até 24h antes, pelo WhatsApp da Unidade Gentil.",c:[
+{id:"cestas-kits",t:"Cestas e Kits",ts:"Cestas",src:"Somente por encomenda, até 24h antes, pelo WhatsApp da Unidade Gentil.",c:[
 {n:"Para presentear",i:[
 ["Cesta de Café da Manhã",null,"Café da manhã completo numa cesta de vime, com flores naturais.",[["Com bule e xícara","680,00"],["Sem bule e xícara","580,00"]],null,"Mais de 25 itens · pães, doces, bolo, frutas e flores",["Frutas","Pães","Doces sortidos","Canudinho recheado 200 g (16 unid.)","Pão de Rosas","Pão de batata com salame","Croutons","Torradinhas de coração","Neguinho decorado","Bolo caseiro","Sachê de biscoitos","Mini torta alemã","Tartelete","Geleia","Creme de chocolate","Iogurte","Suco","Leite 1 L","Queijo e presunto fatiados","Manteiga e açúcar","Arranjo de flores naturais","Bule e xícara (opcional)","Talheres","Guardanapos de renda e de papel","Cesta de vime"]],
 ["Cesta de Lanche",null,"Escolha a versão adulto ou infantil.",null,[["Adulto",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Tartelete","Neguinho decorado","Pão de Rosas","Sachê de biscoitos","Suco","Refrigerante","Copo e guardanapo","Arranjo de flores","Cesta de vime"]],["Infantil",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Neguinho decorado","Iogurte","Cereal","Achocolatado","Chocolate","Revista de passatempos","Revista Recreio ou ursinho de pelúcia","Copo e guardanapo"]]],"Adulto ou infantil · lanche completo com Neguinho"],
@@ -423,7 +449,7 @@ const S=[
 ["Kit Festa",null,"Para servir em casa ou no trabalho.",null,[["15 pessoas",[["Kit","540,00"]],["1 torta pequena","120 salgados","60 doces (ou 1 pão de batata recheado)","3 refrigerantes de 2 L","Kit de descartáveis"]],["25 pessoas",[["Kit","840,00"]],["1 torta média (ou 2 pães de batata recheados)","200 salgados","100 doces","5 refrigerantes de 2 L","Kit de descartáveis"]]],"Para 15 ou 25 pessoas · torta, salgados, doces e refri"]]},
 {n:"Festa na escola",i:[
 ["Kit Escola",null,"Para o aniversário na escola.",null,[["15 crianças",[["Kit","572,00"]],["1 bolo artístico","15 lanches (5 doces e 5 salgados cada)","Suco ou 3 refrigerantes pet de 2 L","Descartáveis"]],["20 crianças",[["Kit","671,00"]],["1 bolo artístico","20 lanches (5 doces e 5 salgados cada)","Suco ou 4 refrigerantes pet de 2 L","Descartáveis"]],["25 crianças",[["Kit","787,00"]],["1 bolo artístico","25 lanches (5 doces e 5 salgados cada)","Suco ou 5 refrigerantes pet de 2 L","Descartáveis"]],["30 crianças",[["Kit","880,00"]],["1 bolo artístico","30 lanches (5 doces e 5 salgados cada)","Suco ou 6 refrigerantes pet de 2 L","Descartáveis"]]],"De 15 a 30 crianças · bolo artístico, lanches e bebida"]]}]},
-{id:"natal",t:"Natal e Ano Novo",src:"",c:[
+{id:"natal",t:"Natal e Ano Novo",ts:"Natal",src:"",c:[
 {n:"Para a mesa",i:[
 ["Panetone","50,00","Com frutas cristalizadas."],
 ["Chocotone","55,00"],
@@ -734,13 +760,15 @@ function iniciar(){
 const ABA_NATAL=3;
 // Datas do fim de ano. Para conferir como fica num dia, abra o link com ?dia=2026-12-26
 const HOJE=(()=>{const m=/[?&]dia=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);return m?new Date(+m[1],m[2]-1,+m[3]):new Date()})();
-const POS_NATAL=HOJE>=new Date(2026,11,26);   // a partir de 26/12: sai o que é só de Natal, fica Ano Novo
+const FIM_ENC_NATAL=HOJE>=new Date(2026,11,22); // a partir de 22/12: encomendas de Natal encerradas; Natal à pronta entrega na loja; saem os bolos artísticos de Natal
+const POS_NATAL=HOJE>=new Date(2026,11,25);   // a partir de 25/12 (loja fechada): sai o que é só de Natal, fica Ano Novo
 const POS_ANO_NOVO=HOJE>=new Date(2027,0,2);  // a partir de 02/01/2027: some a aba e o aviso de fim de ano
-// Produtos só de Natal (saem em 26/12). Opções que começam com "Natal" também saem.
+// Produtos só de Natal (saem em 25/12). Opções que começam com "Natal" também saem.
 const SO_NATAL=new Set(["Rosca natalina","Bolo Kit Kat Papai Noel","Bolo Kit Kat Árvore de Natal","Bolo Feliz Natal","Bolo Sagrada Família","Bolo Árvore de Natal"]);
-if(POS_NATAL){const N=S[ABA_NATAL];N.t="Ano Novo";
+if(POS_NATAL){const N=S[ABA_NATAL];N.t=N.ts="Ano Novo";
 N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
 N.c=N.c.filter(c=>c.i.length)}
+else if(FIM_ENC_NATAL){const N=S[ABA_NATAL];N.c=N.c.filter(c=>c.n!=="Bolos artísticos")}
 const lista=v=>v?v.split(" ").map(n=>"fotos/"+n+".jpg"):[];
 for(const k in FOTOS)FOTOS[k]=lista(FOTOS[k]);
 // "Mais pedidos" repete produtos que já estão em outra categoria da mesma aba
@@ -766,7 +794,9 @@ const alerg=x=>ALERG[chave(x)];
 const algTxt=a=>"Alergia: "+a.map(z=>z[0]+(z[1]?" ("+z[1]+")":"")).join(" e ");
 const prazo=n=>n==="Bolos artísticos"?"5 dias":"24h";
 const antecipada=x=>x.cat==="Bolos artísticos"||x.n==="Chocotone recheado";
-const etiqueta=x=>x.si===ABA_NATAL?'<span class="disp '+(antecipada(x)?"E":"P")+'">'+(antecipada(x)?"Encomenda antecipada":"À pronta entrega ou por encomenda")+"</span>"
+const soNatal=x=>SO_NATAL.has(x.n);
+const natalTxt=x=>FIM_ENC_NATAL&&!POS_NATAL?(soNatal(x)?"À pronta entrega na loja":"À pronta entrega · Ano Novo por encomenda"):antecipada(x)?"Encomenda antecipada":"À pronta entrega ou por encomenda";
+const etiqueta=x=>x.si===ABA_NATAL?'<span class="disp '+(antecipada(x)&&!FIM_ENC_NATAL?"E":"P")+'">'+natalTxt(x)+"</span>"
 :x.si===2||x.si===1&&DISP[x.n]==="E"?'<span class="disp E">Encomenda até '+prazo(x.n)+" antes · pagamento antecipado</span>"
 :x.si===1&&DISP[x.n]==="P"?'<span class="disp P">À pronta entrega</span>':"";
 
@@ -788,7 +818,13 @@ const NATAL_HERO=POS_NATAL
 ?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
 <div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
 <p class="nt-prazo">Encomendas de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
-<p class="nt-prazo">Fechado em <b>01/01/2027</b>. Dia <b>31/12</b>: horário normal.</p></div>`
+<p class="nt-prazo">Fechado em ${HOJE<new Date(2026,11,26)?"<b>25/12</b> e ":""}<b>01/01/2027</b>. Dia <b>31/12</b>: horário normal.</p></div>`
+:FIM_ENC_NATAL
+?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-capa-arvore.jpg" alt="Bolo Árvore de Natal da Amorosa"><h2>Encomendas encerradas, lojas recheadas!</h2></div><p>Não se preocupe: temos produtos de Natal à pronta entrega para adoçar a sua Ceia. Passe na Amorosa até 24/12.</p><button type="button" class="wa" data-unidades>Ver unidades e horários</button></div>
+<div class="nt-como"><h3>Natal e Ano Novo</h3>
+<p class="nt-prazo" style="margin-top:0">Natal: produtos à pronta entrega nas lojas até <b>24/12</b>, enquanto durar o estoque.</p>
+<p class="nt-prazo">Ano Novo: encomendas pelo WhatsApp da Unidade Gentil até <b>31/12/2026</b>.</p>
+<p class="nt-prazo">Fechado em <b>25/12</b> e <b>01/01/2027</b>. Dias <b>24/12</b> e <b>31/12</b>: horário normal.</p></div>`
 :`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-capa-arvore.jpg" alt="Bolo Árvore de Natal da Amorosa"><h2>Natal e Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua ceia.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Natal ou Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
 <div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
 <p class="nt-prazo">Encomendas de Natal até <b>22/12/2026</b> e de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
@@ -798,9 +834,9 @@ const NATAL_HERO=POS_NATAL
 const hi=S.findIndex(s=>s.id===location.hash.slice(1));
 let tab=hi>=0&&!(POS_ANO_NOVO&&hi===ABA_NATAL)?hi:POS_ANO_NOVO?0:ABA_NATAL;
 if(POS_ANO_NOVO&&$("fimAno"))$("fimAno").hidden=true;
-function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>POS_ANO_NOVO&&i===ABA_NATAL?"":`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="list" tabindex="${i===tab?0:-1}">${e(s.t)}</button>`).join("");$("list").setAttribute("aria-labelledby","tab"+tab)}
+function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>POS_ANO_NOVO&&i===ABA_NATAL?"":`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="list" tabindex="${i===tab?0:-1}"><span class="tl">${e(s.t)}</span><span class="ts">${e(s.ts||s.t)}</span></button>`).join("");$("list").setAttribute("aria-labelledby","tab"+tab)}
 function card(x){const th=thumbSrc(x),a=alerg(x),precos=new Set((x.s?x.s.flatMap(f=>f[1]):x.o||[]).map(o=>o[1]));
-const sz=x.s?`<span class="sz">${x.s.length} ${x.si===ABA_NATAL?"modelos":x.si===2?"opções":"sabores"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":e(x.o[0][0])}</span>`:"";
+const sz=x.s?`<span class="sz">${x.s.length} ${x.si===ABA_NATAL?(x.s.length>1?"modelos":"modelo"):x.si===2?(x.s.length>1?"opções":"opção"):x.s.length>1?"sabores":"sabor"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":e(x.o[0][0])}</span>`:"";
 return`<button type="button" class="item${th?"":" np"}" data-id="${x.id}"><span><span class="nm">${e(nm(x))}<span class="go" aria-hidden="true"> ›</span></span>${x.r||x.d?`<span class="ds">${e(x.r||x.d)}</span>`:""}<span class="mt"><span class="pr">${x.n==="Bolos artísticos"||precos.size>1?"a partir de ":""}R$ ${e(x.p)}</span>${sz}${etiqueta(x)}</span>${a?`<span class="alg">${algTxt(a)}</span>`:""}</span>${th?`<span class="ph"><img src="${e(th)}" alt="" loading="lazy" style="object-position:${pos(th)}"></span>`:""}</button>`}
 function render(){
 const q=$("q").value.trim(),s=S[tab],B=busca(q);
@@ -844,7 +880,9 @@ let last=null,escolha={f:null,o:null,p:null},atual=null;
 const GEN=new Set(["Unidade","Cesta","Kit","Caixa"]);
 const setWa=()=>{const x=atual;if(!x)return;const orc=x.n==="Bolos artísticos";
 const det=[escolha.f,escolha.o&&!GEN.has(escolha.o)?escolha.o:null].filter(Boolean).join(", ");
-const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
+const loja=x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL&&(soNatal(x)||/^Natal/.test(escolha.f||""));
+const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):loja?"Olá, tudo bem? Vocês têm à pronta entrega: "+nm(x)+(det?" ("+det+")":"")+"?":"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
+if(x.si===ABA_NATAL){$("pWa").textContent=loja?"Perguntar no WhatsApp":"Encomendar pelo WhatsApp";if(FIM_ENC_NATAL&&!POS_NATAL)$("pAviso").textContent=loja?"Produto de Natal à pronta entrega nas lojas até 24/12, enquanto durar o estoque. Pergunte no WhatsApp da Unidade Gentil se ainda tem.":"Encomenda de Ano Novo pelo WhatsApp da Unidade Gentil, até 31/12. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço)."}
 $("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(txt)};
 function open(id){
 const x=all.find(a=>a.id===id);if(!x)return;atual=x;escolha={f:null,o:null,p:null};
@@ -853,8 +891,8 @@ const its=inteiras(x);["pInt","pInt2"].forEach((b,i)=>{const r=its[i];$(b).hidde
 $(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de R$ ":" R$ ")+it.p;$(b).onclick=()=>open(it.id)});
 photo(chave(x));
 $("pCat").textContent=x.oc;$("pName").textContent=nm(x);
-const extra=x.si===1&&DISP[x.n]?(DISP[x.n]==="P"?"À pronta entrega. Confirme pelo WhatsApp antes de buscar":"Encomende até "+prazo(x.n)+" antes. Pagamento antecipado")+".":x.si===2?"Encomende até 24h antes. Pagamento antecipado.":"";
-const t=x.d;$("pDisp").hidden=!extra;$("pDisp").textContent=extra;$("pDisp").className="pdisp disp "+(x.si===1&&DISP[x.n]==="P"?"P":"E");
+const extra=x.si===1&&DISP[x.n]?(DISP[x.n]==="P"?"À pronta entrega. Confirme pelo WhatsApp antes de buscar":"Encomende até "+prazo(x.n)+" antes. Pagamento antecipado")+".":x.si===2?"Encomende até 24h antes. Pagamento antecipado.":x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL?natalTxt(x)+".":"";
+const t=x.d;$("pDisp").hidden=!extra;$("pDisp").textContent=extra;$("pDisp").className="pdisp disp "+(x.si===1&&DISP[x.n]==="P"||x.si===ABA_NATAL?"P":"E");
 // Linhas separadas por quebra; "Rótulo: texto" ganha o rótulo em negrito
 $("pDesc").innerHTML=t.includes("\n")?t.split("\n").map(l=>{const i=l.indexOf(": ");return'<span class="dl">'+(i>0&&i<12?"<b>"+e(l.slice(0,i+1))+"</b>"+e(l.slice(i+1)):e(l))+"</span>"}).join(""):e(t);
 const setAl=a=>{$("pAl").hidden=!a;$("pAl").textContent=a?algTxt(a):""};setAl(alerg(x));
@@ -869,7 +907,7 @@ const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e
 const orc=x.n==="Bolos artísticos";
 $("pWa").hidden=$("pAviso").hidden=x.si<1;
 $("pAviso").textContent=orc&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço). A loja confirma horário e taxa.";
-$("pWa").textContent=orc?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
+$("pWa").textContent=orc?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";setWa();
 showList(x.L);
 $("pOptT").textContent=x.si===2?"Escolha a opção":"Escolha o tamanho ou a opção";
 $("pFlT").textContent=x.si===ABA_NATAL?"Escolha o modelo":x.si===2?"Escolha a opção":"Escolha o sabor";
@@ -880,7 +918,7 @@ const k=x.si+":"+x.n+"|"+f[0];setAl(k in ALERG?ALERG[k]:alerg(x));photo(chave(x)
 $("pFlav").innerHTML=x.s.map((f,i)=>`<button type="button" role="radio" aria-checked="false" data-f="${i}">${e(f[0])}</button>`).join("");
 $("pFlav").onclick=ev=>{const b=ev.target.closest("[data-f]");if(b)flav(+b.dataset.f)};
 flav(Math.max(0,x.s.findIndex(f=>FOTOS[chave(x)+"|"+f[0]])))}else{$("pFlav").innerHTML="";showOpts()}
-FUNDO().forEach(el=>el.inert=true);$("sheet").hidden=false;$("panel").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus()}
+FUNDO().forEach(el=>el.inert=true);$("sheet").hidden=false;$("panel").scrollTop=0;document.querySelector("#panel .pbody").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus()}
 const FUNDO=()=>[...document.querySelectorAll("body>header,body>.bar,body>main,body>section,body>footer,#topo")];
 function hide(){FUNDO().forEach(el=>el.inert=false);$("sheet").hidden=true;document.body.style.overflow="";if(last)last.focus()}
 const close=hide;
@@ -892,7 +930,7 @@ $("tabs").addEventListener("keydown",ev=>{if(!["ArrowLeft","ArrowRight","Home","
 T.sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order);const i=T.indexOf(document.activeElement);if(i<0)return;ev.preventDefault();
 const n=ev.key==="Home"?0:ev.key==="End"?T.length-1:(i+(ev.key==="ArrowRight"?1:-1)+T.length)%T.length;T[n].click();$(T[n].id).focus()});
 $("chips").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;chipOn(b.dataset.go);const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:suave()})});
-$("list").addEventListener("click",ev=>{if(ev.target.closest("[data-limpar]")){$("q").value="";render();$("q").focus();return}const t=ev.target.closest("[data-tab]");if(t){$("tab"+t.dataset.tab).click();return}const b=ev.target.closest(".item");if(b)open(b.dataset.id)});
+$("list").addEventListener("click",ev=>{if(ev.target.closest("[data-unidades]")){$("unidades").scrollIntoView({behavior:"smooth"});return}if(ev.target.closest("[data-limpar]")){$("q").value="";render();$("q").focus();return}const t=ev.target.closest("[data-tab]");if(t){$("tab"+t.dataset.tab).click();return}const b=ev.target.closest(".item");if(b)open(b.dataset.id)});
 $("q").addEventListener("input",()=>{render();chipsFade()});
 $("x").addEventListener("click",close);$("ok").addEventListener("click",close);
 $("sheet").addEventListener("click",ev=>{if(ev.target===$("sheet"))close()});
