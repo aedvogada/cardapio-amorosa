@@ -4,176 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardápio Amorosa</title>
+<meta name="description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, com encomendas de Natal e Ano Novo. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#faf8f2">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Amorosa">
+<meta property="og:title" content="Cardápio Amorosa">
+<meta property="og:description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, com encomendas de Natal e Ano Novo. Peça pelo WhatsApp.">
+<meta property="og:url" content="https://cardapio.doceriaamorosa.com/">
+<meta property="og:image" content="https://cardapio.doceriaamorosa.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Amorosa e bolo de chocolate">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Cardápio digital interativo de uma doceria e café, no estilo de app de entrega, só para visualizar. Tem abas para consumo na loja, para levar e cestas e kits, busca, categorias roláveis e cartões de produto que abrem um painel com foto, descrição, escolha de sabor e de tamanho, e preço. Verde-menta e dourado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---bg:#fbf9f3;--card:#ffffff;--card2:#ffffff;--ink:#26301a;--soft:#545c44;
---mint:#cfe5ae;--mint2:#e4efcf;--gold:#86651c;--olive:#4f6a1f;
---goldbg:#f1e4c0;--line:#d9dcc9;--ph:#e4efcf;--shade:rgba(40,50,20,.5)}
-h1,h2,.panel h3{color:var(--olive)}
-.logo{background:#fffdf5}
+:root{color-scheme:light;--ink:#2a2a22;--soft:#6b6858;--olive:#4f6a1f;--gold:#86651c;--ouro:#b8962e;--fundo:#faf8f2;--menta:#e4efcf;--creme:#f6efd9;--linha:#d8d4c4}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+body{margin:0;font:16px/1.5 "Karla",system-ui,sans-serif;background:var(--fundo);color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--olive)}
 button,input{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,4vw)}
-.draft{background:var(--goldbg);font-size:14px;padding:8px 16px;text-align:center}
-header{background:var(--mint);padding:28px 0 0;position:relative;overflow:hidden}
-.top{display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:16px;align-items:center}
-.logo{width:clamp(84px,18vw,120px);aspect-ratio:1;border-radius:50%;background:var(--card2);border:3px solid var(--gold);display:grid;place-items:center}
-.logo svg{width:70%}
+
+/* Topo */
+header{background:var(--menta);padding:12px 0 0;border-bottom:2px solid var(--ouro);position:relative;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;align-items:center;gap:8px}
 h1{font-size:clamp(38px,8vw,56px)}
-.meta{color:var(--soft);font-size:15px;margin-top:8px;justify-content:center;display:flex;flex-wrap:wrap;gap:4px 14px}
-.meta b{color:var(--ink)}
-.linkbtn{background:var(--card2);border:2px solid var(--gold);border-radius:999px;padding:8px 16px;margin-top:12px;color:var(--ink);font-weight:800;cursor:pointer;min-height:44px}
-.tabs{display:flex;gap:6px;margin-top:18px}
-.tabs button{flex:1;border:0;border-radius:14px 14px 0 0;padding:12px 10px;font-weight:800;background:transparent;cursor:pointer;min-height:48px;color:var(--soft)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-top:12px}
-.search{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+h1 img{width:clamp(120px,32vw,180px);height:auto;display:block;margin:0 auto}
+.meta{color:#545c44;font-size:14px;letter-spacing:.02em;margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.meta b{color:#26301a;font-weight:500}
+.linkbtn{background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:2px 0;min-height:0;margin-top:6px;font-weight:500;font-size:14px;color:var(--olive);cursor:pointer}
+.tabs{display:flex;justify-content:center;margin-top:10px}
+.tabs button{flex:1;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-radius:0;padding:10px 4px;min-height:48px;line-height:1.2;font-weight:500;font-size:15px;color:#55533f;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--olive);border-bottom-color:var(--ouro)}
+
+/* Busca e categorias */
+.bar{position:sticky;top:0;z-index:3;background:var(--fundo);border-bottom:1px solid var(--linha);padding-top:12px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:4px;padding:0 12px}
 .search input{flex:1;border:0;background:none;font-size:16px;padding:12px 0;outline:none}
 .search:focus-within{outline:2px solid var(--gold)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
-.chips button{flex:none;border:0;border-radius:999px;padding:8px 14px;background:var(--mint2);font-weight:700;font-size:14px;min-height:40px;cursor:pointer;white-space:nowrap}
-.chips button.on{background:var(--ink);color:var(--bg)}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.src{color:var(--soft);font-size:14px;margin:16px 0 0}
-section.cat{padding-top:22px}
-.cat h2{font-size:26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:10px}
-.chk{font:700 13px/1.4 "Karla",sans-serif;background:var(--goldbg);color:var(--ink);padding:2px 8px;border-radius:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;text-align:start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:112px;align-items:start}
-.item:hover{border-color:var(--gold)}
-.nm{font-weight:800;display:block}
-.ds{color:var(--soft);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
-.pr{display:block;font-weight:800;color:var(--gold);margin-top:8px}
-.dot{display:inline-block;font-size:12px;font-weight:700;background:var(--goldbg);border-radius:6px;padding:1px 6px;margin-top:6px}
-.ph{background:var(--ph);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;color:var(--soft);font-size:13px;width:100%}
-.ph svg{width:46%;opacity:.7}
-.item.np{grid-template-columns:minmax(0,1fr);min-height:0}
-.item .ph{position:relative;overflow:hidden}.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel.np .ph{display:none}.panel.np .pcat,.panel.np h3{padding-right:52px}
-.empty{color:var(--soft);padding:32px 0;text-align:center}.bq{margin:12px 0 4px;font-size:14px;color:var(--soft)}.bq button{font:inherit;font-weight:600;color:var(--ink);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer}
-.info{background:var(--mint);margin-top:36px;padding:28px 0}
-.info h2,.todo h2{font-size:clamp(28px,5vw,36px)}
-.wa{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:#0f7a40;color:#fff;font:700 14px/1 "Karla",sans-serif;text-decoration:none}.wa:hover{filter:brightness(.95)}
+.chips{display:flex;gap:20px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:none}
+.chips.mais{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.chips button{flex:none;border:0;border-bottom:1px solid transparent;background:none;border-radius:0;padding:4px 0;min-height:32px;font-weight:500;font-size:14px;color:#7a7766;white-space:nowrap;cursor:pointer;color:#5f5c4c}
+.chips button.on{color:var(--olive);border-bottom-color:var(--ouro)}
+
+/* Lista de produtos */
+.src{font-size:14px;color:var(--soft);max-width:60ch;margin:12px 0 0}
+.gl{margin:6px 0 0;color:var(--soft);font-size:13px}
+.gl b{font-weight:700;color:var(--ink)}
+.gl summary{cursor:pointer;list-style:none}
+.gl summary::-webkit-details-marker{display:none}
+.gl summary span{color:var(--gold);text-decoration:underline}
+.gl[open] summary span{display:none}
+.bq{margin:12px 0 4px;font-size:14px;color:#545c44}
+.bq button{font-weight:600;color:#26301a;background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer}
+.empty{color:#545c44;padding:32px 0;text-align:center}
+.empty button{display:inline-block;margin:12px 8px 0;background:none;border:1.5px solid var(--gold);border-radius:999px;padding:8px 16px;font-weight:600;color:#26301a;cursor:pointer}
+.empty .wa{margin:12px 8px 0}
+section.cat{padding-top:34px}
+.cat h2{font-size:30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid var(--ouro)}
+.grid{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:16px;align-items:start;text-align:start;background:none;border:0;border-bottom:1px dotted #cfd8b8;border-radius:0;padding:16px 0;cursor:pointer}
+.item:hover{background:#eef4e1}
+.item.np{grid-template-columns:minmax(0,1fr)}
+.nm{display:block;font-weight:700;font-size:16px}
+.go{color:var(--ouro);font-weight:400}
+.ds{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:14px;color:var(--soft)}
+.mt{display:flex;flex-wrap:wrap;align-items:baseline;margin-top:6px}
+.pr{display:inline-block;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.mt .sz{font-size:13px;color:#6b6858}
+.mt .sz::before{content:"·";margin:0 7px;color:#bdb8a5}
+.disp{flex-basis:100%;margin-top:3px;font-size:13px;font-weight:500}
+.disp.P{color:var(--olive)}
+.disp.E{color:var(--gold)}
+.ph{background:var(--menta);border-radius:3px;aspect-ratio:1;width:100%;display:grid;place-items:center}
+.item .ph{position:relative;overflow:hidden}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alg{display:block;font-size:13px;color:#8a2f1b;margin:3px 0 0}
+p.alg{font-size:14px;margin:0 0 12px}
+
+/* Unidades e rodapé */
+.info{background:var(--menta);border-top:2px solid var(--ouro);margin-top:36px;padding:28px 0}
+.info h2{font-size:clamp(28px,5vw,36px)}
 .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
-.u{background:var(--card2);border-radius:14px;padding:14px}
-.u h3{font-size:21px;margin-bottom:4px}.u p{margin:3px 0;font-size:15px}
-.todo{background:var(--goldbg);padding:28px 0}
-.todo ol{margin:12px 0 0;padding-left:1.3em}.todo li{padding:4px 0}
-footer{font-size:14px;color:var(--soft);text-align:center;padding:20px 16px 40px}
-.topo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--ink);color:var(--bg);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.u{border-top:1px solid var(--linha);padding:12px 0 0}
+.u h3{font-size:21px;margin-bottom:4px}
+.u p{margin:3px 0;font-size:15px}
+.wa{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:4px;background:#1f6b3d;color:#fff;font:700 14px/1 "Karla",sans-serif;text-decoration:none}
+.wa:hover{filter:brightness(.95)}
+footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
+.topo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#26301a;color:#fbf9f3;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .topo.on{opacity:1;visibility:visible;transform:none}
-.sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center;background:var(--shade)}
-.sheet[hidden]{display:none}
-.panel{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:20px;animation:up .22s ease-out}
-@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px}}
+
+/* Painel do produto */
+.sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center;background:rgba(40,50,20,.5)}
+.panel{background:var(--fundo);width:min(560px,100%);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:10px 10px 0 0;padding-bottom:0;animation:up .22s ease-out}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:6px}}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
-.panel .ph{border-radius:0;font-size:14px;aspect-ratio:auto}.panel .ph>svg{margin:60px 0}
-.panel .ph svg{width:22%}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:#fbf9f3;font-size:22px;cursor:pointer;z-index:1}
+.panel .ph{border-radius:0;aspect-ratio:auto}
+.panel.np .ph{display:none}
+.panel.np .pcat,.panel.np h3{padding-right:52px}
 .pbody{padding:16px 20px 0}
-.pcat{color:var(--soft);font-size:14px}
-.panel h3{font-size:30px;margin:4px 0 8px}
+.pcat{color:#545c44;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.panel h3{font-size:34px;margin:4px 0 8px}
 .pdesc{margin:0 0 12px}
-.sz{display:block;font-size:13px;color:var(--soft)}
+#pDesc .dl{display:block;padding:7px 0;border-bottom:1px dotted #cfd8b8}
+#pDesc .dl:last-child{border:0}
+#pDesc .dl b{color:var(--olive)}
+.plist{margin:0 0 14px;padding-left:1.2em;columns:2 200px;column-gap:24px}
+.plist li{padding:2px 0;break-inside:avoid}
 .optt{font-weight:800;margin:4px 0 8px}
 .opts{display:grid;gap:8px;margin-bottom:14px}
-.opts button{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;text-align:start}
-.opts button b{color:var(--gold);white-space:nowrap}
-.opts button[aria-checked=true]{border:2px solid var(--gold);background:var(--goldbg)}
+.opts button{display:flex;justify-content:space-between;gap:12px;border:1px solid #d9dcc9;background:#fff;border-radius:4px;padding:12px 14px;min-height:48px;cursor:pointer;text-align:start}
+.opts button b{color:var(--gold);font-weight:700;white-space:nowrap}
 .flav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.flav button{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}
-.flav button[aria-checked=true]{border:2px solid var(--gold);background:var(--goldbg)}
-.pprice{font-size:24px;font-weight:800;color:var(--gold)}
-.pnote{background:var(--goldbg);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
-.psrc{color:var(--soft);font-size:13px;margin-top:12px}
-.close{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:22px;cursor:pointer;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.chk,.dot,.pnote,.psrc{display:none!important}
-.gl{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--goldbg);font-size:14px}
-.disp{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-top:6px;background:var(--mint2)}
-.disp.E{background:var(--goldbg)}
-.gal{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}.sl{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always}.gal img{display:block;margin:0 auto;width:100%;height:auto;object-fit:cover}
-#pPh{position:relative}.galn{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
-.aviso{margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}.inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:2px solid var(--gold);border-radius:12px;background:var(--card2);font-weight:800;cursor:pointer}.inteira[hidden],.aviso[hidden]{display:none}
-.plist{margin:0 0 14px;padding-left:1.2em;columns:2 200px;column-gap:24px}.plist li{padding:2px 0;break-inside:avoid}
-.pwa{display:block;text-align:center;margin-top:16px;padding:14px;font-size:16px;border-radius:12px}.pwa[hidden]{display:none}
-.ok{display:block;width:calc(100% - 40px);margin:18px 20px 0;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;padding:14px;min-height:48px;cursor:pointer}
-.alg{display:block;font-size:13px;color:#8a2f1b;margin:4px 0 0}p.alg{font-size:14px;margin:0 0 12px}
-body{font-family:"Karla",system-ui,sans-serif;background:#faf8f2;color:#2a2a22}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
-header{background:transparent;padding-top:22px;border-bottom:1px solid #2a2a22}
-.meta{font-size:14px;letter-spacing:.02em}.meta b{font-weight:500}
-.linkbtn{background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:2px 0;min-height:0;margin-top:10px;font-weight:500;font-size:14px;color:#2a2a22}
-.tabs{gap:0;margin-top:20px;justify-content:center}
-.tabs button{flex:1;border-radius:0;padding:10px 4px;line-height:1.2;font-weight:500;font-size:15px;color:#7a7766;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{background:none;color:#2a2a22;border-bottom-color:#2a2a22}
-.bar{background:#faf8f2;border-bottom:1px solid #d8d4c4}
-.search{border-radius:4px;border-color:#d8d4c4;background:#fff}
-.chips{gap:20px;padding:12px 0 10px}
-.chips button{background:none;border-radius:0;padding:4px 0;min-height:32px;font-weight:500;color:#7a7766;border-bottom:1px solid transparent}
-.chips button.on{background:none;color:#2a2a22;border-bottom-color:#2a2a22}
-.src{font-size:14px;color:#6b6858;max-width:60ch}
-.gl{background:none;padding:0;color:#6b6858;font-size:13px}.gl b{font-weight:700;color:#2a2a22}
-section.cat{padding-top:34px}
-.cat h2{font-size:30px;color:#2a2a22;margin-bottom:4px;border-bottom:1px solid #2a2a22;padding-bottom:6px}
-.grid{gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.item{background:none;border:0;border-bottom:1px dotted #bdb8a5;border-radius:0;padding:16px 0;grid-template-columns:minmax(0,1fr) 76px;gap:16px;min-height:0}
-.item:hover{border-color:#bdb8a5;background:#f3f0e6}
-.nm{font-weight:700;font-size:16px}
-.ds{font-size:14px;color:#6b6858}
-.pr{color:#2a2a22;font-weight:500;font-variant-numeric:tabular-nums;margin-top:6px}
-.item .pr{display:inline-block}.item .sz{display:inline;margin-left:10px;color:#8a8672;font-size:13px}
-.ph{border-radius:3px;background:#ece8db}
-.disp,.disp.E{display:block;background:none;padding:0;border-radius:0;font-size:13px;font-weight:400;font-style:italic;color:#6b6858;margin-top:4px}
-.disp.E{color:#7a5a12}
-.info{background:#f0ede2;border-top:1px solid #2a2a22}
-.u{background:none;border-top:1px solid #d8d4c4;border-radius:0;padding:12px 0 0}
-.wa{border-radius:4px;background:#1f6b3d}
-.panel{background:#faf8f2;border-radius:10px 10px 0 0}
-@media(min-width:700px){.panel{border-radius:6px}}
-.panel h3{font-size:34px;color:#2a2a22}
-.pcat{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-.pprice{color:#2a2a22;font-weight:500;font-size:22px;font-variant-numeric:tabular-nums}
-.opts button,.flav button,.inteira,.pwa,.ok{border-radius:4px}
-.opts button b{color:#2a2a22;font-weight:500}
-.opts button[aria-checked=true],.flav button[aria-checked=true]{border:1.5px solid #2a2a22;background:#fff}
-.flav button{font-weight:500}
-.inteira{border:1px solid #2a2a22;font-weight:500}
-.close{box-shadow:none;border:1px solid #d8d4c4}
-.ok{background:none;color:#2a2a22;border:1px solid #d8d4c4;font-weight:500}
-header{background:#e4efcf;border-bottom:2px solid #b8962e}
-.bar{background:#faf8f2}
-.tabs button[aria-selected=true]{color:#4f6a1f;border-bottom-color:#b8962e}
-.chips button.on{color:#4f6a1f;border-bottom-color:#b8962e}
-.linkbtn{color:#4f6a1f}
-.cat h2{color:#4f6a1f;border-bottom:1px solid #b8962e}
-.panel h3{color:#4f6a1f}
-.pr,.pprice,.opts button b{color:#86651c;font-weight:700}
-.item{border-bottom-color:#cfd8b8}
-.item:hover{background:#eef4e1}
-.ph{background:#e4efcf}
-.opts button[aria-checked=true],.flav button[aria-checked=true]{border-color:#b8962e;background:#f6efd9}
-.inteira{border-color:#b8962e}
-.info{background:#e4efcf;border-top:2px solid #b8962e}
-.u h3{color:#4f6a1f}
+.flav button{border:1px solid #d9dcc9;background:#fff;border-radius:4px;padding:10px 16px;min-height:44px;font-weight:500;cursor:pointer}
+.opts button[aria-checked=true],.flav button[aria-checked=true]{border:1.5px solid var(--ouro);background:var(--creme)}
+.pprice{color:var(--gold);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.pdisp{margin:0 0 12px;font-size:14px}
+.pfoot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--fundo);border-top:1px solid var(--linha);box-shadow:0 -6px 12px rgba(40,50,20,.08);margin:18px 0 0;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.pfoot .pprice{flex:none}
+.pwa{flex:1;text-align:center;margin:0;padding:14px;font-size:16px}
+.aviso{margin:10px 0 0;font-size:14px;color:#545c44;text-align:center}
+.inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:1px solid var(--ouro);border-radius:4px;background:#fff;font-weight:500;cursor:pointer}
+.ok{display:block;width:calc(100% - 40px);margin:18px 20px 0;border:1px solid var(--linha);border-radius:4px;background:none;color:var(--ink);font-weight:500;padding:14px;min-height:48px;cursor:pointer}
 
-.mt{display:flex;flex-wrap:wrap;align-items:baseline;margin-top:6px}
-.mt>span{margin-top:0}
-.mt .sz,.mt .disp{display:inline;margin:0;font-size:13px;font-style:normal;color:#8a8672}
-.mt .sz::before,.mt .disp::before{content:"·";margin:0 7px;color:#bdb8a5}
-.mt .disp.E{color:#86651c;font-weight:500;flex-basis:100%;margin-top:3px}.mt .disp::before{content:none}
-.ds{-webkit-line-clamp:1}
-.go{color:#b8962e;font-weight:400}
-header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6px}.tabs{margin-top:10px}
-.src{margin:12px 0 0}details.gl{margin:6px 0 0}details.gl summary{cursor:pointer;list-style:none}details.gl summary::-webkit-details-marker{display:none}details.gl summary span{color:#86651c;text-decoration:underline}details.gl[open] summary span{display:none}
-.mt .disp.P{color:#4f6a1f;font-weight:500;flex-basis:100%;margin-top:3px}
-.item .alg{margin-top:3px}
+/* Galeria de fotos do painel */
+#pPh{position:relative}
+.gal{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}
+.sl{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.gal img{display:block;margin:0 auto;width:100%;height:auto;object-fit:cover}
+.galn{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha);background:rgba(250,248,242,.92);color:var(--ink);font-size:28px;line-height:1;padding:0 0 3px;cursor:pointer;display:none;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.gnav:hover{background:#fff}
+.gnav:disabled{opacity:0;pointer-events:none}
+.gp{left:10px}.gx{right:10px}
+@media(hover:hover) and (pointer:fine){.gnav{display:grid}.gsw{display:none}}
+
+/* Aba Natal e Ano Novo (aparece primeiro) */
+#tab3{order:-1}
+#tab3::before{content:"✦ ";color:var(--ouro)}
+.nt-hero{margin:14px 0 0;background:var(--olive);color:var(--fundo);border:1px solid var(--ouro);border-radius:6px;padding:26px 20px 22px;text-align:center;position:relative;overflow:hidden}
+.nt-hero::after{content:"";position:absolute;inset:6px;border:1px solid rgba(232,210,150,.55);border-radius:3px;pointer-events:none}
+.nt-topo{position:relative;margin:-26px -20px 14px}
+.nt-capa{display:block;width:100%;aspect-ratio:4/3;max-height:min(300px,40vh);object-fit:cover;object-position:50% 40%}
+.nt-topo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(28,38,12,.85))}
+.nt-topo h2{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.nt-hero h2{font-size:clamp(34px,9vw,46px);color:var(--fundo)}
+.nt-hero p{margin:0 auto;max-width:34ch;color:#e9e3cc;font-size:15px}
+.nt-hero .wa{margin-top:12px;background:var(--fundo);color:var(--olive);font-size:15px;padding:12px 18px;position:relative;z-index:1}
+.nt-como{margin:14px 0 0;border:1px solid var(--ouro);border-radius:6px;padding:16px 18px;background:#fff}
+.nt-como h3{font-size:24px;margin:0 0 6px}
+.nt-como ol{margin:0;padding-left:1.3em}
+.nt-como li{padding:3px 0}
+.nt-prazo{margin:10px 0 0;font-size:15px}
+.nt-prazo b{color:#7a5a12}
 </style>
 </head>
 <body>
@@ -181,11 +175,10 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 <div class="wrap">
 <div class="top">
 <div>
-<h1><img src="logo.png" alt="Amorosa" style="width:clamp(120px,32vw,180px);height:auto;display:block;margin:0 auto"></h1>
-<div class="meta"><span><b>Doceria e café</b></span><span>Gentil · Pátio Belém · Boaventura</span></div>
+<h1><img src="logo.png" alt="Amorosa"></h1>
+<div class="meta"><span><b>Doceria e café</b></span><span>Gentil · Boaventura · Pátio Belém</span></div>
 <button class="linkbtn" id="infoBtn" type="button">Unidades, horários e WhatsApp</button>
 </div>
-
 </div>
 <div class="tabs" role="tablist" id="tabs"></div>
 </div>
@@ -194,16 +187,17 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"></label>
 <div class="chips" id="chips"></div>
 </div></div>
-<main class="wrap" id="list"></main>
+<main class="wrap" id="list" role="tabpanel" tabindex="-1"></main>
 
 <section class="info" id="unidades"><div class="wrap">
 <h2>Unidades e contatos</h2>
 <div class="units">
 <div class="u"><h3>Unidade Gentil</h3><p>Av. Gentil Bittencourt, 2113, São Brás, Belém (PA)</p><p>Seg. a sáb. 8h às 20h</p><p>Dom. e feriados 9h às 18h</p><p>(91) 3249-6670 · (91) 3229-0107</p><p>WhatsApp (91) 98418-1505</p><a class="wa" href="https://wa.me/5591984181505" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-<div class="u"><h3>Unidade Pátio Belém</h3><p>Tv. Padre Eutíquio, 1078, Batista Campos, Belém (PA), 66023-710</p><p>Seg. a sáb. 10h às 21h30</p><p>Dom. e feriados 12h às 20h30</p><p>patiobelem@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0200</p><a class="wa" href="https://wa.me/5591989150200" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
 <div class="u"><h3>Unidade Boaventura</h3><p>R. Boaventura da Silva, 341, Reduto, Belém (PA), 66053-050</p><p>Seg. a sáb. 9h às 21h</p><p>Dom. e feriados 10h às 19h</p><p>boaventura@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0275</p><a class="wa" href="https://wa.me/5591989150275" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<div class="u"><h3>Unidade Pátio Belém</h3><p>Tv. Padre Eutíquio, 1078, Batista Campos, Belém (PA), 66023-710</p><p>Seg. a sáb. 10h às 21h30</p><p>Dom. e feriados 12h às 20h30</p><p>patiobelem@doceriaamorosa.com</p></div>
 </div>
-<p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada na Gentil.</p>
+<p class="src" id="fimAno">Fim de ano: as unidades fecham em 25/12 e 01/01/2027. Dias 24/12 e 31/12: horário normal.</p>
+<p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada ou entrega.</p>
 </div></section>
 <footer>Doceria Amorosa · Belém (PA) · Preços de 12/12/2026, sujeitos a alteração.<br>Nossos doces, salgados e pães contêm glúten e lactose.</footer>
 
@@ -214,227 +208,651 @@ header{padding-top:12px}.top{gap:8px}.meta{margin-top:4px}.linkbtn{margin-top:6p
 <div class="pcat" id="pCat"></div>
 <h3 id="pName"></h3>
 <p class="pdesc" id="pDesc"></p>
+<p class="pdisp disp" id="pDisp" hidden></p>
 <p class="alg" id="pAl" hidden></p>
 <ul class="plist" id="pList" hidden></ul>
 <div class="optt" id="pFlT" hidden>Escolha o sabor</div>
 <div class="flav" id="pFlav" role="radiogroup" aria-label="Sabores" hidden></div>
 <div class="optt" id="pOptT" hidden>Escolha o tamanho ou a opção</div>
 <div class="opts" id="pOpts" role="radiogroup" aria-label="Opções" hidden></div>
-<div class="pprice" id="pPrice"></div>
-<div class="pnote" id="pNote" hidden></div>
-<div class="psrc" id="pSrc"></div>
-<a class="wa pwa" id="pWa" target="_blank" rel="noopener" hidden>Encomendar pelo WhatsApp</a>
 <p class="aviso" id="pAviso" hidden></p>
 <button class="inteira" id="pInt" type="button" hidden></button>
 <button class="inteira" id="pInt2" type="button" hidden style="margin-top:8px"></button>
 </div>
 <button class="ok" id="ok" type="button">Voltar ao cardápio</button>
+<div class="pfoot"><div class="pprice" id="pPrice"></div>
+<a class="wa pwa" id="pWa" target="_blank" rel="noopener" hidden>Encomendar pelo WhatsApp</a></div>
 </div></div>
 
+<button class="topo" id="topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <script>
 {
-const S=[{"id": "comer-na-loja", "t": "Comer na loja", "src": "Para consumir na loja. Tortas inteiras, encomendas e produtos para levar estão na aba Para levar.", "c": [{"n": "Tortas (fatia)", "i": [["Nega Maluca", "31,00", "Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate.", ""], ["Casadinho", "31,00", "Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho.", ""], ["Cupuaçu", "32,00", "Pão de ló branco com creme de cupuaçu, cobertura de chantilly e doce de cupuaçu.", ""], ["Morango (pão de ló)", "34,00", "Pão de ló branco com creme e pedaços de morango, cobertura de marshmallow, calda de morango e morangos.", ""], ["Tropical", "34,00", "Pão de ló branco com creme de doce de leite, abacaxi e pêssego, coberta com chantilly, castanha de caju, abacaxi, pêssego e cereja.", ""], ["Morango (casquinha)", "34,00", "Casquinha de biscoito com mousse e pedaços de morango, chantilly e morangos.", ""], ["Casquinha de cupuaçu", "32,00", "Casquinha de biscoito com creme de queijo cuia e doce de cupuaçu, chantilly e queijo cuia.", ""], ["Casquinha de maracujá", "32,00", "Casquinha de biscoito com mousse de chocolate e de maracujá, pedaços de chocolate e chantilly.", ""], ["Casquinha de limão", "32,00", "Casquinha de biscoito com mousse de limão, chantilly e raspas de limão.", ""], ["Do Chef", "35,00", "Pão de ló de chocolate com morango e creme, cobertura de ganache de chocolate e morangos.", ""], ["Encantos do Pará", "35,00", "Pão de ló branco com uma camada de creme de castanha e outra de cupuaçu, coberta com ganache branco e castanha.", ""], ["Prestígio", "31,00", "Pão de ló de chocolate com creme de coco, cobertura de mousse de chocolate e doce de coco.", ""], ["Floresta Negra", "31,00", "Pão de ló de chocolate com mousse de chocolate, chantilly e cereja, decorada com chantilly, cereja e granulado.", ""], ["Bacuri", "35,00", "Pão de ló branco com creme de bacuri, cobertura de chantilly e creme de bacuri.", ""]]}, {"n": "Bolos (fatia)", "i": [["Negão", "25,00", "Massa de chocolate com cobertura de chocolate.", ""], ["Mestiço", "25,00", "Massa mesclada com cobertura de brigadeiro preto e branco.", ""], ["Goiabada com queijo cuia", "25,00", "Massa branca amanteigada com cobertura de goiabada e queijo cuia.", ""], ["Queijo", "25,00", "Massa branca amanteigada com cobertura de leite e queijo parmesão.", ""]]}, {"n": "Docinhos", "i": [["Docinho", "8,00", "Brigadeiro, uvinha, casadinho, mineiro, três amores ou cajuzinho", ""], ["Bombom embalado", "10,00", "Ovomaltine, cupuaçu, castanha ou bacuri", ""]]}, {"n": "Tarteletes", "i": [["Morango", "20,00", "Casquinha de biscoito com creme e pedaços de morango.", ""], ["Maracujá", "18,00", "Casquinha de biscoito com mousse de maracujá e chantilly.", ""], ["Cupuaçu", "18,00", "Casquinha de biscoito com mousse de cupuaçu e chantilly.", ""], ["Limão", "18,00", "Casquinha de biscoito com mousse de limão e chantilly.", ""], ["Alemã", "18,00", "Creme da torta alemã, biscoito maisena e cobertura de chocolate com raspas.", ""], ["Nega Maluca", "18,00", "Pão de ló de chocolate com creme de chocolate e pedaços de chocolate ao leite.", ""], ["Paraense", "19,00", "Cupuaçu, castanha-do-pará e iogurte grego", ""]]}, {"n": "Biscoitos", "i": [["Monteiro Lopes", null, "Tradicional ou misto", "", [["Tradicional", "17,00"], ["Misto", "17,00"]]], ["Pastilhas de maracujá", "10,00", "", ""], ["Pastilhas de queijo", "10,00", "", ""], ["Cocada", "12,00", "", ""], ["Castanhinha", "19,00", "", ""], ["Balas de cupuaçu", "10,00", "", ""]]}, {"n": "Pães e sanduíches", "i": [["Tostada", null, "Pão de forma tostado, com manteiga ou queijo.", "", [["2 fatias", "6,00"], ["4 fatias", "12,00"]]], ["Pão de Rosas (fatia)", "17,00", "Massa caseira recheada com creme de queijo e banhada em calda de leite condensado.", ""], ["Atum", null, "Pão de forma com creme de atum e alface. Opcional: gratinado com uma camada de creme de queijo, sem acréscimo no preço.", "", [["Tradicional", "26,00"], ["Integral", "26,00"]]], ["Frango", null, "Pão de forma com creme de frango e alface. Opcional: gratinado com uma camada de creme de queijo, sem acréscimo no preço.", "", [["Tradicional", "26,00"], ["Integral", "26,00"]]], ["Camarão", null, "Pão de forma com creme de camarão e alface. Opcional: gratinado com uma camada de creme de queijo, sem acréscimo no preço.", "", [["Tradicional", "27,50"], ["Integral", "27,50"]]], ["Bacalhau", null, "Pão de forma com creme de bacalhau e alface. Opcional: gratinado com uma camada de creme de queijo, sem acréscimo no preço.", "", [["Tradicional", "32,00"], ["Integral", "32,00"]]], ["Amoroso Petit", null, "", "", [["Atum ou frango", "14,50"], ["Camarão", "16,00"], ["Bacalhau", "17,50"]]]]}, {"n": "Regionais", "i": [["Hotçoba", "13,50", "", ""], ["Maniçoba", null, "", "", [["Porção", "32,00"], ["Quilo", "105,00"]]]]}, {"n": "Salgados de forno", "i": [["Pão de batata com queijo", "16,80", "", ""], ["Pão de batata com frango", "16,80", "", ""], ["Pão de batata com camarão", "17,50", "", ""], ["Croissant", "16,00", "", ""], ["Esfirra", "16,00", "", ""], ["Empada", null, "", "", [["Frango ou queijo", "15,00"], ["Camarão", "16,50"], ["Bacalhau", "22,00"]]], ["Trança de frango", "18,00", "", ""], ["Trança de tomate seco", "18,00", "", ""], ["Trança de mortadela", "18,00", "", ""], ["Trança de bacalhau", "22,00", "", ""]]}, {"n": "Salgados fritos", "i": [["Unha de caranguejo", "21,00", "", ""], ["Coxinha", "16,50", "", ""], ["Quibe", "16,50", "", ""], ["Risole de camarão", "17,00", "", ""], ["Bolinho de bacalhau", "20,00", "", ""], ["Porção de canudinhos (8 unid.)", "18,00", "Recheio de camarão, frango ou queijo.", ""]]}, {"n": "Cafés", "i": [["Café Amorosa", "9,00", "", ""], ["Expresso gourmet", "10,00", "Café expresso mais forte.", ""], ["Expresso duplo", "16,00", "", ""], ["Café com leite", null, "Café expresso com um pouco de leite.", "", [["Pequeno", "9,00"], ["Grande", "14,00"]]], ["Café com leite desnatado", "14,00", "", ""], ["Café com leite sem lactose", "14,00", "", ""], ["Café com leite e chantilly", "18,00", "", ""], ["Cappuccino", "16,00", "", ""], ["Cappuccino com chantilly", "18,00", "", ""], ["Cappuccino flambado", "16,00", "", ""], ["Chantyfé", null, "", "", [["Com leite", "16,00"], ["Com chantilly", "18,00"], ["Flambado", "16,00"]]], ["Leite", "7,00", "Leite quente.", ""], ["Borda baronesa", "3,50", "", ""], ["Porção de leite", "3,00", "", ""], ["Porção de chantilly", "4,50", "", ""]]}, {"n": "Chocolate quente e chá", "i": [["Chocolate quente", null, "", "", [["Tradicional", "16,00"], ["Flambado", "16,00"], ["Com chantilly", "18,00"]]], ["Chá", "9,00", "Pergunte na loja os sabores do dia.", ""]]}, {"n": "Frozen", "i": [["Frozen", null, "Ovomaltine, napolitano, morango, cappuccino ou chocolate", "", null, [["Ovomaltine", [["Grande", "22,00"], ["Mini", "15,00"]], ""], ["Napolitano", [["Grande", "22,00"], ["Mini", "15,00"]], ""], ["Morango", [["Grande", "22,00"], ["Mini", "15,00"]], ""], ["Cappuccino", [["Grande", "22,00"], ["Mini", "15,00"]], ""], ["Chocolate", [["Grande", "22,00"], ["Mini", "15,00"]], ""]]]]}, {"n": "Bebidas", "i": [["Água mineral", null, "", "", [["Sem gás (350 ml)", "6,50"], ["Com gás (350 ml)", "8,50"]]], ["Água de coco (300 ml)", "7,50", "", ""], ["Refrigerante lata", "8,00", "Coca-Cola, Fanta, Guaraná ou Soda", ""], ["Suco natural", null, "Laranja, abacaxi com hortelã, cupuaçu, goiaba, acerola, maracujá ou graviola", "", [["Só a fruta", "16,50"], ["Com leite", "19,50"]]], ["Suco de uva integral (Perini)", "18,00", "", ""]]}]}, {"id": "levar-ou-encomendar", "t": "Para levar", "src": "Pedidos pelo WhatsApp da Unidade Gentil. Produtos por encomenda: peça até 24h antes (bolos artísticos, até 5 dias antes).", "c": [{"n": "Tortas", "i": [["Torta Casadinho", null, "Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho.", "", [["Mini 12 cm", "70,00"], ["Pequena 18 cm", "210,00"], ["Média 25 cm", "300,00"]]], ["Torta Nega Maluca", null, "Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate.", "", [["Mini 12 cm", "70,00"], ["Pequena 18 cm", "210,00"], ["Média 25 cm", "300,00"]]], ["Torta Cupuaçu", null, "Pão de ló branco com creme de cupuaçu, cobertura de chantilly e doce de cupuaçu.", "", [["Mini 12 cm", "72,00"], ["Pequena 18 cm", "215,00"], ["Média 25 cm", "305,00"]]], ["Torta Morango", null, "Pão de ló branco com creme e pedaços de morango, cobertura de marshmallow, calda de morango e morangos.", "", [["Mini 12 cm", "80,00"], ["Pequena 18 cm", "220,00"], ["Média 25 cm", "315,00"]]], ["Torta Tropical", null, "Pão de ló branco com creme de doce de leite, abacaxi e pêssego, coberta com chantilly, castanha de caju, abacaxi, pêssego e cereja.", "", [["Mini 12 cm", "80,00"], ["Pequena 18 cm", "220,00"], ["Média 25 cm", "315,00"]]], ["Torta Bacuri", null, "Pão de ló branco com creme de bacuri, cobertura de chantilly e creme de bacuri.", "", [["Mini 12 cm", "85,00"], ["Pequena 18 cm", "230,00"], ["Média 25 cm", "350,00"]]], ["Torta Chef", null, "Pão de ló de chocolate com morango e creme, cobertura de ganache de chocolate e morangos.", "", [["Mini 12 cm", "85,00"], ["Média 25 cm", "350,00"]]], ["Torta Encantos do Pará", null, "Pão de ló branco com uma camada de creme de castanha e outra de cupuaçu, coberta com ganache branco e castanha.", "", [["Mini 12 cm", "85,00"], ["Média 25 cm", "350,00"]]], ["Torta Prestígio", null, "Pão de ló de chocolate com creme de coco, cobertura de mousse de chocolate e doce de coco.", "", [["Média 25 cm", "300,00"]]], ["Torta Floresta Negra", null, "Pão de ló de chocolate com mousse de chocolate, chantilly e cereja, decorada com chantilly, cereja e granulado.", "", [["Média 25 cm", "300,00"]]], ["Torta Chantifé", null, "Pão de ló branco com calda de café e creme de baunilha, cobertura de marshmallow de café e grãos de café.", "", [["Média 25 cm", "300,00"]]], ["Torta Castanha", null, "Pão de ló branco com creme de castanha, cobertura de leite condensado, castanha-do-pará e creme de castanha.", "", [["Média 25 cm", "315,00"]]], ["Torta Maria Izabel", null, "Pão de ló branco com creme de bacuri ou de cupuaçu, cobertura de chantilly e coco.", "", [["Média 25 cm", "350,00"]]]]}, {"n": "Tortas de casquinha (25 cm)", "i": [["Maracujá com chocolate", "270,00", "Casquinha de biscoito com mousse de chocolate e de maracujá, pedaços de chocolate e chantilly.", ""], ["Limão", "270,00", "Casquinha de biscoito com mousse de limão, chantilly e raspas de limão.", ""], ["Cupuaçu com queijo cuia", "270,00", "Casquinha de biscoito com creme de queijo cuia e doce de cupuaçu, chantilly e queijo cuia.", ""], ["Morango", "310,00", "Casquinha de biscoito com mousse e pedaços de morango, chantilly e morangos.", ""]]}, {"n": "Torta alemã", "i": [["Torta alemã", null, "Creme de leite entremeado com biscoito maisena, coberto com brigadeiro e raspas de chocolate. Feita no pirex.", "", [["Mini 11 x 17 cm", "31,00"], ["Pequena 14 x 21 cm", "120,00"], ["Média 17 x 27 cm", "185,00"], ["Grande 20 x 30 cm", "220,00"]]]]}, {"n": "Bolos", "i": [["Bolo Negão", null, "Massa de chocolate com cobertura de chocolate.", "", [["12 cm (Neguinho)", "60,00"], ["25 cm", "235,00"]]], ["Bolo Mestiço", null, "Massa mesclada com cobertura de brigadeiro preto e branco.", "", [["12 cm (Mesticinho)", "60,00"], ["25 cm", "235,00"]]], ["Bolo de Goiaba", null, "Massa branca amanteigada com cobertura de goiabada e queijo cuia.", "", [["12 cm (Goiabinha)", "60,00"], ["25 cm", "235,00"]]], ["Bolo de Queijo", null, "Massa branca amanteigada com cobertura de leite e queijo parmesão.", "", [["12 cm (Queijinho)", "60,00"], ["25 cm", "235,00"]]], ["Bolo com calda de maracujá", null, "Massa branca amanteigada banhada em calda de maracujá.", "", [["25 cm", "210,00"]]], ["Mini bolo com furo (8 cm)", null, "Maracujá, formigueiro, mesclado ou salva-vidas", "", null, [["Maracujá", [["Unidade", "18,50"]], ""], ["Formigueiro", [["Unidade", "18,50"]], ""], ["Mesclado", [["Unidade", "18,50"]], ""], ["Salva-vidas", [["Unidade", "18,50"]], ""]]]]}, {"n": "Bolos artísticos", "i": [["Bolos artísticos", "220,00", "Cobertura de chantininho ou glacê real. Massa branca ou mesclada. Recheios: doce de leite, chocolate, cupuaçu, doce de leite com cupuaçu ou doce de leite com ameixa. O preço depende do tamanho e da decoração: peça seu orçamento pelo WhatsApp.", ""]]}, {"n": "Mini bolos personalizados (12 cm)", "i": [["Mini bolo personalizado", null, "Massa branca recheada com doce de leite e cobertura de glacê.", "", [["Masculino", "90,00"], ["Feminino", "90,00"], ["Infantil", "90,00"], ["Rococó", "90,00"]]], ["Personalizado festivo", "105,00", "", ""], ["Mini artístico", "110,00", "Massa branca recheada com doce de leite e cobertura de mármore e glacê.", ""], ["Mini artístico decorativo", "110,00", "", ""], ["Neguinho decorado", "61,00", "Neguinho com acabamento em glacê.", ""], ["Neguinho festivo", "65,00", "Neguinho com acabamento em glacê e decoração da época.", ""]]}, {"n": "Doces", "i": [["Doce lanche", null, "Brigadeiro, uvinha, casadinho, mineiro, três amores, salva-vidas ou madalena", "", null, [["Brigadeiro", [["Unidade", "8,00"]], ""], ["Uvinha", [["Unidade", "8,00"]], ""], ["Casadinho", [["Unidade", "8,00"]], ""], ["Mineiro", [["Unidade", "8,00"]], ""], ["Três amores", [["Unidade", "8,00"]], ""], ["Salva-vidas", [["Unidade", "8,00"]], ""], ["Madalena", [["Unidade", "8,00"]], ""]]], ["Espeto de doces", null, "Brigadeiro e casadinho", "", [["Simples", "13,50"], ["Decorado", "20,00"]]], ["Bandeja com 10 doces", null, "", "", [["Brigadeiro", "20,00"], ["Casadinho", "20,00"], ["Sortidos", "20,00"]]], ["Prato de doces", null, "Sortidos ou só brigadeiro", "", null, [["Sortidos", [["25 doces", "50,00"], ["60 doces", "119,00"]], ""], ["Brigadeiro", [["25 doces", "50,00"]], ""]]], ["Bombom embalado", null, "Cupuaçu, ovomaltine, bacuri ou castanha-do-pará", "", null, [["Cupuaçu", [["Unidade", "10,00"]], ""], ["Ovomaltine", [["Unidade", "10,00"]], ""], ["Bacuri", [["Unidade", "10,00"]], ""], ["Castanha-do-pará", [["Unidade", "10,00"]], ""]]], ["Copo com brigadeiros", "20,00", "", ""], ["Doces finos embalados", null, "Sabores: romeu e julieta, castanha, Ovomaltine e cupuaçu.", "", [["3 unidades", "20,00"], ["4 unidades", "26,00"], ["7 unidades", "40,00"], ["9 unidades", "50,00"], ["10 unidades", "55,00"]]], ["Cento de doce coquetel tradicional", "195,00", "Brigadeiro, uvinha, mineiro, três amores, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu, casadinho e moranguinho", ""], ["Cento de doce fino coquetel", "400,00", "Romeu e julieta, castanha, Ovomaltine e cupuaçu", ""]]}, {"n": "Salgados", "i": [["Prato de salgados sortidos", null, "Coxinha, risole, quibe e bolinha de pizza", "", [["23 salgados", "47,00"], ["50 salgados", "102,00"]]], ["Cento de salgados coquetel", "200,00", "Coxinha, risole de camarão, quibe, bolinha de pizza e empadinha", ""], ["Prato de pãezinhos de batata (16 unid.)", "32,50", "Recheio de queijo", ""], ["Prato com 23 canudinhos", null, "", "", [["Frango ou queijo", "47,00"], ["Camarão", "53,00"], ["Sem recheio", "26,00"]]], ["Cento de bolinho de bacalhau", "240,00", "", ""], ["Cento de barquetes", "250,00", "", ""]]}, {"n": "Congelados (25 unid.)", "i": [["Salgados congelados", null, "", "", [["Sortidos", "42,00"], ["Coxinha", "42,00"], ["Quibe", "42,00"], ["Risole", "45,00"]]]]}, {"n": "Regionais", "i": [["Maniçoba congelada", null, "", "", [["250 g", "30,00"]]]]}, {"n": "Tortas salgadas", "i": [["Frango", null, "", "", [["1 pão (32 x 25 cm, 6 cm de altura)", "280,00"], ["2 pães (38 x 30 cm, 9 cm de altura)", "560,00"]]], ["Atum", null, "", "", [["1 pão (32 x 25 cm, 6 cm de altura)", "280,00"], ["2 pães (38 x 30 cm, 9 cm de altura)", "560,00"]]], ["Camarão", null, "", "", [["1 pão (32 x 25 cm, 6 cm de altura)", "286,00"], ["2 pães (38 x 30 cm, 9 cm de altura)", "572,00"]]], ["Bacalhau", null, "", "", [["1 pão (32 x 25 cm, 6 cm de altura)", "315,00"], ["2 pães (38 x 30 cm, 9 cm de altura)", "620,00"]]], ["Trança inteira", null, "", "", [["Frango", "100,00"], ["Bacalhau", "120,00"]]]]}, {"n": "Pães", "i": [["Pão de forma", "16,00", "", ""], ["Pão de chá", "14,50", "", ""], ["Pão de Rosas (pacote)", "27,00", "Massa caseira recheada com creme de queijo e banhada em calda de leite condensado. Pacote com 3 rosas.", ""], ["Pão de Rosas redondo", "140,00", "Massa caseira recheada com creme de queijo e banhada em calda de leite condensado. Com 9 rosas.", ""], ["Pão de batata (pacote)", "24,00", "", ""], ["Pão de batata com salame", "25,00", "", ""], ["Pão de batata redondo", null, "Pão caseiro de batata, sem recheio ou recheado com queijo, frango ou camarão.", "", [["Sem recheio", "80,00"], ["Frango ou queijo", "140,00"], ["Camarão", "150,00"]]]]}, {"n": "Recheios", "i": [["Recheio de queijo e frango", null, "", "", [["200 g", "27,00"], ["500 g", "60,00"]]], ["Recheio de camarão", null, "", "", [["200 g", "32,00"], ["500 g", "64,00"]]], ["Recheio de bacalhau", null, "", "", [["200 g", "40,00"], ["500 g", "80,00"]]]]}, {"n": "Biscoitos e pastilhas", "i": [["Monteiro Lopes", null, "Tradicional ou misto", "", [["Tradicional", "17,00"], ["Misto", "17,00"]]], ["Castaninha", "19,00", "", ""], ["Balas de cupuaçu", "10,00", "", ""], ["Cocada", "12,00", "", ""], ["Pastilhas", null, "Queijo ou maracujá", "", null, [["Queijo", [["Unidade", "10,00"], ["Cento embalado", "135,00"]], ""], ["Maracujá", [["Unidade", "10,00"], ["Cento embalado", "135,00"]], ""]]]]}, {"n": "Outros", "i": [["Pirulito de chocolate decorado", "15,00", "", ""], ["Pão de mel decorado", null, "", "", [["Estrela", "6,50"], ["Lanche", "15,00"], ["Com modelagem", "36,50"]]], ["Pão de mel embalado", null, "", "", [["4 unidades", "26,00"], ["5 unidades", "30,00"], ["8 unidades", "44,00"]]], ["Cupcake decorado", "20,00", "", ""], ["Cone de suspiro", "20,00", "", ""], ["Pirulito de suspiro", "20,00", "", ""], ["Pirulito de alfajor", "20,00", "", ""]]}]}, {"id": "cestas", "t": "Cestas", "src": "Somente por encomenda antecipada. Horários e taxa de entrega combinados pelo WhatsApp. Toque numa cesta para ver o que vem nela.", "c": [{"n": "Cestas", "i": [["Cesta de Café da Manhã", null, "Frutas, pães, doces sortidos, canudinho recheado 200 g (16 unid.), Pão de Rosas, pão de batata com salame, croutons, torradinhas de coração, Neguinho decorado, bolo caseiro, sachê de biscoitos, mini torta alemã, geleia, tartelete, creme de chocolate, iogurte, suco, leite 1 L, queijo e presunto fatiados, manteiga, açúcar, arranjo de flores naturais, talheres, cesta de vime, guardanapos de renda e de papel.", "", [["Com bule e xícara", "680,00"], ["Sem bule e xícara", "580,00"]]], ["Cesta de Lanche", null, "Adulto: doces sortidos, canudinho recheado 200 g, suco, tartelete, Neguinho decorado, refrigerante, sanduíche, Pão de Rosas, sachê de biscoitos, copo, guardanapo, arranjo de flores e cesta de vime. Infantil: doces sortidos, canudinho recheado 200 g, iogurte, cereal, achocolatado, chocolate, revista de passatempos, Neguinho decorado, sanduíche, copo, guardanapo e revista Recreio ou ursinho de pelúcia.", "", null, [["Adulto", [["Cesta", "352,00"]], ""], ["Infantil", [["Cesta", "352,00"]], ""]]], ["Caixa Festiva", "242,00", "Pão de Rosas ou canudinhos recheados, recheio de queijo, pacote de pão de batata, doces sortidos, castaninha, Monteiro Lopes, sachê de torradinhas de coração, Neguinho e geleia.", ""]]}]}, {"id": "kits", "t": "Kits", "src": "Somente por encomenda antecipada. Kits para festas em casa, no trabalho ou na escola. Toque num kit para ver os tamanhos.", "c": [{"n": "Kit Festa", "i": [["Kit Festa", null, "15 pessoas: torta pequena, 120 salgados, 60 doces (ou 1 pão de batata recheado), 3 refrigerantes de 2 L e descartáveis. 25 pessoas: torta média (ou 2 pães de batata recheados), 200 salgados, 100 doces, 5 refrigerantes e descartáveis.", "", [["15 pessoas", "540,00"], ["25 pessoas", "840,00"]]]]}, {"n": "Kit Escola", "i": [["Kit Escola", null, "Para aniversário na escola: 1 bolo artístico, 1 lanche por criança (5 doces e 5 salgados), suco ou refrigerantes pet de 2 L (1 a cada 5 crianças) e descartáveis.", "", [["15 crianças", "572,00"], ["20 crianças", "671,00"], ["25 crianças", "787,00"], ["30 crianças", "880,00"]]]]}]}];
-// FOTOS: para cada foto, uma linha "Produto|Sabor": "fotos/arquivo.jpg"
-const FOTOS={};
-{const P="fotos/",T={"Bacuri":"torta-bacuri","Do Chef":"torta-chef","Encantos do Pará":"torta-encantos","Nega Maluca ou Casadinho":"torta-nega-maluca","Cupuaçu":"torta-cupuacu","Castanha":"torta-castanha","Morango":"torta-morango"};
-for(const k in T)FOTOS["0:"+k]=P+T[k]+".jpg";
-Object.assign(FOTOS,{"0:Negão":P+"bolo-negao.jpg","0:Mestiço":P+"bolo-mestico.jpg","0:Goiaba com queijo cuia":P+"bolo-goiaba.jpg","0:Queijo":P+"bolo-queijo.jpg","0:Croissant ou esfirra":P+"croissant.jpg","0:Coxinha ou quibe":P+"coxinha.jpg","0:Maniçoba":P+"manicoba.jpg","0:Café Amorosa":P+"cafe-amorosa.jpg","0:Borda baronesa":P+"borda-baronesa.jpg","0:Frozen|Ovomaltine":P+"frozen-ovomaltine.jpg","0:Frozen|Napolitano":P+"frozen-napolitano.jpg","0:Frozen|Morango":P+"frozen-morango.jpg","1:Torta Bacuri":P+"torta-bacuri.jpg","1:Torta Chef":P+"torta-chef.jpg","1:Torta Encantos do Pará":P+"torta-encantos.jpg","1:Torta Nega Maluca":P+"torta-nega-maluca.jpg","1:Torta Cupuaçu":P+"torta-cupuacu.jpg","1:Torta Castanha":P+"torta-castanha.jpg","1:Torta Morango":P+"torta-morango.jpg","1:Bolo simples|Negão":P+"bolo-negao.jpg","1:Bolo simples|Mestiço":P+"bolo-mestico.jpg","1:Bolo simples|Goiaba":P+"bolo-goiaba.jpg","1:Bolo simples|Queijo":P+"bolo-queijo.jpg"});}
-{const P="fotos/",add=(k,...f)=>{FOTOS[k]=[].concat(FOTOS[k]||[],f.map(n=>P+n+".jpg"))};
-add("0:Bacuri","torta-bacuri-2","torta-bacuri-3");add("1:Torta Bacuri","torta-bacuri-2","torta-bacuri-3","torta-bacuri-inteira");
-add("1:Torta Encantos do Pará","torta-encantos-inteira");add("0:Do Chef","torta-chef-2");add("1:Torta Chef","torta-chef-2");
-add("0:Nega Maluca ou Casadinho","torta-casadinho","torta-casadinho-2");add("1:Torta Casadinho","torta-casadinho","torta-casadinho-2");
-add("0:Cupuaçu","torta-cupuacu-2");add("1:Torta Cupuaçu","torta-cupuacu-2");
-add("0:Mestiço","bolo-mestico-2");add("1:Bolo simples|Mestiço","bolo-mestico-2");add("0:Goiaba com queijo cuia","bolo-goiaba-2");add("1:Bolo simples|Goiaba","bolo-goiaba-2");}
-for(const k in FOTOS)if(k.startsWith("1:"))delete FOTOS[k];
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");Object.assign(FOTOS,{"1:Bolo simples|Negão":L("neguinho-1","neguinho-2"),"1:Bolo simples|Goiaba":L("goiabinha-1","goiabinha-2"),"1:Bolo simples|Com calda de maracujá":L("bolo-maracuja-2","bolo-maracuja-1"),"1:Torta Tropical":L("torta-tropical-2","torta-tropical-3","torta-tropical-1"),"0:Casquinhas":L("casquinha-limao","casquinha-maracuja-chocolate","casquinha-maracuja-queijo")});FOTOS["0:Morango"]=[].concat(FOTOS["0:Morango"],L("casquinha-morango"));}
-FOTOS["1:Torta Tropical"].push("fotos/torta-tropical-fatia.jpg");FOTOS["1:Bolos artísticos"]=[7,1,2,3,4,5,8,9,10,11].map(i=>"fotos/bolo-artistico-"+i+".jpg");FOTOS["1:Mini artístico"]=["fotos/bolo-artistico-6.jpg"];FOTOS["1:Bolo simples|Com calda de maracujá"].push("fotos/bolo-maracuja-fatia.jpg");
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");Object.assign(FOTOS,{"0:Risole de camarão":L("risole"),"0:Bolinho de bacalhau":L("bolinho-bacalhau"),"0:Pão de batata recheado":L("pao-batata-frango","pao-batata-queijo","pao-batata-camarao"),"0:Trança":L("tranca-frango","tranca-tomate-seco","tranca-mortadela"),"0:Hotçoba":L("hotcoba-2","hotcoba-1"),"0:Paraense":L("tartelete-paraense"),"0:Nega Maluca":L("tartelete-nega-maluca")});FOTOS["0:Coxinha ou quibe"]=[].concat(FOTOS["0:Coxinha ou quibe"],L("quibe"));FOTOS["0:Croissant ou esfirra"]=[].concat(FOTOS["0:Croissant ou esfirra"],L("esfirra"));}
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");const D=L("doce-brigadeiro","doce-casadinho","doce-uvinha","doce-tres-amores","doce-queijinho","doce-beijinho","doce-cupuacu","doce-salva-vidas","doce-madalena");Object.assign(FOTOS,{"0:Unha de caranguejo":L("unha-1","unha-2"),"0:Bombom embalado":L("bombom-2","bombom-1","bombom-3"),"0:Docinho":D,"1:Doce lanche":D});}
-{const A=(k,...v)=>{FOTOS[k]=[].concat(FOTOS[k]||[],v.map(x=>"fotos/"+x+".jpg"))};
-A("0:Borda baronesa","borda-baronesa-2");A("0:Frozen|Morango","frozen-morango-2");A("0:Do Chef","torta-chef-3");A("0:Casquinhas","casquinha-limao-fatia");
-const SG=["prato-salgados-3","prato-salgados-1","prato-salgados-2"];A("1:Prato de salgados sortidos",...SG);
-for(const n of["Frango","Atum","Camarão","Bacalhau"])A("1:"+n,"torta-salgada-1","torta-salgada-2","torta-salgada-fatia");
-for(const n of["Atum ou frango","Camarão","Bacalhau"])A("0:"+n,"sanduiche-1","sanduiche-2");
-A("1:Pão de batata redondo","pao-batata-redondo-2","pao-batata-redondo-1");A("1:Pão de batata (pacote)","pao-batata-pacote");A("1:Prato de pãezinhos de batata (16 unid.)","prato-paezinhos");
-A("0:Monteiro Lopes, rosquinha ou Monteiro Lopes misto","monteiro-1","monteiro-2");A("1:Monteiro Lopes ou misto","monteiro-1","monteiro-2");
-A("1:Prato com 23 canudinhos","canudinho");A("1:Prato de doces","prato-doces");
-A("0:Com chantilly","cafe-chantilly");A("0:Café com leite","cafe-leite-1","cafe-leite-2");A("0:Chocolate quente","chocolate-quente");A("0:Cappuccino com chantilly","cappuccino");
-A("1:Pão de Rosas","pao-rosas-1","pao-rosas-2");A("0:Pão de Rosas (fatia)","pao-rosas-fatia");
-A("1:Bolo simples|Queijo","bolo-queijo-int-2","bolo-queijo-int-1");A("1:Bolo simples|Mestiço","bolo-mestico-int-2","bolo-mestico-int-1");A("1:Bolo simples|Negão","bolo-negao-int");A("1:Bolo simples|Goiaba","bolo-goiaba-int");
-A("1:Morango","casquinha-morango-inteira");A("1:Cupuaçu com queijo cuia","casquinha-cupuacu-inteira");}
-FOTOS["1:Torta Bacuri"]=["fotos/torta-bacuri-inteira.jpg","fotos/torta-bacuri-inteira-2.jpg"];FOTOS["1:Torta Encantos do Pará"]="fotos/torta-encantos-inteira.jpg";
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");Object.assign(FOTOS,{"0:Tarteletes/Morango":L("tartelete-morango"),"0:Empada":L("empada-1","empada-2"),"0:Prestígio, Floresta Negra ou Chantifé":L("torta-prestigio","torta-floresta-negra"),"1:Maracujá com chocolate":L("casquinha-maracuja-chocolate-inteira"),"1:Torta Encantos do Pará":L("torta-encantos-inteira","torta-encantos-inteira-2")});FOTOS["1:Prato com 23 canudinhos"].push("fotos/canudinho-2.jpg");}
-// Fotos separadas por sabor
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg"),mv=(n,o)=>{FOTOS["1:"+n]=FOTOS["1:Bolo simples|"+o]};
-mv("Bolo Negão","Negão");mv("Bolo Mestiço","Mestiço");mv("Bolo de Goiaba","Goiaba");mv("Bolo de Queijo","Queijo");mv("Bolo com calda de maracujá","Com calda de maracujá");
-Object.assign(FOTOS,{"0:Tortas (fatia)/Nega Maluca":L("torta-nega-maluca"),"0:Casadinho":L("torta-casadinho","torta-casadinho-2"),
-"0:Morango (pão de ló)":L("torta-morango"),"0:Morango (casquinha)":L("casquinha-morango"),"0:Casquinha de cupuaçu":L("casquinha-maracuja-queijo"),"0:Casquinha de maracujá":L("casquinha-maracuja-chocolate"),"0:Casquinha de limão":L("casquinha-limao","casquinha-limao-fatia"),
-"0:Prestígio":L("torta-prestigio"),"0:Floresta Negra":L("torta-floresta-negra"),"0:Tarteletes/Cupuaçu":[],
-"0:Monteiro Lopes":L("monteiro-1","monteiro-2"),"1:Monteiro Lopes":L("monteiro-1","monteiro-2"),
-"0:Atum":L("sanduiche-1","sanduiche-2"),"0:Frango":L("sanduiche-1","sanduiche-2"),
-"0:Pão de batata com queijo":L("pao-batata-queijo"),"0:Pão de batata com frango":L("pao-batata-frango"),"0:Pão de batata com camarão":L("pao-batata-camarao"),
-"0:Croissant":L("croissant"),"0:Esfirra":L("esfirra"),"0:Trança de frango":L("tranca-frango"),"0:Trança de tomate seco":L("tranca-tomate-seco"),"0:Trança de mortadela":L("tranca-mortadela"),"0:Coxinha":L("coxinha"),"0:Quibe":L("quibe")});}
-// Fotos incluídas em 15/12/2026
-{const A=(k,...v)=>{FOTOS[k]=[].concat(FOTOS[k]||[],v.map(n=>"fotos/"+n+".jpg"))};
-A("0:Tostada","tostada");A("0:Cappuccino","cappuccino-xicara-1","cappuccino-xicara-2");A("0:Cappuccino flambado","cappuccino-flambado-1","cappuccino-flambado-2");A("0:Chá","cha-1","cha-2");
-A("0:Alemã","tartelete-alema");A("0:Limão","tartelete-limao");A("0:Empada","empada-3","empada-4");A("0:Frozen|Chocolate","frozen-chocolate");
-A("1:Morango","casquinha-morango-inteira-2","casquinha-morango-inteira-3");A("1:Torta Chef","torta-chef-inteira-1","torta-chef-inteira-2");A("1:Torta Prestígio","torta-prestigio-inteira");A("1:Pão de batata redondo","pao-batata-redondo-recheios");
-A("1:Mini bolo personalizado","mini-personalizado-1","mini-personalizado-2","mini-personalizado-3","mini-personalizado-4","mini-personalizado-5");
-A("2:Cesta de Café da Manhã","cesta-cafe-1","cesta-cafe-2","cesta-cafe-3","cesta-cafe-4","cesta-cafe-5");A("2:Cesta de Lanche|Adulto","cesta-lanche-1","cesta-lanche-2");A("2:Caixa Festiva","caixa-festiva-1","caixa-festiva-2");A("2:Kit Escola","kit-escola-1","kit-escola-2");}
-// Ajustes de fotos de 16/12/2026
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");Object.assign(FOTOS,{"0:Goiaba com queijo cuia":L("bolo-goiaba-2"),"0:Chá":L("cha-1"),
-"1:Torta Encantos do Pará":L("torta-encantos-inteira"),"1:Morango":L("casquinha-morango-inteira-2","casquinha-morango-inteira-3","casquinha-morango-inteira"),
-"1:Bolo Negão":L("neguinho-2","neguinho-1","bolo-negao-int"),"1:Prato com 23 canudinhos":L("canudinho-2"),
-"1:Pão de batata redondo":L("pao-batata-redondo-2","pao-batata-redondo-recheios","pao-batata-redondo-1"),
-"1:Pão de Rosas (pacote)":L("pao-rosas-2"),"1:Pão de Rosas redondo":L("pao-rosas-1")});}
-// Ajustes de fotos de 16/12/2026 (2)
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");Object.assign(FOTOS,{"1:Torta Casadinho":L("torta-casadinho-inteira-rosa","torta-casadinho-inteira-logo"),
-"1:Tortas de casquinha (25 cm)/Limão":L("casquinha-limao-inteira"),"1:Torta Nega Maluca":L("torta-nega-maluca-inteira"),
-"0:Castaninha":L("castaninha"),"1:Castaninha":L("castaninha"),
-"0:Monteiro Lopes":L("monteiro-1","monteiro-2","monteiro-3","monteiro-4"),"1:Monteiro Lopes":L("monteiro-1","monteiro-2","monteiro-3","monteiro-4"),
-"1:Torta Morango":L("torta-morango-inteira"),"1:Torta alemã":L("torta-alema"),"1:Espeto de doces":L("espeto-doces"),
-"1:Cento de doce fino coquetel":L("cento-doce-fino"),"1:Pão de chá":L("pao-cha"),"1:Pão de forma":L("pao-forma")});}
-// Produtos de nome igual em categorias diferentes: use "aba:Categoria/Produto"
-const fk=x=>FOTOS[x.si+":"+x.cat+"/"+x.n]?x.si+":"+x.cat+"/"+x.n:x.si+":"+x.n;
-// No produto aberto: foto deitada aparece inteira; foto em pé é cortada em quadrado, centralizada no produto
-const DEIT=new Set("torta-casadinho-inteira-rosa torta-casadinho-inteira-logo casquinha-limao-inteira torta-nega-maluca-inteira castaninha monteiro-3 monteiro-4 torta-morango-inteira espeto-doces cento-doce-fino cappuccino-xicara-2 cesta-cafe-1 cesta-cafe-4 cesta-lanche-1 cesta-lanche-2 pao-batata-redondo-recheios torta-chef-inteira-1 bombom-2 borda-baronesa-2 canudinho-2 casquinha-maracuja-queijo croissant doce-madalena esfirra goiabinha-1 hotcoba-1 manicoba mini-bolo-furo pao-batata-pacote pao-rosas-1 prato-paezinhos prato-salgados-1 prato-salgados-2 quibe risole sanduiche-2 tartelete-morango torta-chef-3 torta-chef tranca-frango tranca-tomate-seco".split(" "));
-const ar=s=>`aspect-ratio:${DEIT.has(s.replace(/^.*\/|\.jpg$/g,""))?"auto 3/2":"1"};object-position:${pos(s)}`;
-// Miniatura quadrada: onde centralizar o corte de cada foto, em % (sem linha aqui = centro)
-const MINI=Object.fromEntries("tostada 50;cappuccino-xicara-1 50;cappuccino-xicara-2 48;cha-1 50;cha-2 50;cappuccino-flambado-1 100;cappuccino-flambado-2 28;casquinha-morango-inteira-2 96;casquinha-morango-inteira-3 85;cesta-cafe-1 47;cesta-cafe-2 100;cesta-cafe-3 60;cesta-cafe-4 50;cesta-cafe-5 55;cesta-lanche-1 47;cesta-lanche-2 60;tartelete-alema 66;pao-batata-redondo-recheios 48;caixa-festiva-1 50;caixa-festiva-2 50;empada-3 100;empada-4 100;frozen-chocolate 56;mini-personalizado-1 81;mini-personalizado-2 87;mini-personalizado-3 83;mini-personalizado-4 86;mini-personalizado-5 50;kit-escola-1 50;kit-escola-2 100;torta-chef-inteira-1 49;torta-chef-inteira-2 50;torta-prestigio-inteira 98;tartelete-limao 100;bolinho-bacalhau 100;bolo-goiaba-2 98;bolo-goiaba-int 57;bolo-goiaba 74;bolo-maracuja-1 65;bolo-maracuja-2 100;bolo-maracuja-fatia 98;bolo-mestico-2 100;bolo-mestico-int-1 50;bolo-mestico-int-2 100;bolo-mestico 68;bolo-negao-int 77;bolo-negao 100;bolo-queijo-int-1 9;bolo-queijo-int-2 100;bolo-queijo 100;bombom-1 100;bombom-2 26;bombom-3 65;borda-baronesa-2 50;borda-baronesa 78;cafe-amorosa 47;cafe-chantilly 79;cafe-leite-1 53;cafe-leite-2 80;canudinho 100;canudinho-2 56;cappuccino 79;casquinha-cupuacu-inteira 100;casquinha-limao-fatia 98;casquinha-limao 98;casquinha-maracuja-chocolate 74;casquinha-maracuja-chocolate-inteira 100;casquinha-maracuja-queijo 50;casquinha-morango-inteira 71;casquinha-morango 47;chocolate-quente 99;coxinha 100;croissant 56;doce-beijinho 100;doce-brigadeiro 100;doce-casadinho 100;doce-cupuacu 100;doce-madalena 56;doce-queijinho 100;doce-salva-vidas 100;doce-tres-amores 100;doce-uvinha 100;empada-1 100;empada-2 100;esfirra 47;frozen-morango-2 65;frozen-morango 51;frozen-napolitano 42;frozen-ovomaltine 48;goiabinha-1 47;goiabinha-2 95;hotcoba-1 65;hotcoba-2 100;manicoba 41;mini-bolo-furo 92;monteiro-1 100;monteiro-2 89;neguinho-1 27;neguinho-2 89;pao-batata-camarao 86;pao-batata-frango 100;pao-batata-pacote 56;pao-batata-queijo 89;pao-batata-redondo-1 100;pao-batata-redondo-2 100;pao-rosas-1 71;pao-rosas-2 62;pao-rosas-fatia 83;prato-doces 77;prato-salgados-1 41;prato-salgados-2 44;prato-salgados-3 95;quibe 17;risole 56;sanduiche-1 71;sanduiche-2 20;tartelete-morango 20;tartelete-nega-maluca 80;tartelete-paraense 100;torta-bacuri-2 77;torta-bacuri-3 48;torta-bacuri-inteira-2 68;torta-bacuri-inteira 95;torta-bacuri 85;torta-casadinho-2 89;torta-casadinho 98;torta-castanha 80;torta-chef-2 62;torta-chef-3 41;torta-chef 41;torta-cupuacu-2 81;torta-cupuacu 97;torta-encantos-inteira 77;torta-encantos-inteira-2 100;torta-encantos 67;torta-floresta-negra 74;torta-prestigio 68;torta-morango 92;torta-nega-maluca 79;torta-salgada-1 100;torta-salgada-2 100;torta-salgada-fatia 86;torta-tropical-1 35;torta-tropical-2 80;torta-tropical-3 100;torta-tropical-fatia 88;tranca-frango 38;tranca-mortadela 100;tranca-tomate-seco 11;unha-1 83;unha-2 82;bolo-artistico-1 20;bolo-artistico-3 65;bolo-artistico-4 15;bolo-artistico-9 25;bolo-artistico-10 20".split(";").map(l=>l.split(" ")));
-const pos=s=>{const v=MINI[s.replace(/^.*\/|\.jpg$/g,"")]??50;return v+"% "+v+"%"};
-const first=v=>v?[].concat(v)[0]:null;
-const thumbSrc=x=>first(FOTOS[fk(x)])||(x.s?x.s.map(f=>first(FOTOS[fk(x)+"|"+f[0]])).find(Boolean):null);
-S.splice(2,2,{"id":"cestas-kits","t":"Cestas e Kits","src":"Somente por encomenda, até 24h antes, pelo WhatsApp da Unidade Gentil.","c":[
-{"n":"Para presentear","i":[
-["Cesta de Café da Manhã",null,"Café da manhã completo numa cesta de vime, com flores naturais.","",[["Com bule e xícara","680,00"],["Sem bule e xícara","580,00"]],null,"Mais de 25 itens · pães, doces, bolo, frutas e flores",["Frutas","Pães","Doces sortidos","Canudinho recheado 200 g (16 unid.)","Pão de Rosas","Pão de batata com salame","Croutons","Torradinhas de coração","Neguinho decorado","Bolo caseiro","Sachê de biscoitos","Mini torta alemã","Tartelete","Geleia","Creme de chocolate","Iogurte","Suco","Leite 1 L","Queijo e presunto fatiados","Manteiga e açúcar","Arranjo de flores naturais","Bule e xícara (opcional)","Talheres","Guardanapos de renda e de papel","Cesta de vime"]],
-["Cesta de Lanche",null,"Escolha a versão adulto ou infantil.","",null,[["Adulto",[["Cesta","352,00"]],"",["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Tartelete","Neguinho decorado","Pão de Rosas","Sachê de biscoitos","Suco","Refrigerante","Copo e guardanapo","Arranjo de flores","Cesta de vime"]],["Infantil",[["Cesta","352,00"]],"",["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Neguinho decorado","Iogurte","Cereal","Achocolatado","Chocolate","Revista de passatempos","Revista Recreio ou ursinho de pelúcia","Copo e guardanapo"]]],"Adulto ou infantil · lanche completo com Neguinho"],
-["Caixa Festiva","242,00","Uma caixa com os clássicos da Amorosa.","",null,null,"Pães, biscoitos, doces e Neguinho",["Pão de Rosas ou canudinhos recheados","Recheio de queijo","Pacote de pão de batata","Doces sortidos","Castanhinha","Monteiro Lopes","Sachê de torradinhas de coração","Neguinho","Geleia"]]]},
-{"n":"Festa em casa ou no trabalho","i":[
-["Kit Festa",null,"Para servir em casa ou no trabalho.","",null,[["15 pessoas",[["Kit","540,00"]],"",["1 torta pequena","120 salgados","60 doces (ou 1 pão de batata recheado)","3 refrigerantes de 2 L","Kit de descartáveis"]],["25 pessoas",[["Kit","840,00"]],"",["1 torta média (ou 2 pães de batata recheados)","200 salgados","100 doces","5 refrigerantes de 2 L","Kit de descartáveis"]]],"Para 15 ou 25 pessoas · torta, salgados, doces e refri"]]},
-{"n":"Festa na escola","i":[
-["Kit Escola",null,"Para o aniversário na escola.","",null,[["15 crianças",[["Kit","572,00"]],"",["1 bolo artístico","15 lanches (5 doces e 5 salgados cada)","Suco ou 3 refrigerantes pet de 2 L","Descartáveis"]],["20 crianças",[["Kit","671,00"]],"",["1 bolo artístico","20 lanches (5 doces e 5 salgados cada)","Suco ou 4 refrigerantes pet de 2 L","Descartáveis"]],["25 crianças",[["Kit","787,00"]],"",["1 bolo artístico","25 lanches (5 doces e 5 salgados cada)","Suco ou 5 refrigerantes pet de 2 L","Descartáveis"]],["30 crianças",[["Kit","880,00"]],"",["1 bolo artístico","30 lanches (5 doces e 5 salgados cada)","Suco ou 6 refrigerantes pet de 2 L","Descartáveis"]]],"De 15 a 30 crianças · bolo artístico, lanches e bebida"]]}]});
-// ALERGÊNICOS: "aba:Categoria/Produto" ou "aba:Produto" -> [alergia, detalhe]. Só o que está no nome, na descrição ou visível na foto.
-const O="oleaginosas",M="frutos do mar",X="peixe",A="amendoim";
-const ALERG={"0:Tortas (fatia)/Castanha":[[O]],"0:Encantos do Pará":[[O]],"0:Paraense":[[O]],"0:Castaninha":[[O]],"0:Bombom embalado":[[O,"sabor castanha"]],
-"0:Pães e sanduíches/Camarão":[[M]],"0:Pães e sanduíches/Atum":[[X]],"0:Pães e sanduíches/Bacalhau":[[X]],"0:Empada":[[M,"camarão"],[X,"bacalhau"]],"0:Pão de batata com camarão":[[M]],"0:Trança de bacalhau":[[X]],"0:Unha de caranguejo":[[M]],"0:Risole de camarão":[[M]],"0:Bolinho de bacalhau":[[X]],
-"1:Torta Castanha":[[O]],"1:Torta Encantos do Pará":[[O]],"1:Torta Tropical":[[O]],"1:Castaninha":[[O]],"1:Cento de doce coquetel tradicional":[[O,"cajuzinho"]],"1:Cento de doce fino coquetel":[[O,"sabor castanha"]],"1:Doces finos embalados":[[O,"sabor castanha"]],
-"1:Prato de salgados sortidos":[[M,"risole"]],"1:Cento de salgados coquetel":[[M,"risole de camarão"]],"1:Salgados congelados":[[M,"risole"]],"1:Prato com 23 canudinhos":[[M,"recheio de camarão"]],"1:Cento de bolinho de bacalhau":[[X]],
-"1:Tortas salgadas/Atum":[[X]],"1:Tortas salgadas/Camarão":[[M]],"1:Tortas salgadas/Bacalhau":[[X]],"1:Trança inteira":[[X,"bacalhau"]],"1:Pão de batata redondo":[[M,"recheio de camarão"]],"1:Recheio de camarão":[[M]],"1:Recheio de bacalhau":[[X]],"2:Caixa Festiva":[[O,"Castanhinha"]],"2:Cesta de Café da Manhã":[["pode conter oleaginosas","cajuzinho"]],"2:Cesta de Lanche":[["pode conter oleaginosas","cajuzinho"]],"2:Kit Festa":[["pode conter oleaginosas","cajuzinho"],["pode conter frutos do mar","risole de camarão"]],"2:Kit Escola":[["pode conter oleaginosas","cajuzinho"],["pode conter frutos do mar","risole de camarão"]]};
-const alerg=x=>ALERG[x.si+":"+x.cat+"/"+x.n]||ALERG[x.si+":"+x.n];
-// DISPONIBILIDADE (aba Pague e Leve): "Produto": "P" (costuma ter na loja) ou "E" (somente por encomenda antecipada)
+// ===== DADOS DO CARDÁPIO =====
+// Abas: 0 Comer na loja, 1 Para levar, 2 Cestas e Kits, 3 Natal e Ano Novo.
+// Produto: [nome, preço, descrição, opções, sabores, resumo, itens]
+//   preço: texto como "31,00"; null quando o preço vem das opções ou dos sabores
+//   opções: [[rótulo, preço], ...]; sabores: [[sabor, opções, itens], ...]
+//   resumo e itens: só em Cestas e Kits (texto curto da lista e o que vem dentro)
+//   Uma quebra de linha (\n) na descrição vira uma linha separada no painel.
+const S=[
+{id:"comer-na-loja",t:"Comer na loja",src:"Para consumir na loja. Tortas inteiras, encomendas e produtos para levar estão na aba Para levar.",c:[
+{n:"Tortas (fatia)",i:[
+["Nega Maluca","31,00","Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate."],
+["Casadinho","31,00","Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho."],
+["Cupuaçu","32,00","Pão de ló branco com creme de cupuaçu, cobertura de chantilly e doce de cupuaçu."],
+["Morango (pão de ló)","34,00","Pão de ló branco com creme e pedaços de morango, cobertura de marshmallow, calda de morango e morangos."],
+["Tropical","34,00","Pão de ló branco com creme de doce de leite, abacaxi e pêssego, coberta com chantilly, castanha de caju, abacaxi, pêssego e cereja."],
+["Morango (casquinha)","34,00","Casquinha de biscoito com mousse e pedaços de morango, chantilly e morangos."],
+["Casquinha de cupuaçu","32,00","Casquinha de biscoito com creme de queijo cuia e doce de cupuaçu, chantilly e queijo cuia."],
+["Casquinha de maracujá","32,00","Casquinha de biscoito com mousse de chocolate e de maracujá, pedaços de chocolate e chantilly."],
+["Casquinha de limão","32,00","Casquinha de biscoito com mousse de limão, chantilly e raspas de limão."],
+["Do Chef","35,00","Pão de ló de chocolate com morango e creme, cobertura de ganache de chocolate e morangos."],
+["Encantos do Pará","35,00","Pão de ló branco com uma camada de creme de castanha e outra de cupuaçu, coberta com ganache branco e castanha."],
+["Prestígio","31,00","Pão de ló de chocolate com creme de coco, cobertura de mousse de chocolate e doce de coco."],
+["Floresta Negra","31,00","Pão de ló de chocolate com mousse de chocolate, chantilly e cereja, decorada com chantilly, cereja e granulado."],
+["Bacuri","35,00","Pão de ló branco com creme de bacuri, cobertura de chantilly e creme de bacuri."]]},
+{n:"Bolos (fatia)",i:[
+["Negão","25,00","Massa de chocolate com cobertura de chocolate."],
+["Mestiço","25,00","Massa mesclada com cobertura de brigadeiro preto e branco."],
+["Goiabada com queijo cuia","25,00","Massa branca amanteigada com cobertura de goiabada e queijo cuia."],
+["Queijo","25,00","Massa branca amanteigada com cobertura de leite e queijo parmesão."]]},
+{n:"Docinhos",i:[
+["Docinho","8,00","Brigadeiro, uvinha, casadinho, mineiro, três amores ou cajuzinho"],
+["Bombom embalado","10,00","Ovomaltine, cupuaçu, castanha ou bacuri"]]},
+{n:"Tarteletes",i:[
+["Morango","20,00","Casquinha de biscoito com creme e pedaços de morango."],
+["Maracujá","18,00","Casquinha de biscoito com mousse de maracujá e chantilly."],
+["Cupuaçu","18,00","Casquinha de biscoito com mousse de cupuaçu e chantilly."],
+["Limão","18,00","Casquinha de biscoito com mousse de limão e chantilly."],
+["Alemã","18,00","Creme da torta alemã, biscoito maisena e cobertura de chocolate com raspas."],
+["Nega Maluca","18,00","Pão de ló de chocolate com creme de chocolate e pedaços de chocolate ao leite."],
+["Paraense","19,00","Cupuaçu, castanha-do-pará e iogurte grego"]]},
+{n:"Biscoitos",i:[
+["Monteiro Lopes",null,"Tradicional ou misto",[["Tradicional","17,00"],["Misto","17,00"]]],
+["Pastilhas de maracujá","10,00"],
+["Pastilhas de queijo","10,00"],
+["Cocada","12,00"],
+["Castanhinha","19,00"],
+["Balas de cupuaçu","10,00"]]},
+{n:"Pães e sanduíches",i:[
+["Tostada",null,"Pão de forma tostado, com manteiga ou queijo.",[["2 fatias","6,00"],["4 fatias","12,00"]]],
+["Pão de Rosas (fatia)","17,00","Massa caseira recheada com creme de queijo e banhada em calda de leite condensado."],
+["Sanduíche Amoroso",null,"Pão de forma (branco ou integral) com creme do sabor escolhido e alface.\nOpcional: gratinado com uma camada de creme de queijo.",null,[["Atum",[["Petit (meio sanduíche)","14,50"],["Amoroso","26,00"]]],["Frango",[["Petit (meio sanduíche)","14,50"],["Amoroso","26,00"]]],["Camarão",[["Petit (meio sanduíche)","16,00"],["Amoroso","27,50"]]],["Bacalhau",[["Petit (meio sanduíche)","17,50"],["Amoroso","32,00"]]]]]]},
+{n:"Regionais",i:[
+["Hotçoba","13,50"],
+["Maniçoba",null,"",[["Porção","32,00"],["Quilo","105,00"]]]]},
+{n:"Salgados de forno",i:[
+["Pão de batata com queijo","16,80"],
+["Pão de batata com frango","16,80"],
+["Pão de batata com camarão","17,50"],
+["Croissant","16,00"],
+["Esfirra","16,00"],
+["Empada",null,"",[["Frango ou queijo","15,00"],["Camarão","16,50"],["Bacalhau","22,00"]]],
+["Trança de frango","18,00"],
+["Trança de tomate seco","18,00"],
+["Trança de mortadela","18,00"],
+["Trança de bacalhau","22,00"]]},
+{n:"Salgados fritos",i:[
+["Unha de caranguejo","21,00"],
+["Coxinha","16,50"],
+["Quibe","16,50"],
+["Risole de camarão","17,00"],
+["Bolinho de bacalhau","20,00"],
+["Porção de canudinhos (8 unid.)","18,00","Recheio de camarão, frango ou queijo."]]},
+{n:"Cafés",i:[
+["Café Amorosa","9,00"],
+["Expresso gourmet","10,00","Café expresso mais forte."],
+["Expresso duplo","16,00"],
+["Café com leite",null,"Café expresso com um pouco de leite.",[["Pequeno","9,00"],["Grande","14,00"]]],
+["Café com leite desnatado","14,00"],
+["Café com leite sem lactose","14,00"],
+["Café com leite e chantilly","18,00"],
+["Cappuccino","16,00"],
+["Cappuccino com chantilly","18,00"],
+["Cappuccino flambado","16,00"],
+["Chantyfé",null,"",[["Com leite","16,00"],["Com chantilly","18,00"],["Flambado","16,00"]]],
+["Leite","7,00","Leite quente."],
+["Borda baronesa","3,50"],
+["Porção de leite","3,00"],
+["Porção de chantilly","4,50"]]},
+{n:"Chocolate quente e chá",i:[
+["Chocolate quente",null,"",[["Tradicional","16,00"],["Flambado","16,00"],["Com chantilly","18,00"]]],
+["Chá","9,00","Pergunte na loja os sabores do dia."]]},
+{n:"Frozen",i:[
+["Frozen",null,"Ovomaltine, napolitano, morango, cappuccino ou chocolate",null,[["Ovomaltine",[["Grande","22,00"],["Mini","15,00"]]],["Napolitano",[["Grande","22,00"],["Mini","15,00"]]],["Morango",[["Grande","22,00"],["Mini","15,00"]]],["Cappuccino",[["Grande","22,00"],["Mini","15,00"]]],["Chocolate",[["Grande","22,00"],["Mini","15,00"]]]]]]},
+{n:"Bebidas",i:[
+["Água mineral",null,"",[["Sem gás (350 ml)","6,50"],["Com gás (350 ml)","8,50"]]],
+["Água de coco (300 ml)","7,50"],
+["Refrigerante lata","8,00","Coca-Cola, Fanta, Guaraná ou Soda"],
+["Suco natural",null,"Laranja, abacaxi com hortelã, cupuaçu, goiaba, acerola, maracujá ou graviola",[["Só a fruta","16,50"],["Com leite","19,50"]]],
+["Suco de uva integral (Perini)","18,00"]]}]},
+{id:"levar-ou-encomendar",t:"Para levar",src:"Pedidos pelo WhatsApp da Unidade Gentil. Produtos por encomenda: peça até 24h antes (bolos artísticos, até 5 dias antes).",c:[
+{n:"Tortas",i:[
+["Torta de Casadinho",null,"Pão de ló branco com creme de chocolate, cobertura de marshmallow, calda de chocolate e docinhos casadinho.",[["Mini 12 cm","70,00"],["Pequena 18 cm","210,00"],["Média 25 cm","300,00"]]],
+["Torta Nega Maluca",null,"Pão de ló de chocolate com mousse e pedaços de chocolate, coberta com mousse e raspas de chocolate.",[["Mini 12 cm","70,00"],["Pequena 18 cm","210,00"],["Média 25 cm","300,00"]]],
+["Torta de Cupuaçu",null,"Pão de ló branco com creme de cupuaçu, cobertura de chantilly e doce de cupuaçu.",[["Mini 12 cm","72,00"],["Pequena 18 cm","215,00"],["Média 25 cm","305,00"]]],
+["Torta de Morango",null,"Pão de ló branco com creme e pedaços de morango, cobertura de marshmallow, calda de morango e morangos.",[["Mini 12 cm","80,00"],["Pequena 18 cm","220,00"],["Média 25 cm","315,00"]]],
+["Torta Tropical",null,"Pão de ló branco com creme de doce de leite, abacaxi e pêssego, coberta com chantilly, castanha de caju, abacaxi, pêssego e cereja.",[["Mini 12 cm","80,00"],["Pequena 18 cm","220,00"],["Média 25 cm","315,00"]]],
+["Torta de Bacuri",null,"Pão de ló branco com creme de bacuri, cobertura de chantilly e creme de bacuri.",[["Mini 12 cm","85,00"],["Pequena 18 cm","230,00"],["Média 25 cm","350,00"]]],
+["Torta do Chef",null,"Pão de ló de chocolate com morango e creme, cobertura de ganache de chocolate e morangos.",[["Mini 12 cm","85,00"],["Média 25 cm","350,00"]]],
+["Torta Encantos do Pará",null,"Pão de ló branco com uma camada de creme de castanha e outra de cupuaçu, coberta com ganache branco e castanha.",[["Mini 12 cm","85,00"],["Média 25 cm","350,00"]]],
+["Torta Prestígio",null,"Pão de ló de chocolate com creme de coco, cobertura de mousse de chocolate e doce de coco.",[["Média 25 cm","300,00"]]],
+["Torta Floresta Negra",null,"Pão de ló de chocolate com mousse de chocolate, chantilly e cereja, decorada com chantilly, cereja e granulado.",[["Média 25 cm","300,00"]]],
+["Torta Chantyfé",null,"Pão de ló branco com calda de café e creme de baunilha, cobertura de marshmallow de café e grãos de café.",[["Média 25 cm","300,00"]]],
+["Torta de Castanhas",null,"Pão de ló branco com creme de castanha, cobertura de leite condensado, castanha-do-pará e creme de castanha.",[["Média 25 cm","315,00"]]],
+["Torta Maria Izabel",null,"Pão de ló branco com creme de bacuri ou de cupuaçu, cobertura de chantilly e coco.",[["Média 25 cm","350,00"]]]]},
+{n:"Tortas de casquinha (25 cm)",i:[
+["Maracujá com chocolate","270,00","Casquinha de biscoito com mousse de chocolate e de maracujá, pedaços de chocolate e chantilly."],
+["Limão","270,00","Casquinha de biscoito com mousse de limão, chantilly e raspas de limão."],
+["Cupuaçu com queijo cuia","270,00","Casquinha de biscoito com creme de queijo cuia e doce de cupuaçu, chantilly e queijo cuia."],
+["Morango","310,00","Casquinha de biscoito com mousse e pedaços de morango, chantilly e morangos."]]},
+{n:"Torta alemã",i:[
+["Torta alemã",null,"Creme de leite entremeado com biscoito maisena, coberto com brigadeiro e raspas de chocolate. Feita no pirex.",[["Mini 11 x 17 cm","31,00"],["Pequena 14 x 21 cm","120,00"],["Média 17 x 27 cm","185,00"],["Grande 20 x 30 cm","220,00"]]]]},
+{n:"Pães",i:[
+["Pão de forma","16,00"],
+["Pão de chá","14,50"],
+["Pão de Rosas (pacote)","27,00","Massa caseira recheada com creme de queijo e banhada em calda de leite condensado. Pacote com 3 rosas."],
+["Pão de Rosas redondo","140,00","Massa caseira recheada com creme de queijo e banhada em calda de leite condensado. Com 9 rosas."],
+["Pão de batata (pacote)","24,00"],
+["Pão de batata com salame","25,00"],
+["Pão de batata redondo",null,"Pão caseiro de batata, sem recheio ou recheado com queijo, frango ou camarão.",[["Sem recheio","80,00"],["Frango ou queijo","140,00"],["Camarão","150,00"]]]]},
+{n:"Bolos",i:[
+["Bolo Negão",null,"Massa de chocolate com cobertura de chocolate.",[["12 cm (Neguinho)","60,00"],["25 cm","235,00"]]],
+["Bolo Mestiço",null,"Massa mesclada com cobertura de brigadeiro preto e branco.",[["12 cm (Mesticinho)","60,00"],["25 cm","235,00"]]],
+["Bolo de Goiaba",null,"Massa branca amanteigada com cobertura de goiabada e queijo cuia.",[["12 cm (Goiabinha)","60,00"],["25 cm","235,00"]]],
+["Bolo de Queijo",null,"Massa branca amanteigada com cobertura de leite e queijo parmesão.",[["12 cm (Queijinho)","60,00"],["25 cm","235,00"]]],
+["Bolo com calda de maracujá",null,"Massa branca amanteigada banhada em calda de maracujá.",[["25 cm","210,00"]]],
+["Mini bolo com furo (8 cm)",null,"Maracujá, formigueiro, mesclado ou salva-vidas",null,[["Maracujá",[["Unidade","18,50"]]],["Formigueiro",[["Unidade","18,50"]]],["Mesclado",[["Unidade","18,50"]]],["Salva-vidas",[["Unidade","18,50"]]]]]]},
+{n:"Salgados",i:[
+["Prato de salgados sortidos",null,"Coxinha, risole, quibe e bolinha de pizza",[["23 salgados","47,00"],["50 salgados","102,00"]]],
+["Cento de salgados coquetel","200,00","Coxinha, risole de camarão, quibe, bolinha de pizza e empadinha"],
+["Prato de pãezinhos de batata (16 unid.)","32,50","Recheio de queijo"],
+["Prato com 23 canudinhos",null,"",[["Frango ou queijo","47,00"],["Camarão","53,00"],["Sem recheio","26,00"]]],
+["Cento de bolinho de bacalhau","240,00"],
+["Cento de barquetes","250,00"]]},
+{n:"Doces",i:[
+["Doce lanche",null,"Brigadeiro, uvinha, casadinho, mineiro, três amores, salva-vidas, madalena, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu ou moranguinho",null,[["Brigadeiro",[["Unidade","8,00"]]],["Uvinha",[["Unidade","8,00"]]],["Casadinho",[["Unidade","8,00"]]],["Mineiro",[["Unidade","8,00"]]],["Três amores",[["Unidade","8,00"]]],["Salva-vidas",[["Unidade","8,00"]]],["Madalena",[["Unidade","8,00"]]],["Cajuzinho",[["Unidade","8,00"]]],["Romeu e Julieta",[["Unidade","8,00"]]],["Olho de sogra",[["Unidade","8,00"]]],["Beijinho",[["Unidade","8,00"]]],["Delícia de cupuaçu",[["Unidade","8,00"]]],["Moranguinho",[["Unidade","8,00"]]]]],
+["Espeto de doces",null,"Brigadeiro e casadinho",[["Simples","13,50"],["Decorado","20,00"]]],
+["Bandeja com 10 doces",null,"",[["Brigadeiro","20,00"],["Casadinho","20,00"],["Sortidos","20,00"]]],
+["Prato de doces",null,"Sortidos ou só brigadeiro",null,[["Sortidos",[["25 doces","50,00"],["60 doces","119,00"]]],["Brigadeiro",[["25 doces","50,00"]]]]],
+["Bombom embalado",null,"Cupuaçu, ovomaltine, bacuri ou castanha-do-pará",null,[["Cupuaçu",[["Unidade","10,00"]]],["Ovomaltine",[["Unidade","10,00"]]],["Bacuri",[["Unidade","10,00"]]],["Castanha-do-pará",[["Unidade","10,00"]]]]],
+["Copo com brigadeiros","20,00"],
+["Doces finos embalados",null,"Sabores: romeu e julieta, castanha, Ovomaltine e cupuaçu.",[["3 unidades","20,00"],["4 unidades","26,00"],["7 unidades","40,00"],["9 unidades","50,00"],["10 unidades","55,00"]]],
+["Cento de doce coquetel tradicional","195,00","Brigadeiro, uvinha, mineiro, três amores, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu, casadinho e moranguinho"],
+["Cento de doce fino coquetel","400,00","Romeu e julieta, castanha, Ovomaltine e cupuaçu"]]},
+{n:"Mini bolos personalizados (12 cm)",i:[
+["Mini bolo personalizado",null,"Massa branca recheada com doce de leite e cobertura de glacê.",[["Masculino","90,00"],["Feminino","90,00"],["Infantil","90,00"],["Rococó","90,00"]]],
+["Mini artístico","110,00","Massa branca recheada com doce de leite e cobertura de mármore e glacê."],
+["Neguinho decorado","61,00","Neguinho com acabamento em glacê."]]},
+{n:"Biscoitos e pastilhas",i:[
+["Monteiro Lopes",null,"Tradicional ou misto",[["Tradicional","17,00"],["Misto","17,00"]]],
+["Castanhinha","19,00"],
+["Balas de cupuaçu","10,00"],
+["Cocada","12,00"],
+["Pastilhas",null,"Queijo ou maracujá",null,[["Queijo",[["Unidade","10,00"],["Cento embalado","135,00"]]],["Maracujá",[["Unidade","10,00"],["Cento embalado","135,00"]]]]]]},
+{n:"Bolos artísticos",i:[
+["Bolos artísticos","220,00","Cobertura de chantininho ou glacê real. Massa branca ou mesclada. Recheios: doce de leite, chocolate, cupuaçu, doce de leite com cupuaçu ou doce de leite com ameixa. O preço depende do tamanho e da decoração: peça seu orçamento pelo WhatsApp."]]},
+{n:"Congelados (25 unid.)",i:[
+["Salgados congelados",null,"",[["Sortidos","42,00"],["Coxinha","42,00"],["Quibe","42,00"],["Risole","45,00"]]]]},
+{n:"Regionais",i:[
+["Maniçoba congelada",null,"",[["250 g","30,00"]]]]},
+{n:"Tortas salgadas",i:[
+["Frango",null,"",[["1 pão (32 x 25 cm, 6 cm de altura)","280,00"],["2 pães (38 x 30 cm, 9 cm de altura)","560,00"]]],
+["Atum",null,"",[["1 pão (32 x 25 cm, 6 cm de altura)","280,00"],["2 pães (38 x 30 cm, 9 cm de altura)","560,00"]]],
+["Camarão",null,"",[["1 pão (32 x 25 cm, 6 cm de altura)","286,00"],["2 pães (38 x 30 cm, 9 cm de altura)","572,00"]]],
+["Bacalhau",null,"",[["1 pão (32 x 25 cm, 6 cm de altura)","315,00"],["2 pães (38 x 30 cm, 9 cm de altura)","620,00"]]],
+["Trança inteira",null,"",[["Frango","100,00"],["Bacalhau","120,00"]]]]},
+{n:"Recheios",i:[
+["Recheio de queijo e frango",null,"",[["200 g","27,00"],["500 g","60,00"]]],
+["Recheio de camarão",null,"",[["200 g","32,00"],["500 g","64,00"]]],
+["Recheio de bacalhau",null,"",[["200 g","40,00"],["500 g","80,00"]]]]},
+{n:"Outros",i:[
+["Pirulito de chocolate decorado","15,00"],
+["Pão de mel decorado",null,"",[["Estrela","6,50"],["Lanche","15,00"],["Com modelagem","36,50"]]],
+["Pão de mel embalado",null,"",[["4 unidades","26,00"],["5 unidades","30,00"],["8 unidades","44,00"]]],
+["Cupcake decorado","20,00"],
+["Cone de suspiro","20,00"],
+["Pirulito de suspiro","20,00"],
+["Pirulito de alfajor","20,00"]]}]},
+{id:"cestas-kits",t:"Cestas e Kits",src:"Somente por encomenda, até 24h antes, pelo WhatsApp da Unidade Gentil.",c:[
+{n:"Para presentear",i:[
+["Cesta de Café da Manhã",null,"Café da manhã completo numa cesta de vime, com flores naturais.",[["Com bule e xícara","680,00"],["Sem bule e xícara","580,00"]],null,"Mais de 25 itens · pães, doces, bolo, frutas e flores",["Frutas","Pães","Doces sortidos","Canudinho recheado 200 g (16 unid.)","Pão de Rosas","Pão de batata com salame","Croutons","Torradinhas de coração","Neguinho decorado","Bolo caseiro","Sachê de biscoitos","Mini torta alemã","Tartelete","Geleia","Creme de chocolate","Iogurte","Suco","Leite 1 L","Queijo e presunto fatiados","Manteiga e açúcar","Arranjo de flores naturais","Bule e xícara (opcional)","Talheres","Guardanapos de renda e de papel","Cesta de vime"]],
+["Cesta de Lanche",null,"Escolha a versão adulto ou infantil.",null,[["Adulto",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Tartelete","Neguinho decorado","Pão de Rosas","Sachê de biscoitos","Suco","Refrigerante","Copo e guardanapo","Arranjo de flores","Cesta de vime"]],["Infantil",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Neguinho decorado","Iogurte","Cereal","Achocolatado","Chocolate","Revista de passatempos","Revista Recreio ou ursinho de pelúcia","Copo e guardanapo"]]],"Adulto ou infantil · lanche completo com Neguinho"],
+["Caixa Festiva","242,00","Uma caixa com os clássicos da Amorosa.",null,null,"Pães, biscoitos, doces e Neguinho",["Pão de Rosas ou canudinhos recheados","Recheio de queijo","Pacote de pão de batata","Doces sortidos","Castanhinha","Monteiro Lopes","Sachê de torradinhas de coração","Neguinho","Geleia"]]]},
+{n:"Festa em casa ou no trabalho",i:[
+["Kit Festa",null,"Para servir em casa ou no trabalho.",null,[["15 pessoas",[["Kit","540,00"]],["1 torta pequena","120 salgados","60 doces (ou 1 pão de batata recheado)","3 refrigerantes de 2 L","Kit de descartáveis"]],["25 pessoas",[["Kit","840,00"]],["1 torta média (ou 2 pães de batata recheados)","200 salgados","100 doces","5 refrigerantes de 2 L","Kit de descartáveis"]]],"Para 15 ou 25 pessoas · torta, salgados, doces e refri"]]},
+{n:"Festa na escola",i:[
+["Kit Escola",null,"Para o aniversário na escola.",null,[["15 crianças",[["Kit","572,00"]],["1 bolo artístico","15 lanches (5 doces e 5 salgados cada)","Suco ou 3 refrigerantes pet de 2 L","Descartáveis"]],["20 crianças",[["Kit","671,00"]],["1 bolo artístico","20 lanches (5 doces e 5 salgados cada)","Suco ou 4 refrigerantes pet de 2 L","Descartáveis"]],["25 crianças",[["Kit","787,00"]],["1 bolo artístico","25 lanches (5 doces e 5 salgados cada)","Suco ou 5 refrigerantes pet de 2 L","Descartáveis"]],["30 crianças",[["Kit","880,00"]],["1 bolo artístico","30 lanches (5 doces e 5 salgados cada)","Suco ou 6 refrigerantes pet de 2 L","Descartáveis"]]],"De 15 a 30 crianças · bolo artístico, lanches e bebida"]]}]},
+{id:"natal",t:"Natal e Ano Novo",src:"",c:[
+{n:"Para a mesa",i:[
+["Panetone","50,00","Com frutas cristalizadas."],
+["Chocotone","55,00"],
+["Bolotone",null,"",null,[["Natal: Presépio",[["Unidade","90,00"]]],["Natal: Feliz Natal",[["Unidade","90,00"]]],["Ano Novo",[["Unidade","90,00"]]]]],
+["Chocotone recheado","100,00","Recheios: Ninho com Nutella, Ninho com geleia de morango ou Nutella."],
+["Rosca natalina",null,"Acompanha calda de laranja.",[["18 cm","100,00"],["22 cm","160,00"]]]]},
+{n:"Mini bolos festivos",i:[
+["Neguinho Festivo",null,"12 cm.\nMassa e cobertura de chocolate.",null,[["Natal",[["12 cm","65,00"]]],["Ano Novo",[["12 cm","65,00"]]]]],
+["Mini bolo em glacê real",null,"12 cm.\nTrês camadas de massa e duas de recheio.\nCobertura de mármore com detalhes em glacê real.\nMassa branca e recheio de doce de leite.",null,[["Natal: Papai Noel",[["12 cm","105,00"]]],["Natal: Sagrada Família",[["12 cm","105,00"]]],["Ano Novo",[["12 cm","105,00"]]]]],
+["Bolo Kit Kat Papai Noel",null,"Massa e recheio de chocolate.",[["12 cm","180,00"]]],
+["Bolo Kit Kat Árvore de Natal",null,"Massa e recheio de chocolate.",[["12 cm","180,00"]]]]},
+{n:"Lembranças natalinas",i:[
+["Pirulito de suspiro","18,00"],
+["Espeto decorado","20,00"],
+["Pirulito alfajor","20,00"],
+["Pão de mel festivo",null,"",null,[["Natal",[["Unidade","36,50"]]],["Ano Novo",[["Unidade","36,50"]]]]],
+["Cone de suspiro","20,00"],
+["Macarons",null,"",null,[["2 unidades",[["Caixa","20,00"]]],["4 unidades",[["Caixa","35,00"]]]]],
+["Caixa de doces finos",null,"",null,[["Natal",[["3 unidades","20,00"],["4 unidades","26,00"],["7 unidades","40,00"],["9 unidades","50,00"],["10 unidades","55,00"]]],["Ano Novo",[["3 unidades","20,00"],["4 unidades","26,00"],["7 unidades","40,00"],["9 unidades","50,00"],["10 unidades","55,00"]]]]],
+["Coração de doces finos",null,"",null,[["Natal",[["8 unidades","50,00"]]],["Ano Novo",[["8 unidades","50,00"]]]]],
+["Caixa de pães de mel",null,"",null,[["Natal",[["4 unidades","26,00"],["5 unidades","30,00"],["8 unidades","44,00"]]],["Ano Novo",[["4 unidades","26,00"],["5 unidades","30,00"],["8 unidades","44,00"]]]]],
+["Coração de pães de mel",null,"",null,[["Natal",[["8 unidades","45,00"]]],["Ano Novo",[["8 unidades","45,00"]]]]],
+["Coração de brigadeiros",null,"",[["8 unidades","40,00"]]]]},
+{n:"Bolos artísticos",i:[
+["Bolo Feliz Natal",null,"Quatro camadas de massa e três de recheio.\nCobertura de mármore com detalhes em glacê real.\nMassa: branca ou mesclada.\nRecheios: doce de leite, doce de leite com ameixa, doce de leite com cupuaçu, cupuaçu, chocolate, Ninho ou Ninho com geleia de morango.",[["25 × 10 cm","480,00"]]],
+["Bolo Sagrada Família",null,"Quatro camadas de massa e três de recheio.\nCobertura de mármore com detalhes em glacê real.\nMassa: branca ou mesclada.\nRecheios: doce de leite, doce de leite com ameixa, doce de leite com cupuaçu, cupuaçu, chocolate, Ninho ou Ninho com geleia de morango.",[["25 × 10 cm","480,00"]]],
+["Bolo Árvore de Natal",null,"Quatro camadas de massa e três de recheio.\nCobertura de mármore com detalhes em glacê real.\nMassa: branca ou mesclada.\nRecheios: doce de leite, doce de leite com ameixa, doce de leite com cupuaçu, cupuaçu, chocolate, Ninho ou Ninho com geleia de morango.",[["30 × 10 cm","530,00"]]]]}]}];
+
+// Mais pedidos (vendas de 01/10 a 15/12/2026): [nome] ou [nome, categoria] quando o nome se repete na aba
+const MAIS_PEDIDOS={"0":[["Unha de caranguejo"],["Café com leite"],["Sanduíche Amoroso"],["Pão de batata com queijo"],["Trança de frango"],["Nega Maluca","Tortas (fatia)"]],"1":[["Prato de salgados sortidos"],["Prato de doces"],["Torta Nega Maluca"],["Bolo Negão"],["Pão de Rosas (pacote)"],["Prato de pãezinhos de batata (16 unid.)"]]};
+
+// FOTOS: "aba:Produto" (ou "aba:Categoria/Produto" se o nome se repete na aba) -> arquivos em fotos/, sem ".jpg", separados por espaço.
+// "aba:Produto|Sabor" = fotos daquele sabor ou opção. Sem linha = produto sem foto.
+const FOTOS={
+"0:Tortas (fatia)/Nega Maluca":"torta-nega-maluca",
+"0:Casadinho":"torta-casadinho torta-casadinho-2",
+"0:Tortas (fatia)/Cupuaçu":"torta-cupuacu torta-cupuacu-2",
+"0:Morango (pão de ló)":"torta-morango",
+"0:Tropical":"torta-tropical-fatia",
+"0:Morango (casquinha)":"casquinha-morango",
+"0:Casquinha de cupuaçu":"casquinha-maracuja-queijo",
+"0:Casquinha de maracujá":"casquinha-maracuja-chocolate",
+"0:Casquinha de limão":"casquinha-limao casquinha-limao-fatia",
+"0:Do Chef":"torta-chef torta-chef-2 torta-chef-3",
+"0:Encantos do Pará":"torta-encantos",
+"0:Prestígio":"torta-prestigio",
+"0:Floresta Negra":"torta-floresta-negra",
+"0:Bacuri":"torta-bacuri torta-bacuri-2 torta-bacuri-3",
+"0:Negão":"bolo-negao",
+"0:Mestiço":"bolo-mestico bolo-mestico-2",
+"0:Goiabada com queijo cuia":"bolo-goiaba-2",
+"0:Queijo":"bolo-queijo",
+"0:Docinho":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
+"0:Bombom embalado":"bombom-2 bombom-1 bombom-3",
+"0:Morango":"tartelete-morango",
+"0:Tarteletes/Cupuaçu":"",
+"0:Limão":"tartelete-limao",
+"0:Alemã":"tartelete-alema",
+"0:Tarteletes/Nega Maluca":"tartelete-nega-maluca",
+"0:Paraense":"tartelete-paraense",
+"0:Monteiro Lopes":"monteiro-1 monteiro-2 monteiro-3 monteiro-4",
+"0:Castanhinha":"castaninha",
+"0:Tostada":"tostada",
+"0:Pão de Rosas (fatia)":"pao-rosas-fatia",
+"0:Sanduíche Amoroso":"sanduiche-1 sanduiche-2",
+"0:Hotçoba":"hotcoba-2 hotcoba-1",
+"0:Maniçoba":"manicoba",
+"0:Pão de batata com queijo":"pao-batata-queijo",
+"0:Pão de batata com frango":"pao-batata-frango",
+"0:Pão de batata com camarão":"pao-batata-camarao",
+"0:Croissant":"croissant",
+"0:Esfirra":"esfirra",
+"0:Empada":"empada-1 empada-2 empada-3 empada-4",
+"0:Trança de frango":"tranca-frango",
+"0:Trança de tomate seco":"tranca-tomate-seco",
+"0:Trança de mortadela":"tranca-mortadela",
+"0:Unha de caranguejo":"unha-1 unha-2",
+"0:Coxinha":"coxinha",
+"0:Quibe":"quibe",
+"0:Risole de camarão":"risole",
+"0:Bolinho de bacalhau":"bolinho-bacalhau",
+"0:Café Amorosa":"cafe-amorosa",
+"0:Café com leite":"cafe-leite-1 cafe-leite-2",
+"0:Café com leite e chantilly":"cafe-chantilly",
+"0:Cappuccino":"cappuccino-xicara-1 cappuccino-xicara-2",
+"0:Cappuccino com chantilly":"cappuccino",
+"0:Cappuccino flambado":"cappuccino-flambado-1 cappuccino-flambado-2",
+"0:Borda baronesa":"borda-baronesa borda-baronesa-2",
+"0:Chocolate quente":"chocolate-quente",
+"0:Chá":"cha-1",
+"0:Frozen|Ovomaltine":"frozen-ovomaltine",
+"0:Frozen|Napolitano":"frozen-napolitano",
+"0:Frozen|Morango":"frozen-morango frozen-morango-2",
+"0:Frozen|Chocolate":"frozen-chocolate",
+"1:Torta de Casadinho":"torta-casadinho-inteira-rosa torta-casadinho-inteira-logo",
+"1:Torta Nega Maluca":"torta-nega-maluca-inteira",
+"1:Torta de Morango":"torta-morango-inteira",
+"1:Torta Tropical":"torta-tropical-2 torta-tropical-3 torta-tropical-1",
+"1:Torta de Bacuri":"torta-bacuri-inteira torta-bacuri-inteira-2",
+"1:Torta do Chef":"torta-chef-inteira-1 torta-chef-inteira-2",
+"1:Torta Encantos do Pará":"torta-encantos-inteira",
+"1:Torta Prestígio":"torta-prestigio-inteira",
+"1:Maracujá com chocolate":"casquinha-maracuja-chocolate-inteira",
+"1:Limão":"casquinha-limao-inteira",
+"1:Cupuaçu com queijo cuia":"casquinha-cupuacu-inteira",
+"1:Morango":"casquinha-morango-inteira-2 casquinha-morango-inteira-3 casquinha-morango-inteira",
+"1:Torta alemã":"torta-alema",
+"1:Pão de forma":"pao-forma",
+"1:Pão de chá":"pao-cha",
+"1:Pão de Rosas (pacote)":"pao-rosas-2",
+"1:Pão de Rosas redondo":"pao-rosas-1",
+"1:Pão de batata (pacote)":"pao-batata-pacote",
+"1:Pão de batata redondo":"pao-batata-redondo-2 pao-batata-redondo-recheios pao-batata-redondo-1",
+"1:Bolo Negão":"neguinho-2 neguinho-1 bolo-negao-int",
+"1:Bolo Mestiço":"bolo-mestico-int-2 bolo-mestico-int-1",
+"1:Bolo de Goiaba":"goiabinha-1 goiabinha-2 bolo-goiaba-int",
+"1:Bolo de Queijo":"bolo-queijo-int-2 bolo-queijo-int-1",
+"1:Bolo com calda de maracujá":"bolo-maracuja-2 bolo-maracuja-1 bolo-maracuja-fatia",
+"1:Prato de salgados sortidos":"prato-salgados-3 prato-salgados-1 prato-salgados-2",
+"1:Prato de pãezinhos de batata (16 unid.)":"prato-paezinhos",
+"1:Prato com 23 canudinhos":"canudinho-2",
+"1:Doce lanche":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
+"1:Doce lanche|Brigadeiro":"doce-brigadeiro",
+"1:Doce lanche|Uvinha":"doce-uvinha",
+"1:Doce lanche|Casadinho":"doce-casadinho",
+"1:Doce lanche|Mineiro":"doce-queijinho",
+"1:Doce lanche|Três amores":"doce-tres-amores",
+"1:Doce lanche|Salva-vidas":"doce-salva-vidas",
+"1:Doce lanche|Madalena":"doce-madalena",
+"1:Doce lanche|Cajuzinho":"doce-cajuzinho",
+"1:Doce lanche|Romeu e Julieta":"doce-romeu-julieta",
+"1:Doce lanche|Olho de sogra":"doce-olho-de-sogra",
+"1:Doce lanche|Beijinho":"doce-beijinho",
+"1:Doce lanche|Delícia de cupuaçu":"doce-cupuacu",
+"1:Doce lanche|Moranguinho":"doce-moranguinho",
+"1:Espeto de doces":"espeto-doces",
+"1:Prato de doces":"prato-doces",
+"1:Bombom embalado":"bombom-2 bombom-1 bombom-3",
+"1:Cento de doce fino coquetel":"cento-doce-fino",
+"1:Mini bolo personalizado":"mini-personalizado-1 mini-personalizado-2 mini-personalizado-3 mini-personalizado-4 mini-personalizado-5",
+"1:Mini artístico":"bolo-artistico-6",
+"1:Monteiro Lopes":"monteiro-1 monteiro-2 monteiro-3 monteiro-4",
+"1:Castanhinha":"castaninha",
+"1:Bolos artísticos":"bolo-artistico-7 bolo-artistico-1 bolo-artistico-2 bolo-artistico-3 bolo-artistico-4 bolo-artistico-5 bolo-artistico-8 bolo-artistico-9 bolo-artistico-10 bolo-artistico-11",
+"1:Frango":"torta-salgada-1 torta-salgada-2 torta-salgada-fatia",
+"1:Atum":"torta-salgada-1 torta-salgada-2 torta-salgada-fatia",
+"1:Camarão":"torta-salgada-1 torta-salgada-2 torta-salgada-fatia",
+"1:Bacalhau":"torta-salgada-1 torta-salgada-2 torta-salgada-fatia",
+"2:Cesta de Café da Manhã":"cesta-cafe-1 cesta-cafe-2 cesta-cafe-3 cesta-cafe-4 cesta-cafe-5",
+"2:Cesta de Lanche|Adulto":"cesta-lanche-1 cesta-lanche-2",
+"2:Cesta de Lanche|Infantil":"cesta-lanche-1 cesta-lanche-2",
+"2:Caixa Festiva":"caixa-festiva-1 caixa-festiva-2",
+"2:Kit Escola":"kit-escola-1 kit-escola-2",
+"3:Panetone":"natal-panetone-n1 natal-panetone-n2 natal-panetone-1 natal-panetone-2",
+"3:Chocotone":"natal-chocotone-1 natal-chocotone-2 natal-chocotone-3",
+"3:Bolotone|Natal: Presépio":"natal-bolotone-presepio-1 natal-bolotone-presepio-2",
+"3:Bolotone|Natal: Feliz Natal":"natal-bolotone-feliz-natal-1 natal-bolotone-feliz-natal-2",
+"3:Bolotone|Ano Novo":"natal-an-bolotone-1 natal-an-bolotone-2",
+"3:Chocotone recheado":"natal-chocotone-recheado-2 natal-chocotone-recheado-3 natal-chocotone-recheado-1 natal-chocotone-recheado-4",
+"3:Rosca natalina":"natal-rosca-1 natal-rosca-2 natal-rosca-3",
+"3:Neguinho Festivo|Natal":"natal-neguinho-natal-a natal-neguinho-natal-b",
+"3:Neguinho Festivo|Ano Novo":"natal-an-neguinho-1 natal-an-neguinho-2",
+"3:Mini bolo em glacê real|Natal: Papai Noel":"natal-mini-papai-noel-1 natal-mini-papai-noel-2",
+"3:Mini bolo em glacê real|Natal: Sagrada Família":"natal-mini-sagrada-familia-1 natal-mini-sagrada-familia-2",
+"3:Mini bolo em glacê real|Ano Novo":"natal-an-mini-1 natal-an-mini-2",
+"3:Bolo Kit Kat Papai Noel":"natal-kitkat-papai-noel-1 natal-kitkat-papai-noel-2",
+"3:Bolo Kit Kat Árvore de Natal":"natal-kitkat-arvore-1 natal-kitkat-arvore-2",
+"3:Pirulito de suspiro":"natal-pirulito-suspiro-1 natal-pirulito-suspiro-2 natal-pirulito-suspiro-3",
+"3:Espeto decorado":"natal-espeto-decorado-1 natal-espeto-decorado-2",
+"3:Pirulito alfajor":"natal-pirulito-alfajor-1 natal-pirulito-alfajor-2",
+"3:Pão de mel festivo|Natal":"natal-pao-mel-festivo-1 natal-pao-mel-festivo-2",
+"3:Pão de mel festivo|Ano Novo":"natal-an-pao-mel-festivo-1 natal-an-pao-mel-festivo-2 natal-an-pao-mel-festivo-3",
+"3:Cone de suspiro":"natal-cone-suspiro-1 natal-cone-suspiro-2",
+"3:Macarons|2 unidades":"natal-macarons-2un-1 natal-macarons-2un-2",
+"3:Macarons|4 unidades":"natal-macarons-4un-1",
+"3:Caixa de doces finos|Natal":"natal-doces-finos-1 natal-doces-finos-2 natal-doces-finos-3 natal-doces-finos-4 natal-doces-finos-7a natal-doces-finos-7b",
+"3:Caixa de doces finos|Ano Novo":"natal-an-doces-finos-1 natal-an-doces-finos-2 natal-an-doces-finos-3",
+"3:Coração de doces finos|Natal":"natal-coracao-doces-finos-1 natal-coracao-doces-finos-2",
+"3:Coração de doces finos|Ano Novo":"natal-an-coracao-doces-finos-1 natal-an-coracao-doces-finos-2",
+"3:Caixa de pães de mel|Natal":"natal-paes-mel-1 natal-paes-mel-2 natal-paes-mel-3",
+"3:Caixa de pães de mel|Ano Novo":"natal-an-paes-mel-1 natal-an-paes-mel-2",
+"3:Coração de pães de mel|Natal":"natal-coracao-paes-mel-1 natal-coracao-paes-mel-2",
+"3:Coração de pães de mel|Ano Novo":"natal-an-coracao-paes-mel-1 natal-an-coracao-paes-mel-2 natal-an-coracao-paes-mel-3",
+"3:Coração de brigadeiros":"natal-coracao-brigadeiros-1 natal-coracao-brigadeiros-2",
+"3:Bolo Feliz Natal":"natal-bolo-feliz-natal-1 natal-bolo-feliz-natal-2",
+"3:Bolo Sagrada Família":"natal-bolo-sagrada-familia-1 natal-bolo-sagrada-familia-2",
+"3:Bolo Árvore de Natal":"natal-bolo-arvore-1 natal-bolo-arvore-2"};
+
+// Fotos deitadas: aparecem inteiras no painel. As demais são cortadas em quadrado.
+const DEIT=new Set("torta-casadinho-inteira-rosa torta-casadinho-inteira-logo casquinha-limao-inteira torta-nega-maluca-inteira castaninha monteiro-3 monteiro-4 torta-morango-inteira espeto-doces cento-doce-fino cappuccino-xicara-2 cesta-cafe-1 cesta-cafe-4 cesta-lanche-1 cesta-lanche-2 pao-batata-redondo-recheios torta-chef-inteira-1 bombom-2 borda-baronesa-2 canudinho-2 casquinha-maracuja-queijo croissant doce-madalena esfirra goiabinha-1 hotcoba-1 manicoba pao-batata-pacote pao-rosas-1 prato-paezinhos prato-salgados-1 prato-salgados-2 quibe risole sanduiche-2 tartelete-morango torta-chef-3 torta-chef tranca-frango tranca-tomate-seco".split(" "));
+
+// Miniatura quadrada: onde centralizar o corte, em % (sem linha = centro)
+const MINI={"cappuccino-xicara-2":48,"cappuccino-flambado-1":100,"cappuccino-flambado-2":28,"casquinha-morango-inteira-2":96,"casquinha-morango-inteira-3":85,"cesta-cafe-1":47,"cesta-cafe-2":100,"cesta-cafe-3":60,"cesta-cafe-5":55,"cesta-lanche-1":47,"cesta-lanche-2":60,"tartelete-alema":66,"pao-batata-redondo-recheios":48,"empada-3":100,"empada-4":100,"frozen-chocolate":56,"mini-personalizado-1":81,"mini-personalizado-2":87,"mini-personalizado-3":83,"mini-personalizado-4":86,"kit-escola-2":100,"torta-chef-inteira-1":49,"torta-prestigio-inteira":98,"tartelete-limao":100,"bolinho-bacalhau":100,"bolo-goiaba-2":98,"bolo-goiaba-int":57,"bolo-maracuja-1":65,"bolo-maracuja-2":100,"bolo-maracuja-fatia":98,"bolo-mestico-2":100,"bolo-mestico-int-2":100,"bolo-mestico":68,"bolo-negao-int":77,"bolo-negao":100,"bolo-queijo-int-1":9,"bolo-queijo-int-2":100,"bolo-queijo":100,"bombom-1":100,"bombom-2":26,"bombom-3":65,"borda-baronesa":78,"cafe-amorosa":47,"cafe-chantilly":79,"cafe-leite-1":53,"cafe-leite-2":80,"canudinho-2":56,"cappuccino":79,"casquinha-cupuacu-inteira":100,"casquinha-limao-fatia":98,"casquinha-limao":98,"casquinha-maracuja-chocolate":74,"casquinha-maracuja-chocolate-inteira":100,"casquinha-morango-inteira":71,"casquinha-morango":47,"chocolate-quente":99,"coxinha":100,"croissant":56,"doce-beijinho":100,"doce-brigadeiro":100,"doce-casadinho":100,"doce-cupuacu":100,"doce-madalena":56,"doce-queijinho":100,"doce-salva-vidas":100,"doce-tres-amores":100,"doce-uvinha":100,"empada-1":100,"empada-2":100,"esfirra":47,"frozen-morango-2":65,"frozen-morango":51,"frozen-napolitano":42,"frozen-ovomaltine":48,"goiabinha-1":47,"goiabinha-2":95,"hotcoba-1":65,"hotcoba-2":100,"manicoba":41,"monteiro-1":100,"monteiro-2":89,"neguinho-1":27,"neguinho-2":89,"pao-batata-camarao":86,"pao-batata-frango":100,"pao-batata-pacote":56,"pao-batata-queijo":89,"pao-batata-redondo-1":100,"pao-batata-redondo-2":100,"pao-rosas-1":71,"pao-rosas-2":62,"pao-rosas-fatia":83,"prato-doces":77,"prato-salgados-1":41,"prato-salgados-2":44,"prato-salgados-3":95,"quibe":17,"risole":56,"sanduiche-1":71,"sanduiche-2":20,"tartelete-morango":20,"tartelete-nega-maluca":80,"tartelete-paraense":100,"torta-bacuri-2":77,"torta-bacuri-3":48,"torta-bacuri-inteira-2":68,"torta-bacuri-inteira":95,"torta-bacuri":85,"torta-casadinho-2":89,"torta-casadinho":98,"torta-chef-2":62,"torta-chef-3":41,"torta-chef":41,"torta-cupuacu-2":81,"torta-cupuacu":97,"torta-encantos-inteira":77,"torta-encantos":67,"torta-floresta-negra":74,"torta-prestigio":68,"torta-morango":92,"torta-nega-maluca":79,"torta-salgada-1":100,"torta-salgada-2":100,"torta-salgada-fatia":86,"torta-tropical-1":35,"torta-tropical-2":80,"torta-tropical-3":100,"torta-tropical-fatia":88,"tranca-frango":38,"tranca-mortadela":100,"tranca-tomate-seco":11,"unha-1":83,"unha-2":82,"bolo-artistico-1":20,"bolo-artistico-3":65,"bolo-artistico-4":15,"bolo-artistico-9":25,"bolo-artistico-10":20};
+
+// ALERGÊNICOS: mesma chave das FOTOS -> [[alergia, detalhe]]. "aba:Produto|Sabor" vale para o sabor (null = nenhum).
+const O="oleaginosas",M="frutos do mar",X="peixe";
+const ALERG={
+"0:Tropical":[[O]],
+"0:Encantos do Pará":[[O]],
+"0:Docinho":[[O,"cajuzinho"]],
+"0:Bombom embalado":[[O,"sabor castanha"]],
+"0:Paraense":[[O]],
+"0:Castanhinha":[[O]],
+"0:Sanduíche Amoroso":[[M,"camarão"],[X,"atum e bacalhau"]],
+"0:Pão de batata com camarão":[[M]],
+"0:Empada":[[M,"camarão"],[X,"bacalhau"]],
+"0:Trança de bacalhau":[[X]],
+"0:Unha de caranguejo":[[M]],
+"0:Risole de camarão":[[M]],
+"0:Bolinho de bacalhau":[[X]],
+"0:Porção de canudinhos (8 unid.)":[[M,"recheio de camarão"]],
+"1:Torta Tropical":[[O]],
+"1:Torta Encantos do Pará":[[O]],
+"1:Torta de Castanhas":[[O]],
+"1:Pão de batata redondo":[[M,"recheio de camarão"]],
+"1:Prato de salgados sortidos":[[M,"risole"]],
+"1:Cento de salgados coquetel":[[M,"risole de camarão"]],
+"1:Prato com 23 canudinhos":[[M,"recheio de camarão"]],
+"1:Cento de bolinho de bacalhau":[[X]],
+"1:Bandeja com 10 doces":[["pode conter oleaginosas","cajuzinho"]],
+"1:Prato de doces":[["pode conter oleaginosas","cajuzinho"]],
+"1:Bombom embalado":[[O,"sabor castanha"]],
+"1:Doces finos embalados":[[O,"sabor castanha"]],
+"1:Cento de doce coquetel tradicional":[[O,"cajuzinho"]],
+"1:Cento de doce fino coquetel":[[O,"sabor castanha"]],
+"1:Castanhinha":[[O]],
+"1:Salgados congelados":[[M,"risole"]],
+"1:Atum":[[X]],
+"1:Camarão":[[M]],
+"1:Bacalhau":[[X]],
+"1:Trança inteira":[[X,"bacalhau"]],
+"1:Recheio de camarão":[[M]],
+"1:Recheio de bacalhau":[[X]],
+"2:Cesta de Café da Manhã":[["pode conter oleaginosas","cajuzinho"]],
+"2:Cesta de Lanche":[["pode conter oleaginosas","cajuzinho"]],
+"2:Caixa Festiva":[[O,"Castanhinha"]],
+"2:Kit Festa":[["pode conter oleaginosas","cajuzinho"],["pode conter frutos do mar","risole de camarão"]],
+"2:Kit Escola":[["pode conter oleaginosas","cajuzinho"],["pode conter frutos do mar","risole de camarão"]],
+"3:Rosca natalina":[[O,"castanha"]],
+"3:Caixa de doces finos":[[O,"castanha"]],
+"3:Coração de doces finos":[[O,"castanha"]],
+"0:Sanduíche Amoroso|Atum":[[X]],
+"0:Sanduíche Amoroso|Frango":null,
+"0:Sanduíche Amoroso|Camarão":[[M]],
+"0:Sanduíche Amoroso|Bacalhau":[[X]],
+"1:Prato de doces|Brigadeiro":null};
+
+// DISPONIBILIDADE em Para levar: "P" à pronta entrega, "E" somente por encomenda
 const DISP={};
-["Torta Casadinho","Torta Nega Maluca","Torta Cupuaçu","Torta Morango","Torta Tropical","Torta Bacuri","Torta Chef","Maracujá com chocolate","Limão","Cupuaçu com queijo cuia","Morango","Bolo Negão","Bolo Mestiço","Bolo de Goiaba","Bolo de Queijo","Bolo com calda de maracujá","Mini bolo com furo (8 cm)","Mini bolo personalizado","Personalizado festivo","Neguinho decorado","Doce lanche","Espeto de doces","Bandeja com 10 doces","Prato de doces","Prato de salgados sortidos","Prato de pãezinhos de batata (16 unid.)","Prato com 23 canudinhos","Salgados congelados","Pão de forma","Pão de chá","Pão de Rosas (pacote)","Pão de Rosas redondo","Pão de batata (pacote)","Pão de batata com salame","Pão de batata redondo","Recheio de queijo e frango","Recheio de camarão","Monteiro Lopes","Castaninha","Balas de cupuaçu","Maniçoba congelada","Pastilhas","Pirulito de chocolate decorado","Pão de mel decorado","Cone de suspiro","Pirulito de suspiro","Cocada","Bombom embalado","Copo com brigadeiros","Doces finos embalados","Pão de mel embalado","Pirulito de alfajor"].forEach(n=>DISP[n]="P");
-["Torta Encantos do Pará","Torta Prestígio","Torta Floresta Negra","Torta Chantifé","Torta Castanha","Torta Maria Izabel","Torta alemã","Mini artístico","Mini artístico decorativo","Neguinho festivo","Cento de doce coquetel tradicional","Cento de doce fino coquetel","Cento de salgados coquetel","Cento de bolinho de bacalhau","Cento de barquetes","Frango","Atum","Camarão","Bacalhau","Trança inteira","Recheio de bacalhau","Cupcake decorado","Bolos artísticos"].forEach(n=>DISP[n]="E");
-const dispTxt=n=>DISP[n]==="P"?"À pronta entrega. Confirme pelo WhatsApp antes de buscar":DISP[n]==="E"?"Encomende até "+(n==="Bolos artísticos"?"5 dias":"24h")+" antes. Pagamento antecipado":"";
-// Ajustes de 16/12/2026 (3): fotos por sabor e nomes novos das tortas
-{const L=(...a)=>a.map(n=>"fotos/"+n+".jpg");FOTOS["2:Cesta de Lanche|Infantil"]=FOTOS["2:Cesta de Lanche|Adulto"];
-for(const[s,f]of[["Brigadeiro","doce-brigadeiro"],["Uvinha","doce-uvinha"],["Casadinho","doce-casadinho"],["Três amores","doce-tres-amores"],["Salva-vidas","doce-salva-vidas"],["Madalena","doce-madalena"]])FOTOS["1:Doce lanche|"+s]=L(f);}
-// Nomes das tortas inteiras: nome antigo -> nome novo (fotos, selos e alergias acompanham)
-const REN={"Torta Chef":"Torta do Chef","Torta Morango":"Torta de Morango","Torta Casadinho":"Torta de Casadinho","Torta Bacuri":"Torta de Bacuri","Torta Cupuaçu":"Torta de Cupuaçu","Torta Castanha":"Torta de Castanhas","Torta Chantifé":"Torta Chantyfé","Castaninha":"Castanhinha"};
-S[1].c.forEach(c=>c.i.forEach(it=>{if(REN[it[0]])it[0]=REN[it[0]]}));
-for(const[o,n]of Object.entries(REN)){for(const T of[FOTOS,ALERG])if(T["1:"+o]){T["1:"+n]=T["1:"+o];delete T["1:"+o]}if(DISP[o]){DISP[n]=DISP[o];delete DISP[o]}}
-// Ajustes de 16/12/2026 (4): cardápio impresso da Gentil
-for(const[o,n]of[["Goiaba com queijo cuia","Goiabada com queijo cuia"],["Castaninha","Castanhinha"]])for(const T of[FOTOS,ALERG])if(T["0:"+o]){T["0:"+n]=T["0:"+o];delete T["0:"+o]}
-FOTOS["1:Torta Tropical"]=FOTOS["1:Torta Tropical"].filter(s=>!s.includes("fatia"));FOTOS["0:Tropical"]=["fotos/torta-tropical-fatia.jpg"];FOTOS["0:Café com leite e chantilly"]=["fotos/cafe-chantilly.jpg"];FOTOS["1:Bombom embalado"]=FOTOS["0:Bombom embalado"];ALERG["1:Bombom embalado"]=[[O,"sabor castanha"]];ALERG["1:Doces finos embalados"]=[[O,"sabor castanha"]];
-Object.assign(ALERG,{"0:Tropical":[[O]],"0:Amoroso Petit":[[M,"camarão"],[X,"atum e bacalhau"]],"0:Docinho":[[O,"cajuzinho"]],"1:Prato de doces":[["pode conter oleaginosas","cajuzinho"]],"1:Bandeja com 10 doces":[["pode conter oleaginosas","cajuzinho"]],"1:Prato de doces|Brigadeiro":null,"0:Porção de canudinhos (8 unid.)":[[M,"recheio de camarão"]]});
+["Torta de Casadinho","Torta Nega Maluca","Torta de Cupuaçu","Torta de Morango","Torta Tropical","Torta de Bacuri","Torta do Chef","Maracujá com chocolate","Limão","Cupuaçu com queijo cuia","Morango","Pão de forma","Pão de chá","Pão de Rosas (pacote)","Pão de Rosas redondo","Pão de batata (pacote)","Pão de batata com salame","Pão de batata redondo","Bolo Negão","Bolo Mestiço","Bolo de Goiaba","Bolo de Queijo","Bolo com calda de maracujá","Mini bolo com furo (8 cm)","Prato de salgados sortidos","Prato de pãezinhos de batata (16 unid.)","Prato com 23 canudinhos","Doce lanche","Espeto de doces","Bandeja com 10 doces","Prato de doces","Bombom embalado","Copo com brigadeiros","Doces finos embalados","Mini bolo personalizado","Neguinho decorado","Monteiro Lopes","Castanhinha","Balas de cupuaçu","Cocada","Pastilhas","Salgados congelados","Maniçoba congelada","Recheio de queijo e frango","Recheio de camarão","Pirulito de chocolate decorado","Pão de mel decorado","Pão de mel embalado","Cone de suspiro","Pirulito de suspiro","Pirulito de alfajor"].forEach(n=>DISP[n]="P");
+["Torta Encantos do Pará","Torta Prestígio","Torta Floresta Negra","Torta Chantyfé","Torta de Castanhas","Torta Maria Izabel","Torta alemã","Cento de salgados coquetel","Cento de bolinho de bacalhau","Cento de barquetes","Cento de doce coquetel tradicional","Cento de doce fino coquetel","Mini artístico","Bolos artísticos","Frango","Atum","Camarão","Bacalhau","Trança inteira","Recheio de bacalhau","Cupcake decorado"].forEach(n=>DISP[n]="E");
+
+// Nome mostrado na tela quando difere do nome do produto (por aba e categoria)
+const NOME={"0:Mais pedidos/Nega Maluca":"Torta Nega Maluca (fatia)","0:Tarteletes/Morango":"Tartelete de morango","0:Tarteletes/Maracujá":"Tartelete de maracujá","0:Tarteletes/Cupuaçu":"Tartelete de cupuaçu","0:Tarteletes/Limão":"Tartelete de limão","0:Tarteletes/Alemã":"Tartelete alemã","0:Tarteletes/Nega Maluca":"Tartelete Nega Maluca","0:Tarteletes/Paraense":"Tartelete Paraense","1:Tortas de casquinha (25 cm)/Limão":"Torta de casquinha de limão","1:Tortas de casquinha (25 cm)/Morango":"Torta de casquinha de morango","1:Tortas salgadas/Frango":"Torta salgada de frango","1:Tortas salgadas/Atum":"Torta salgada de atum","1:Tortas salgadas/Camarão":"Torta salgada de camarão","1:Tortas salgadas/Bacalhau":"Torta salgada de bacalhau"};
+
+// Fatia em Comer na loja -> produto inteiro em Para levar: [[produto, texto do botão]]
+const INTEIRA={"Tortas (fatia)/Nega Maluca":[["Torta Nega Maluca"]],"Casadinho":[["Torta de Casadinho"]],"Tortas (fatia)/Cupuaçu":[["Torta de Cupuaçu"]],"Morango (pão de ló)":[["Torta de Morango"]],"Tropical":[["Torta Tropical"]],"Morango (casquinha)":[["Morango"]],"Casquinha de cupuaçu":[["Cupuaçu com queijo cuia"]],"Casquinha de maracujá":[["Maracujá com chocolate"]],"Casquinha de limão":[["Limão"]],"Do Chef":[["Torta do Chef"]],"Encantos do Pará":[["Torta Encantos do Pará"]],"Prestígio":[["Torta Prestígio"]],"Floresta Negra":[["Torta Floresta Negra"]],"Bacuri":[["Torta de Bacuri"]],"Negão":[["Bolo Negão"]],"Mestiço":[["Bolo Mestiço"]],"Goiabada com queijo cuia":[["Bolo de Goiaba"]],"Queijo":[["Bolo de Queijo"]],"Pão de Rosas (fatia)":[["Pão de Rosas (pacote)","Quer o pacote?"],["Pão de Rosas redondo","Quer o pão redondo?"]]};
+
+// ===== Como funciona =====
+const ABA_NATAL=3;
+// Datas do fim de ano. Para conferir como fica num dia, abra o link com ?dia=2026-12-26
+const HOJE=(()=>{const m=/[?&]dia=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);return m?new Date(+m[1],m[2]-1,+m[3]):new Date()})();
+const POS_NATAL=HOJE>=new Date(2026,11,26);   // a partir de 26/12: sai o que é só de Natal, fica Ano Novo
+const POS_ANO_NOVO=HOJE>=new Date(2027,0,2);  // a partir de 02/01/2027: some a aba e o aviso de fim de ano
+// Produtos só de Natal (saem em 26/12). Opções que começam com "Natal" também saem.
+const SO_NATAL=new Set(["Rosca natalina","Bolo Kit Kat Papai Noel","Bolo Kit Kat Árvore de Natal","Bolo Feliz Natal","Bolo Sagrada Família","Bolo Árvore de Natal"]);
+if(POS_NATAL){const N=S[ABA_NATAL];N.t="Ano Novo";
+N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
+N.c=N.c.filter(c=>c.i.length)}
+const lista=v=>v?v.split(" ").map(n=>"fotos/"+n+".jpg"):[];
+for(const k in FOTOS)FOTOS[k]=lista(FOTOS[k]);
+// "Mais pedidos" repete produtos que já estão em outra categoria da mesma aba
+for(const[aba,L]of Object.entries(MAIS_PEDIDOS)){const c=S[aba].c,de=L.map(([n,cat])=>c.find(x=>(!cat||x.n===cat)&&x.i.some(i=>i[0]===n)));
+c.unshift({n:"Mais pedidos",i:L.map(([n],j)=>de[j].i.find(i=>i[0]===n)),orig:de.map(x=>x.n)})}
 const $=id=>document.getElementById(id);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const num=p=>parseFloat(p.replace(".","").replace(",","."))||0;
+const menor=L=>L.slice().sort((a,b)=>num(a[1])-num(b[1]))[0][1];
+// Lista única de produtos. Item: [nome, preço, descrição, opções, sabores, resumo, itens]
+const all=[];
+S.forEach((s,si)=>s.c.forEach((c,ci)=>c.i.forEach((it,ii)=>{const[n,p,d,o,sab,r,L]=it;
+all.push({si,ci,id:`${si}-${ci}-${ii}`,n,cat:c.n,oc:c.orig?c.orig[ii]:c.n,d:d||"",o:o||null,s:sab||null,r:r||"",L:L||null,p:p||(sab?menor(sab.flatMap(f=>f[1])):menor(o))})})));
+all.forEach(x=>{const d=NOME[x.si+":"+x.cat+"/"+x.n];if(d)x.dn=d});
+const nm=x=>x.dn||x.n;
+const chave=x=>{const k=x.si+":"+x.oc+"/"+x.n;return k in FOTOS||k in ALERG?k:x.si+":"+x.n};
+const fotos=k=>FOTOS[k]||[];
+const thumbSrc=x=>fotos(chave(x))[0]||(x.s?x.s.map(f=>fotos(chave(x)+"|"+f[0])[0]).find(Boolean):null);
+const nome=s=>s.replace(/^.*\/|\.jpg$/g,"");
+const pos=s=>{const v=MINI[nome(s)]??50;return v+"% "+v+"%"};
+const ar=s=>`aspect-ratio:${DEIT.has(nome(s))?"auto 3/2":"1"};object-position:${pos(s)}`;
+const alerg=x=>ALERG[chave(x)];
+const algTxt=a=>"Alergia: "+a.map(z=>z[0]+(z[1]?" ("+z[1]+")":"")).join(" e ");
+const prazo=n=>n==="Bolos artísticos"?"5 dias":"24h";
+const antecipada=x=>x.cat==="Bolos artísticos"||x.n==="Chocotone recheado";
+const etiqueta=x=>x.si===ABA_NATAL?'<span class="disp '+(antecipada(x)?"E":"P")+'">'+(antecipada(x)?"Encomenda antecipada":"À pronta entrega ou por encomenda")+"</span>"
+:x.si===2||x.si===1&&DISP[x.n]==="E"?'<span class="disp E">Encomenda até '+prazo(x.n)+" antes · pagamento antecipado</span>"
+:x.si===1&&DISP[x.n]==="P"?'<span class="disp P">À pronta entrega</span>':"";
+
 // Busca: palavra por palavra, ignora "de", "com" etc. e aceita erros de digitação (morando -> morango)
+const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const PARE=new Set("a o as os e de da do das dos com sem em na no nas nos para pra p c".split(" "));
 const pals=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w&&!PARE.has(w));
-const dist=(a,b)=>{const m=a.length,n=b.length;let d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
+const dist=(a,b)=>{const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
 const tol=w=>w.length>=8?2:w.length>=4?1:0;
 const parece=(q,w)=>{const t=tol(q);return t&&(dist(q,w)<=t||(w.length>q.length&&dist(q,w.slice(0,q.length))<=t))};
 let PW=null;
 const busca=q=>{const Q=pals(q);if(!Q.length)return{ok:new Set(all),aprox:false};
-if(!PW)PW=new Map(all.map(x=>[x,pals([x.n,x.dn||"",x.d,x.cat,x.r,...(x.o||[]).map(o=>o[0]),...(x.s||[]).map(f=>f[0]),...(x.L||[]).flat(9)].join(" "))]));
+if(!PW)PW=new Map(all.map(x=>[x,pals([x.n,x.dn||"",x.d,x.cat,x.r,...(x.o||[]).map(o=>o[0]),...(x.s||[]).map(f=>f[0]),...(x.L||[])].join(" "))]));
 const achar=f=>new Set(all.filter(x=>Q.every(q=>PW.get(x).some(w=>f(q,w)))));
 const ex=achar((q,w)=>w.includes(q));if(ex.size)return{ok:ex,aprox:false};
 return{ok:achar((q,w)=>w.includes(q)||parece(q,w)),aprox:true}};
-const cake='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40 L52 30 L58 40 L58 54 L8 54Z" fill="currentColor" opacity=".35"/><path d="M8 40H58V54H8Z" fill="currentColor" opacity=".55"/><circle cx="46" cy="24" r="5" fill="currentColor"/></svg>';
-let tab=0;
-try{const t=+localStorage.getItem("amorosa-tab");if(t>=0&&t<S.length)tab=t}catch(_){}
-const all=[];
-const num=p=>{const v=parseFloat(p.replace(".","").replace(",","."));return isNaN(v)?0:v};
-S.forEach((s,si)=>s.c.forEach((c,ci)=>c.i.forEach((it,ii)=>all.push({si,ci,id:`${si}-${ci}-${ii}`,n:it[0],p:it[1]||(it[5]?it[5].flatMap(f=>f[1]).sort((a,b)=>num(a[1])-num(b[1]))[0][1]:it[4]?it[4].slice().sort((a,b)=>num(a[1])-num(b[1]))[0][1]:""),d:it[2]||"",f:it[3]||"",o:it[4]||null,s:it[5]||null,cat:c.n,k:!!c.k,r:it[6]||"",L:it[7]||null}))));
-// Ajustes de 17/12/2026: nomes completos só na tela (fotos, alergias e selos seguem o nome interno)
-const NOME={"0:Pães e sanduíches/Atum": "Sanduíche de atum", "0:Pães e sanduíches/Frango": "Sanduíche de frango", "0:Pães e sanduíches/Camarão": "Sanduíche de camarão", "0:Pães e sanduíches/Bacalhau": "Sanduíche de bacalhau", "0:Tarteletes/Morango": "Tartelete de morango", "0:Tarteletes/Limão": "Tartelete de limão", "0:Tarteletes/Maracujá": "Tartelete de maracujá", "0:Tarteletes/Cupuaçu": "Tartelete de cupuaçu", "0:Tarteletes/Alemã": "Tartelete alemã", "0:Tarteletes/Nega Maluca": "Tartelete Nega Maluca", "0:Tarteletes/Paraense": "Tartelete Paraense", "1:Tortas salgadas/Atum": "Torta salgada de atum", "1:Tortas salgadas/Frango": "Torta salgada de frango", "1:Tortas salgadas/Camarão": "Torta salgada de camarão", "1:Tortas salgadas/Bacalhau": "Torta salgada de bacalhau", "1:Tortas de casquinha (25 cm)/Morango": "Torta de casquinha de morango", "1:Tortas de casquinha (25 cm)/Limão": "Torta de casquinha de limão"};all.forEach(x=>{const d=NOME[x.si+":"+x.cat+"/"+x.n];if(d)x.dn=d});const nm=x=>x.dn||x.n;
-function renderTabs(){
-$("tabs").innerHTML=S.map((s,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}">${e(s.t)}</button>`).join("");
-}
+
+const NATAL_HERO=POS_NATAL
+?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
+<div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
+<p class="nt-prazo">Encomendas de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
+<p class="nt-prazo">Fechado em <b>01/01/2027</b>. Dia <b>31/12</b>: horário normal.</p></div>`
+:`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-capa-arvore.jpg" alt="Bolo Árvore de Natal da Amorosa"><h2>Natal e Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua ceia.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Natal ou Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
+<div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
+<p class="nt-prazo">Encomendas de Natal até <b>22/12/2026</b> e de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
+<p class="nt-prazo">Fechado em <b>25/12</b> e <b>01/01/2027</b>.</p>
+<p class="nt-prazo">Dias <b>24/12</b> e <b>31/12</b>: horário normal.</p></div>`;
+
+const hi=S.findIndex(s=>s.id===location.hash.slice(1));
+let tab=hi>=0&&!(POS_ANO_NOVO&&hi===ABA_NATAL)?hi:POS_ANO_NOVO?0:ABA_NATAL;
+if(POS_ANO_NOVO&&$("fimAno"))$("fimAno").hidden=true;
+function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>POS_ANO_NOVO&&i===ABA_NATAL?"":`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="list" tabindex="${i===tab?0:-1}">${e(s.t)}</button>`).join("");$("list").setAttribute("aria-labelledby","tab"+tab)}
+function card(x){const th=thumbSrc(x),a=alerg(x),precos=new Set((x.s?x.s.flatMap(f=>f[1]):x.o||[]).map(o=>o[1]));
+const sz=x.s?`<span class="sz">${x.s.length} ${x.si===ABA_NATAL?"modelos":x.si===2?"opções":"sabores"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":e(x.o[0][0])}</span>`:"";
+return`<button type="button" class="item${th?"":" np"}" data-id="${x.id}"><span><span class="nm">${e(nm(x))}<span class="go" aria-hidden="true"> ›</span></span>${x.r||x.d?`<span class="ds">${e(x.r||x.d)}</span>`:""}<span class="mt"><span class="pr">${x.n==="Bolos artísticos"||precos.size>1?"a partir de ":""}R$ ${e(x.p)}</span>${sz}${etiqueta(x)}</span>${a?`<span class="alg">${algTxt(a)}</span>`:""}</span>${th?`<span class="ph"><img src="${e(th)}" alt="" loading="lazy" style="object-position:${pos(th)}"></span>`:""}</button>`}
 function render(){
-const q=$("q").value.trim();
-const s=S[tab];
-const B=busca(q),items=all.filter(x=>x.si===tab&&(!q||B.ok.has(x)));
-const outras=q?S.map((t,i)=>({i,t:t.t,n:all.filter(x=>x.si===i&&B.ok.has(x)).length})).filter(o=>o.i!==tab&&o.n):[];
+const q=$("q").value.trim(),s=S[tab],B=busca(q);
+const items=all.filter(x=>x.si===tab&&(!q||B.ok.has(x)&&x.cat!=="Mais pedidos"));
+const outras=q?S.map((t,i)=>({i,t:t.t,n:all.filter(x=>x.si===i&&B.ok.has(x)&&x.cat!=="Mais pedidos").length})).filter(o=>o.i!==tab&&o.n):[];
 const dica=(B.aprox&&items.length?'<p class="bq">Mostrando nomes parecidos com o que você digitou.</p>':"")+(outras.length?`<p class="bq">${items.length?"Também em":"Encontrado em"}: ${outras.map(o=>`<button type="button" data-tab="${o.i}">${e(o.t)} (${o.n})</button>`).join(" ")}</p>`:"");
-const cats=s.c.map((c,ci)=>({c,ci,its:items.filter(x=>x.ci===ci)})).filter(g=>g.its.length);
-$("chips").innerHTML=cats.map(g=>`<button type="button" data-go="cat-${tab}-${g.ci}">${e(g.c.n)}</button>`).join("");
-$("list").innerHTML=`<p class="src">${e(s.src)}</p><details class="gl"><summary><b>Alergias:</b> doces, salgados e pães contêm glúten e lactose. <span>Saiba mais</span></summary>Outros alergênicos conhecidos aparecem em cada produto. Se você tem alergia, confirme com a loja antes de pedir.</details>`+dica+(cats.length?cats.map(g=>`<section class="cat" id="cat-${tab}-${g.ci}"><h2>${e(g.c.n)}</h2><div class="grid">${g.its.map(x=>`<button type="button" class="item${thumbSrc(x)?"":" np"}" data-id="${x.id}"><span><span class="nm">${e(nm(x))}<span class="go" aria-hidden="true"> ›</span></span>${x.r||x.d?`<span class="ds">${e(x.r||x.d)}</span>`:""}<span class="mt"><span class="pr">${x.p==="consulte"?"Preço sob consulta":(x.n==="Bolos artísticos"||new Set((x.s?x.s.flatMap(f=>f[1]):x.o||[]).map(o=>o[1])).size>1?"a partir de ":"")+"R$ "+e(x.p)}</span>${x.s?`<span class="sz">${x.s.length} ${x.si===2?"opções":x.n==="Bolos artísticos"?"tipos":"sabores"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":x.p==="consulte"?"":e(x.o[0][0])}</span>`:""}${x.f?'<span class="dot">conferir</span>':""}${x.si>=2?'<span class="disp E">Encomenda até 24h antes · pagamento antecipado</span>':x.si===1&&DISP[x.n]==="E"?'<span class="disp E">Encomenda até '+(x.n==="Bolos artísticos"?"5 dias":"24h")+' antes · pagamento antecipado</span>':x.si===1&&DISP[x.n]==="P"?'<span class="disp P">À pronta entrega</span>':""}</span>${alerg(x)?`<span class="alg">Alergia: ${alerg(x).map(a=>a[0]+(a[1]?" ("+a[1]+")":"")).join(" e ")}</span>`:""}</span>${thumbSrc(x)?`<span class="ph"><img src="${e(thumbSrc(x))}" alt="" loading="lazy" style="object-position:${pos(thumbSrc(x))}"></span>`:""}</button>`).join("")}</div></section>`).join(""):`<p class="empty">${s.c.length?(outras.length?"Nada nesta aba.":"Nada encontrado com essa busca."):"Nada encontrado."}</p>`);
-}
-let hasPh=false;
-// A altura do quadro acompanha a foto que está na tela, inclusive enquanto desliza
-const fit=()=>{const g=document.querySelector("#pPh .gal");if(!g)return;const H=[...g.children].map(c=>c.offsetHeight),p=Math.max(0,Math.min(H.length-1,g.scrollLeft/(g.clientWidth||1))),i=Math.floor(p),b=H[i+1]??H[i];g.style.height=H[i]+(b-H[i])*(p-i)+"px"};
-addEventListener("resize",fit);$("pPh").addEventListener("load",ev=>{const i=ev.target;if(i.naturalWidth>i.naturalHeight)i.style.aspectRatio="auto";fit()},true);$("pPh").addEventListener("scroll",fit,true);
-const photo=key=>{const L=[].concat(FOTOS[key]||FOTOS[key.split("|")[0]]||[]);$("panel").classList.toggle("np",!L.length);$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<span class="galn">${L.length} fotos · deslize</span>`:""}`:cake};
-// Fatia (aba Comer na loja) -> produto inteiro (aba Levar ou encomendar)
-const INTEIRA={"Tortas (fatia)/Nega Maluca":"Torta Nega Maluca","Casadinho":"Torta Casadinho","Tortas (fatia)/Cupuaçu":"Torta Cupuaçu","Morango (pão de ló)":"Torta Morango","Tropical":"Torta Tropical","Morango (casquinha)":"Tortas de casquinha (25 cm)/Morango","Casquinha de cupuaçu":"Cupuaçu com queijo cuia","Casquinha de maracujá":"Maracujá com chocolate","Casquinha de limão":"Tortas de casquinha (25 cm)/Limão","Do Chef":"Torta Chef","Encantos do Pará":"Torta Encantos do Pará","Prestígio":"Torta Prestígio","Floresta Negra":"Torta Floresta Negra","Tortas (fatia)/Chantyfé":"Torta Chantifé","Bacuri":"Torta Bacuri","Castanha":"Torta Castanha","Negão":"Bolo Negão","Mestiço":"Bolo Mestiço","Goiabada com queijo cuia":"Bolo de Goiaba","Bolos (fatia)/Queijo":"Bolo de Queijo","Pão de Rosas (fatia)":[["Pão de Rosas (pacote)","Quer o pacote?"],["Pão de Rosas redondo","Quer o pão redondo?"]]};
-const inteiras=x=>{const a=x.si===0&&(INTEIRA[x.cat+"/"+x.n]||INTEIRA[x.n]);if(!a)return[];return(typeof a==="string"?[[a]]:a).map(([n,lb])=>({lb,it:all.find(y=>y.si===1&&(y.n===(REN[n]||n)||y.cat+"/"+y.n===n))})).filter(r=>r.it)};
-let last=null;
+// Em cada categoria, produtos com foto vêm antes dos sem foto
+const cats=s.c.map((c,ci)=>({c,ci,its:items.filter(x=>x.ci===ci).sort((a,b)=>!thumbSrc(a)-!thumbSrc(b))})).filter(g=>g.its.length);
+$("chips").innerHTML=cats.map(g=>`<button type="button" data-go="cat-${tab}-${g.ci}">${e(g.c.n)}</button>`).join("");$("chips").scrollLeft=0;
+$("list").innerHTML=(tab===ABA_NATAL&&!q?NATAL_HERO:"")+(s.src?`<p class="src">${e(s.src)}</p>`:"")+`<details class="gl"><summary><b>Alergias:</b> doces, salgados e pães contêm glúten e lactose. <span>Saiba mais</span></summary>Outros alergênicos conhecidos aparecem em cada produto. Se você tem alergia, confirme com a loja antes de pedir.</details>`+dica
++(cats.length?cats.map(g=>`<section class="cat" id="cat-${tab}-${g.ci}"><h2>${e(g.c.n)}</h2><div class="grid">${g.its.map(card).join("")}</div></section>`).join(""):`<p class="empty">${outras.length?"Nada nesta aba.":"Nada encontrado com essa busca."}<br><button type="button" data-limpar>Limpar busca</button>${outras.length?"":`<a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Vocês têm "+q+"?")}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>`}</p>`)}
+
+// Categoria ativa acompanha a rolagem
+const chipOn=id=>{const C=$("chips");let on=null;[...C.children].forEach(c=>{const v=c.dataset.go===id;c.classList.toggle("on",v);if(v)on=c});
+if(on){const l=on.offsetLeft-C.offsetLeft-(C.clientWidth-on.offsetWidth)/2;C.scrollTo({left:Math.max(0,l),behavior:"auto"})}};
+const spy=()=>{const L=[...document.querySelectorAll("section.cat")];if(!L.length)return;const top=$("list").getBoundingClientRect().top>innerHeight?null:document.querySelector(".bar").getBoundingClientRect().bottom+24;
+if(top===null)return;let a=null;for(const s of L){if(s.getBoundingClientRect().top<=top)a=s;else break}chipOn(a?a.id:null)};
+let spyT=0;addEventListener("scroll",()=>{if(!spyT)spyT=requestAnimationFrame(()=>{spyT=0;spy()})},{passive:true});
+const chipsFade=()=>{const C=$("chips");C.classList.toggle("mais",C.scrollLeft+C.clientWidth<C.scrollWidth-4)};
+$("chips").addEventListener("scroll",chipsFade,{passive:true});addEventListener("resize",chipsFade);
+
+// Galeria do painel: a altura acompanha a foto que está na tela, inclusive enquanto desliza
+const gal=()=>document.querySelector("#pPh .gal");
+const fit=()=>{const g=gal();if(!g)return;const H=[...g.children].map(c=>c.offsetHeight),p=Math.max(0,Math.min(H.length-1,g.scrollLeft/(g.clientWidth||1))),i=Math.floor(p),b=H[i+1]??H[i];g.style.height=H[i]+(b-H[i])*(p-i)+"px"};
+const gIdx=g=>Math.round(g.scrollLeft/(g.clientWidth||1));
+const gUpd=()=>{const g=gal();if(!g)return;const n=g.children.length,i=Math.max(0,Math.min(n-1,gIdx(g))),c=document.querySelector("#pPh .gi");if(c)c.textContent=i+1;const p=document.querySelector("#pPh .gp"),x=document.querySelector("#pPh .gx");if(p)p.disabled=i<=0;if(x)x.disabled=i>=n-1};
+const suave=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+const gStep=d=>{const g=gal();if(!g||g.children.length<2)return;const j=Math.max(0,Math.min(g.children.length-1,gIdx(g)+d));g.scrollTo({left:j*g.clientWidth,behavior:suave()})};
+addEventListener("resize",fit);
+$("pPh").addEventListener("load",ev=>{const i=ev.target;if(i.naturalWidth>i.naturalHeight)i.style.aspectRatio="auto";fit()},true);
+$("pPh").addEventListener("scroll",()=>{fit();gUpd()},true);
+$("pPh").addEventListener("click",ev=>{const b=ev.target.closest(".gnav");if(b)gStep(b.classList.contains("gp")?-1:1)});
+const photo=key=>{const L=FOTOS[key]||fotos(key.split("|")[0]);$("panel").classList.toggle("np",!L.length);
+$("pPh").innerHTML=L.length?`<div class="gal">${L.map(s=>`<span class="sl"><img src="${e(s)}" alt="" style="${ar(s)}"></span>`).join("")}</div>${L.length>1?`<button type="button" class="gnav gp" aria-label="Foto anterior">‹</button><button type="button" class="gnav gx" aria-label="Próxima foto">›</button><span class="galn"><span class="gi">1</span> de ${L.length}<span class="gsw"> · deslize</span></span>`:""}`:"";gUpd()};
+
+// Fatia (Comer na loja) -> produto inteiro (Para levar)
+const inteiras=x=>x.si!==0?[]:(INTEIRA[x.oc+"/"+x.n]||INTEIRA[x.n]||[]).map(([n,lb])=>({lb,it:all.find(y=>y.si===1&&y.n===n)})).filter(r=>r.it);
+
+// Painel do produto
+let last=null,escolha={f:null,o:null,p:null},atual=null;
+const GEN=new Set(["Unidade","Cesta","Kit","Caixa"]);
+const setWa=()=>{const x=atual;if(!x)return;const orc=x.n==="Bolos artísticos";
+const det=[escolha.f,escolha.o&&!GEN.has(escolha.o)?escolha.o:null].filter(Boolean).join(", ");
+const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
+$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(txt)};
 function open(id){
-const x=all.find(a=>a.id===id);if(!x)return;
-if($("sheet").hidden){last=document.activeElement;try{history.pushState({sheet:1},"")}catch(_){}}
-const its=inteiras(x);["pInt","pInt2"].forEach((b,i)=>{const r=its[i];$(b).hidden=!r;if(!r)return;const it=r.it;$(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de R$ ":" R$ ")+it.p;$(b).onclick=()=>open(it.id)});
-hasPh=!!thumbSrc(x);photo(fk(x));
-$("pCat").textContent=x.cat;
-$("pName").textContent=nm(x);
-const jn=x.d?(/[.!?]$/.test(x.d)?" ":". "):"";$("pDesc").textContent=(x.d||"")+(x.si===1&&DISP[x.n]?jn+dispTxt(x.n)+".":x.si>=2?jn+"Encomende até 24h antes. Pagamento antecipado.":"");
-const al=alerg(x);$("pAl").hidden=!al;$("pAl").textContent=al?"Alergia: "+al.map(a=>a[0]+(a[1]?" ("+a[1]+")":"")).join(" e "):"";
-$("pNote").hidden=!x.f;$("pNote").textContent=x.f?"A conferir: "+x.f:"";
+const x=all.find(a=>a.id===id);if(!x)return;atual=x;escolha={f:null,o:null,p:null};
+if($("sheet").hidden)last=document.activeElement;
+const its=inteiras(x);["pInt","pInt2"].forEach((b,i)=>{const r=its[i];$(b).hidden=!r;if(!r)return;const it=r.it;
+$(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de R$ ":" R$ ")+it.p;$(b).onclick=()=>open(it.id)});
+photo(chave(x));
+$("pCat").textContent=x.oc;$("pName").textContent=nm(x);
+const extra=x.si===1&&DISP[x.n]?(DISP[x.n]==="P"?"À pronta entrega. Confirme pelo WhatsApp antes de buscar":"Encomende até "+prazo(x.n)+" antes. Pagamento antecipado")+".":x.si===2?"Encomende até 24h antes. Pagamento antecipado.":"";
+const t=x.d;$("pDisp").hidden=!extra;$("pDisp").textContent=extra;$("pDisp").className="pdisp disp "+(x.si===1&&DISP[x.n]==="P"?"P":"E");
+// Linhas separadas por quebra; "Rótulo: texto" ganha o rótulo em negrito
+$("pDesc").innerHTML=t.includes("\n")?t.split("\n").map(l=>{const i=l.indexOf(": ");return'<span class="dl">'+(i>0&&i<12?"<b>"+e(l.slice(0,i+1))+"</b>"+e(l.slice(i+1)):e(l))+"</span>"}).join(""):e(t);
+const setAl=a=>{$("pAl").hidden=!a;$("pAl").textContent=a?algTxt(a):""};setAl(alerg(x));
 let opts=x.o;
-const pick=i=>{[...$("pOpts").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));opc=opts[i];$("pPrice").textContent=(opts.length<2&&x.o&&opts[i][1]!=="consulte"?opts[i][0]+" · ":"")+(opts[i][1]==="consulte"?"Preço sob consulta":"R$ "+opts[i][1]);wa()};
-const showOpts=()=>{$("pOpts").hidden=!opts||opts.length<2;$("pOptT").hidden=!opts||opts.length<2;
-if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${e(o[0])}</span><b>${o[1]==="consulte"?"Sob consulta":"R$ "+e(o[1])}</b></button>`).join("");pick(0)}else{$("pOpts").innerHTML="";$("pPrice").textContent=(x.n==="Bolos artísticos"?"a partir de ":"")+"R$ "+x.p;opc=null;wa()}};
+const pick=i=>{[...$("pOpts").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));$("pPrice").textContent=(opts.length<2&&x.o?opts[i][0]+" · ":"")+"R$ "+opts[i][1];escolha.o=opts[i][0];escolha.p=opts[i][1];setWa()};
+const showOpts=()=>{const v=!opts||opts.length<2;$("pOpts").hidden=v;$("pOptT").hidden=v;
+if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${e(o[0])}</span><b>R$ ${e(o[1])}</b></button>`).join("");pick(0)}
+else{$("pOpts").innerHTML="";$("pPrice").textContent=(x.n==="Bolos artísticos"?"a partir de ":"")+"R$ "+x.p;escolha.o=null;escolha.p=x.n==="Bolos artísticos"?null:x.p;setWa()}};
 $("pOpts").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
 const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e(t)}</li>`).join(""):""};
-let sab="",opc=null;
-const wa=()=>{const q=x.p==="consulte"||x.n==="Bolos artísticos";$("pWa").hidden=x.si<1;$("pAviso").hidden=x.si<1;$("pAviso").textContent=q&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido e retirada na Unidade Gentil. A mensagem já vai com o produto e o tamanho: complete com o dia em que quer buscar e aguarde a confirmação.";$("pWa").textContent=q?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
-const t=[sab,opc&&!q&&(x.o||opts.length>1)?opc[0]:""].filter(Boolean).join(", "),p=opc?opc[1]:x.p;
-$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(q?"Olá! Gostaria de um orçamento: "+nm(x)+"\nData: \nNúmero de pessoas: "+(x.n==="Bolos artísticos"?"\nCobertura (chantininho ou glacê real): \nMassa: \nRecheio: \nTema da decoração: ":""):"Olá! Gostaria de pedir:\n• "+nm(x)+(t?" ("+t+")":"")+" - R$ "+p+"\nOutros itens: \n"+(x.si===1?"Data de retirada na Gentil: ":"Data: "))};
+// WhatsApp da Unidade Gentil, com o nome do produto na mensagem
+const orc=x.n==="Bolos artísticos";
+$("pWa").hidden=$("pAviso").hidden=x.si<1;
+$("pAviso").textContent=orc&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço). A loja confirma horário e taxa.";
+$("pWa").textContent=orc?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";
 showList(x.L);
 $("pOptT").textContent=x.si===2?"Escolha a opção":"Escolha o tamanho ou a opção";
-$("pFlT").textContent=x.si===2?"Escolha a opção":x.n==="Bolos artísticos"?"Escolha o tipo":"Escolha o sabor";
-$("pFlT").hidden=!x.s;$("pFlav").hidden=!x.s;
+$("pFlT").textContent=x.si===ABA_NATAL?"Escolha o modelo":x.si===2?"Escolha a opção":"Escolha o sabor";
+$("pFlT").hidden=$("pFlav").hidden=!x.s;
 if(x.s){
-const flav=i=>{[...$("pFlav").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));const f=x.s[i];opts=f[1];showList(f[3]||x.L);sab=f[0];{const k=x.si+":"+x.n+"|"+f[0],a=k in ALERG?ALERG[k]:alerg(x);$("pAl").hidden=!a;$("pAl").textContent=a?"Alergia: "+a.map(z=>z[0]+(z[1]?" ("+z[1]+")":"")).join(" e "):""}photo(fk(x)+"|"+f[0]);fit();
-$("pNote").hidden=!f[2];$("pNote").textContent=f[2]?"A conferir: "+f[2]:"";showOpts()};
+const flav=i=>{[...$("pFlav").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));const f=x.s[i];opts=f[1];escolha.f=f[0];showList(f[2]||x.L);
+const k=x.si+":"+x.n+"|"+f[0];setAl(k in ALERG?ALERG[k]:alerg(x));photo(chave(x)+"|"+f[0]);fit();showOpts()};
 $("pFlav").innerHTML=x.s.map((f,i)=>`<button type="button" role="radio" aria-checked="false" data-f="${i}">${e(f[0])}</button>`).join("");
 $("pFlav").onclick=ev=>{const b=ev.target.closest("[data-f]");if(b)flav(+b.dataset.f)};
-flav(Math.max(0,x.s.findIndex(f=>FOTOS[fk(x)+"|"+f[0]])))}else{$("pFlav").innerHTML="";showOpts()}
-$("pSrc").textContent=x.si===0?"Preço tirado da página Cardápio do site, em 12/12/2026.":"Preços tirados da página Pague e Leve do site, e o da fatia da página Cardápio, em 12/12/2026.";
-$("sheet").hidden=false;$("panel").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus();
-}
-function hide(){$("sheet").hidden=true;document.body.style.overflow="";if(last)last.focus()}
-function close(){if(history.state&&history.state.sheet){history.back();return}hide()}
-addEventListener("popstate",()=>{if(!$("sheet").hidden)hide()});
-$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(!b)return;tab=+b.id.slice(3);try{localStorage.setItem("amorosa-tab",tab);history.replaceState(null,"","#"+S[tab].id)}catch(_){}renderTabs();render();window.scrollTo({top:0})});
-$("chips").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;[...$("chips").children].forEach(c=>c.classList.toggle("on",c===b));const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-$("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(b)open(b.dataset.id)});
-$("q").addEventListener("input",render);
-$("list").addEventListener("click",ev=>{const b=ev.target.closest("[data-tab]");if(b){ev.stopPropagation();$("tab"+b.dataset.tab).click()}},true);
+flav(Math.max(0,x.s.findIndex(f=>FOTOS[chave(x)+"|"+f[0]])))}else{$("pFlav").innerHTML="";showOpts()}
+FUNDO().forEach(el=>el.inert=true);$("sheet").hidden=false;$("panel").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus()}
+const FUNDO=()=>[...document.querySelectorAll("body>header,body>.bar,body>main,body>section,body>footer,#topo")];
+function hide(){FUNDO().forEach(el=>el.inert=false);$("sheet").hidden=true;document.body.style.overflow="";if(last)last.focus()}
+const close=hide;
+
+
+// Eventos
+$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(!b)return;tab=+b.id.slice(3);try{history.replaceState(null,"","#"+S[tab].id)}catch(_){}renderTabs();render();chipsFade();scrollTo({top:0})});
+$("tabs").addEventListener("keydown",ev=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;const T=[...$("tabs").querySelectorAll("[role=tab]")];
+T.sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order);const i=T.indexOf(document.activeElement);if(i<0)return;ev.preventDefault();
+const n=ev.key==="Home"?0:ev.key==="End"?T.length-1:(i+(ev.key==="ArrowRight"?1:-1)+T.length)%T.length;T[n].click();$(T[n].id).focus()});
+$("chips").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;chipOn(b.dataset.go);const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:suave()})});
+$("list").addEventListener("click",ev=>{if(ev.target.closest("[data-limpar]")){$("q").value="";render();$("q").focus();return}const t=ev.target.closest("[data-tab]");if(t){$("tab"+t.dataset.tab).click();return}const b=ev.target.closest(".item");if(b)open(b.dataset.id)});
+$("q").addEventListener("input",()=>{render();chipsFade()});
 $("x").addEventListener("click",close);$("ok").addEventListener("click",close);
 $("sheet").addEventListener("click",ev=>{if(ev.target===$("sheet"))close()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)close()});
+document.addEventListener("keydown",ev=>{if($("sheet").hidden)return;if(ev.key==="Escape")close();if((ev.key==="ArrowLeft"||ev.key==="ArrowRight")&&!/INPUT|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();gStep(ev.key==="ArrowLeft"?-1:1)}});
 $("infoBtn").addEventListener("click",()=>$("unidades").scrollIntoView({behavior:"smooth"}));
-{const hi=S.findIndex(s=>s.id===location.hash.slice(1));if(hi>=0)tab=hi;}
-renderTabs();render();
+{const b=$("topo"),f=()=>b.classList.toggle("on",scrollY>600);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",()=>scrollTo({top:0,behavior:suave()}))}
+renderTabs();render();chipsFade();
 }
-</script>
-<button class="topo" id="topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
-<script>
-{const b=document.getElementById("topo");const f=()=>b.classList.toggle("on",scrollY>600);addEventListener("scroll",f,{passive:true});f();
-b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));}
 </script>
 </body>
 </html>
