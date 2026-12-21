@@ -283,7 +283,7 @@ const S=[
 ["Goiabada com queijo cuia","25,00","Massa branca amanteigada com cobertura de goiabada e queijo cuia."],
 ["Queijo","25,00","Massa branca amanteigada com cobertura de leite e queijo parmesão."]]},
 {n:"Docinhos",i:[
-["Docinho","8,00","Brigadeiro, uvinha, casadinho, mineiro, três amores ou cajuzinho"],
+["Doce Lanche",null,"Brigadeiro, uvinha, casadinho, mineiro, três amores, salva-vidas, madalena, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu ou moranguinho",null,[["Brigadeiro",[["Unidade","8,00"]]],["Uvinha",[["Unidade","8,00"]]],["Casadinho",[["Unidade","8,00"]]],["Mineiro",[["Unidade","8,00"]]],["Três amores",[["Unidade","8,00"]]],["Salva-vidas",[["Unidade","8,00"]]],["Madalena",[["Unidade","8,00"]]],["Cajuzinho",[["Unidade","8,00"]]],["Romeu e Julieta",[["Unidade","8,00"]]],["Olho de sogra",[["Unidade","8,00"]]],["Beijinho",[["Unidade","8,00"]]],["Delícia de cupuaçu",[["Unidade","8,00"]]],["Moranguinho",[["Unidade","8,00"]]]]],
 ["Bombom embalado","10,00","Ovomaltine, cupuaçu, castanha ou bacuri"]]},
 {n:"Tarteletes",i:[
 ["Morango","20,00","Casquinha de biscoito com creme e pedaços de morango."],
@@ -397,7 +397,7 @@ const S=[
 ["Cento de bolinho de bacalhau","240,00"],
 ["Cento de barquetes","250,00"]]},
 {n:"Doces",i:[
-["Doce lanche",null,"Brigadeiro, uvinha, casadinho, mineiro, três amores, salva-vidas, madalena, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu ou moranguinho",null,[["Brigadeiro",[["Unidade","8,00"]]],["Uvinha",[["Unidade","8,00"]]],["Casadinho",[["Unidade","8,00"]]],["Mineiro",[["Unidade","8,00"]]],["Três amores",[["Unidade","8,00"]]],["Salva-vidas",[["Unidade","8,00"]]],["Madalena",[["Unidade","8,00"]]],["Cajuzinho",[["Unidade","8,00"]]],["Romeu e Julieta",[["Unidade","8,00"]]],["Olho de sogra",[["Unidade","8,00"]]],["Beijinho",[["Unidade","8,00"]]],["Delícia de cupuaçu",[["Unidade","8,00"]]],["Moranguinho",[["Unidade","8,00"]]]]],
+["Doce Lanche",null,"Brigadeiro, uvinha, casadinho, mineiro, três amores, salva-vidas, madalena, cajuzinho, Romeu e Julieta, olho de sogra, beijinho, delícia de cupuaçu ou moranguinho",null,[["Brigadeiro",[["Unidade","8,00"]]],["Uvinha",[["Unidade","8,00"]]],["Casadinho",[["Unidade","8,00"]]],["Mineiro",[["Unidade","8,00"]]],["Três amores",[["Unidade","8,00"]]],["Salva-vidas",[["Unidade","8,00"]]],["Madalena",[["Unidade","8,00"]]],["Cajuzinho",[["Unidade","8,00"]]],["Romeu e Julieta",[["Unidade","8,00"]]],["Olho de sogra",[["Unidade","8,00"]]],["Beijinho",[["Unidade","8,00"]]],["Delícia de cupuaçu",[["Unidade","8,00"]]],["Moranguinho",[["Unidade","8,00"]]]]],
 ["Espeto de doces",null,"Brigadeiro e casadinho",[["Simples","13,50"],["Decorado","20,00"]]],
 ["Bandeja com 10 doces",null,"",[["Brigadeiro","20,00"],["Casadinho","20,00"],["Sortidos","20,00"]]],
 ["Prato de doces",null,"Sortidos ou só brigadeiro",null,[["Sortidos",[["25 doces","50,00"],["60 doces","119,00"]]],["Brigadeiro",[["25 doces","50,00"]]]]],
@@ -502,7 +502,20 @@ const FOTOS={
 "0:Mestiço":"bolo-mestico bolo-mestico-2",
 "0:Goiabada com queijo cuia":"bolo-goiaba-2",
 "0:Queijo":"bolo-queijo",
-"0:Docinho":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
+"0:Doce Lanche":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
+"0:Doce Lanche|Brigadeiro":"doce-brigadeiro",
+"0:Doce Lanche|Uvinha":"doce-uvinha",
+"0:Doce Lanche|Casadinho":"doce-casadinho",
+"0:Doce Lanche|Mineiro":"doce-queijinho",
+"0:Doce Lanche|Três amores":"doce-tres-amores",
+"0:Doce Lanche|Salva-vidas":"doce-salva-vidas",
+"0:Doce Lanche|Madalena":"doce-madalena",
+"0:Doce Lanche|Cajuzinho":"doce-cajuzinho",
+"0:Doce Lanche|Romeu e Julieta":"doce-romeu-julieta",
+"0:Doce Lanche|Olho de sogra":"doce-olho-de-sogra",
+"0:Doce Lanche|Beijinho":"doce-beijinho",
+"0:Doce Lanche|Delícia de cupuaçu":"doce-cupuacu",
+"0:Doce Lanche|Moranguinho":"doce-moranguinho",
 "0:Bombom embalado":"bombom-2 bombom-1 bombom-3",
 "0:Morango":"tartelete-morango",
 "0:Tarteletes/Cupuaçu":"",
@@ -571,20 +584,20 @@ const FOTOS={
 "1:Prato de salgados sortidos":"prato-salgados-3 prato-salgados-1 prato-salgados-2",
 "1:Prato de pãezinhos de batata (16 unid.)":"prato-paezinhos",
 "1:Prato com 23 canudinhos":"canudinho-2",
-"1:Doce lanche":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
-"1:Doce lanche|Brigadeiro":"doce-brigadeiro",
-"1:Doce lanche|Uvinha":"doce-uvinha",
-"1:Doce lanche|Casadinho":"doce-casadinho",
-"1:Doce lanche|Mineiro":"doce-queijinho",
-"1:Doce lanche|Três amores":"doce-tres-amores",
-"1:Doce lanche|Salva-vidas":"doce-salva-vidas",
-"1:Doce lanche|Madalena":"doce-madalena",
-"1:Doce lanche|Cajuzinho":"doce-cajuzinho",
-"1:Doce lanche|Romeu e Julieta":"doce-romeu-julieta",
-"1:Doce lanche|Olho de sogra":"doce-olho-de-sogra",
-"1:Doce lanche|Beijinho":"doce-beijinho",
-"1:Doce lanche|Delícia de cupuaçu":"doce-cupuacu",
-"1:Doce lanche|Moranguinho":"doce-moranguinho",
+"1:Doce Lanche":"doce-brigadeiro doce-casadinho doce-uvinha doce-tres-amores doce-queijinho doce-beijinho doce-cupuacu doce-salva-vidas doce-madalena",
+"1:Doce Lanche|Brigadeiro":"doce-brigadeiro",
+"1:Doce Lanche|Uvinha":"doce-uvinha",
+"1:Doce Lanche|Casadinho":"doce-casadinho",
+"1:Doce Lanche|Mineiro":"doce-queijinho",
+"1:Doce Lanche|Três amores":"doce-tres-amores",
+"1:Doce Lanche|Salva-vidas":"doce-salva-vidas",
+"1:Doce Lanche|Madalena":"doce-madalena",
+"1:Doce Lanche|Cajuzinho":"doce-cajuzinho",
+"1:Doce Lanche|Romeu e Julieta":"doce-romeu-julieta",
+"1:Doce Lanche|Olho de sogra":"doce-olho-de-sogra",
+"1:Doce Lanche|Beijinho":"doce-beijinho",
+"1:Doce Lanche|Delícia de cupuaçu":"doce-cupuacu",
+"1:Doce Lanche|Moranguinho":"doce-moranguinho",
 "1:Espeto de doces":"espeto-doces",
 "1:Prato de doces":"prato-doces",
 "1:Bombom embalado":"bombom-2 bombom-1 bombom-3",
@@ -649,7 +662,7 @@ const O="oleaginosas",M="frutos do mar",X="peixe";
 const ALERG={
 "0:Tropical":[[O]],
 "0:Encantos do Pará":[[O]],
-"0:Docinho":[[O,"cajuzinho"]],
+"0:Doce Lanche":[[O,"cajuzinho"]],
 "0:Bombom embalado":[[O,"sabor castanha"]],
 "0:Paraense":[[O]],
 "0:Castanhinha":[[O]],
@@ -699,7 +712,7 @@ const ALERG={
 
 // DISPONIBILIDADE em Para levar: "P" à pronta entrega, "E" somente por encomenda
 const DISP={};
-["Torta de Casadinho","Torta Nega Maluca","Torta de Cupuaçu","Torta de Morango","Torta Tropical","Torta de Bacuri","Torta do Chef","Maracujá com chocolate","Limão","Cupuaçu com queijo cuia","Morango","Pão de forma","Pão de chá","Pão de Rosas (pacote)","Pão de Rosas redondo","Pão de batata (pacote)","Pão de batata com salame","Pão de batata redondo","Bolo Negão","Bolo Mestiço","Bolo de Goiaba","Bolo de Queijo","Bolo com calda de maracujá","Mini bolo com furo (8 cm)","Prato de salgados sortidos","Prato de pãezinhos de batata (16 unid.)","Prato com 23 canudinhos","Doce lanche","Espeto de doces","Bandeja com 10 doces","Prato de doces","Bombom embalado","Copo com brigadeiros","Doces finos embalados","Mini bolo personalizado","Neguinho decorado","Monteiro Lopes","Castanhinha","Balas de cupuaçu","Cocada","Pastilhas","Salgados congelados","Maniçoba congelada","Recheio de queijo e frango","Recheio de camarão","Pirulito de chocolate decorado","Pão de mel decorado","Pão de mel embalado","Cone de suspiro","Pirulito de suspiro","Pirulito de alfajor"].forEach(n=>DISP[n]="P");
+["Torta de Casadinho","Torta Nega Maluca","Torta de Cupuaçu","Torta de Morango","Torta Tropical","Torta de Bacuri","Torta do Chef","Maracujá com chocolate","Limão","Cupuaçu com queijo cuia","Morango","Pão de forma","Pão de chá","Pão de Rosas (pacote)","Pão de Rosas redondo","Pão de batata (pacote)","Pão de batata com salame","Pão de batata redondo","Bolo Negão","Bolo Mestiço","Bolo de Goiaba","Bolo de Queijo","Bolo com calda de maracujá","Mini bolo com furo (8 cm)","Prato de salgados sortidos","Prato de pãezinhos de batata (16 unid.)","Prato com 23 canudinhos","Doce Lanche","Espeto de doces","Bandeja com 10 doces","Prato de doces","Bombom embalado","Copo com brigadeiros","Doces finos embalados","Mini bolo personalizado","Neguinho decorado","Monteiro Lopes","Castanhinha","Balas de cupuaçu","Cocada","Pastilhas","Salgados congelados","Maniçoba congelada","Recheio de queijo e frango","Recheio de camarão","Pirulito de chocolate decorado","Pão de mel decorado","Pão de mel embalado","Cone de suspiro","Pirulito de suspiro","Pirulito de alfajor"].forEach(n=>DISP[n]="P");
 ["Torta Encantos do Pará","Torta Prestígio","Torta Floresta Negra","Torta Chantyfé","Torta de Castanhas","Torta Maria Izabel","Torta alemã","Cento de salgados coquetel","Cento de bolinho de bacalhau","Cento de barquetes","Cento de doce coquetel tradicional","Cento de doce fino coquetel","Mini artístico","Bolos artísticos","Frango","Atum","Camarão","Bacalhau","Trança inteira","Recheio de bacalhau","Cupcake decorado"].forEach(n=>DISP[n]="E");
 
 // Nome mostrado na tela quando difere do nome do produto (por aba e categoria)
