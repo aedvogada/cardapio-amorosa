@@ -103,15 +103,21 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 .topo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#26301a;color:#fbf9f3;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .topo.on{opacity:1;visibility:visible;transform:none}
 
-/* Aviso de cookies */
-.cookies{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--fundo);border-top:2px solid var(--ouro);box-shadow:0 -6px 12px rgba(40,50,20,.08);padding:12px max(16px,4vw) max(12px,env(safe-area-inset-bottom));font-size:14px;line-height:1.4;max-height:60vh;overflow:auto}
-.cookies>div{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.ctxt{flex:1 1 300px}
-.cookies p{margin:0}
+/* Aviso de cookies: "Recusar" e "Aceitar" têm sempre o mesmo peso visual (orientação da ANPD) */
+.cookies{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--menta);border-top:2px solid var(--ouro);padding:12px max(16px,4vw) max(12px,env(safe-area-inset-bottom));font-size:14px;line-height:20px;max-height:80vh;overflow:auto;animation:cookies .24s ease-out}
+@keyframes cookies{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.cookies{animation:none}}
+.cookies>div{max-width:calc(960px - 2*max(16px,4vw));margin:0 auto;display:grid;gap:8px}
+.cookies p{margin:0;text-wrap:pretty}
+.cookies .ctit{font:600 24px/24px "Cormorant Garamond",Georgia,serif;color:var(--olive);margin-bottom:4px}
+#cTexto{max-width:68ch;max-height:36vh;overflow:auto;margin-top:8px}
 .cookies a{color:var(--olive)}
-.cookies summary{cursor:pointer;color:var(--olive);padding:4px 0}
-.cbts{display:flex;gap:10px;flex:1 1 220px;max-width:360px}
-.cbts button{flex:1;min-height:44px;border:1.5px solid var(--olive);border-radius:4px;background:#fff;color:var(--olive);font-weight:700;cursor:pointer}
+.cbts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center}
+.cbts button{min-height:44px;padding:0 8px;border:0;border-radius:4px;background:var(--olive);color:#fff;font-weight:700;cursor:pointer;transition:background-color .15s}
+.cbts button:hover{background:#40571a}
+.cbts #cMais{justify-self:start;padding:0;background:none;color:var(--olive);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.cbts #cMais:hover{color:var(--ink)}
+@media (min-width:760px){.cookies>div{grid-template-columns:1fr auto;gap:32px;align-items:center}.cbts{grid-template-columns:auto 120px 120px}.cbts #cMais{padding:0 12px}}
 body.com-aviso .topo{display:none}
 body.com-aviso{padding-bottom:var(--aviso,130px)}
 
@@ -244,9 +250,10 @@ body.com-aviso{padding-bottom:var(--aviso,130px)}
 <footer>Doceria Amorosa · Belém (PA) · Preços sujeitos a alteração.<br>Alérgicos: doces, salgados e pães contêm glúten e lactose.<br><button class="linkbtn" id="cAbrir" type="button" hidden>Preferências de cookies</button></footer>
 
 <section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden><div>
-<div class="ctxt"><p>Usamos cookies do Google Analytics para contar visitas e melhorar o cardápio. Você aceita?</p>
-<details><summary>Saiba mais</summary><p>O Google Analytics mostra quantas pessoas visitam o cardápio, de onde vêm, que aparelho usam e quais produtos e botões tocam. Não pedimos seu nome nem telefone. Os cookies ficam no aparelho por até 2 anos. Se você recusar, o cardápio funciona igual. Para mudar de ideia, toque em "Preferências de cookies" no fim da página. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados</a></p></details></div>
-<div class="cbts"><button type="button" id="cNao">Recusar</button><button type="button" id="cSim">Aceitar</button></div>
+<div><p class="ctit">Estes cookies não são de comer</p>
+<p>São do Google Analytics e contam as visitas, para melhorar o cardápio. Você aceita?</p>
+<div id="cTexto" hidden><p>O Google Analytics mostra quantas pessoas visitam o cardápio, de onde vêm, que aparelho usam e quais produtos e botões tocam. Não pedimos seu nome nem telefone. Os cookies ficam no aparelho por até 2 anos. Se você recusar, o cardápio funciona igual. Para mudar de ideia, toque em "Preferências de cookies" no fim da página. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados</a></p></div></div>
+<div class="cbts"><button type="button" id="cMais" aria-expanded="false" aria-controls="cTexto">Saiba mais</button><button type="button" id="cNao">Recusar</button><button type="button" id="cSim">Aceitar</button></div>
 </div></section>
 
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pName" id="panel">
@@ -302,7 +309,7 @@ document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>/^_ga(_|$)/.
 $("cSim").addEventListener("click",()=>{guardar("sim");aviso(false);ligar()});
 $("cNao").addEventListener("click",()=>{guardar("nao");aviso(false);desligar()});
 $("cAbrir").hidden=false;$("cAbrir").addEventListener("click",()=>{aviso(true);$("cNao").focus()});
-$("cookies").querySelector("details").addEventListener("toggle",altura);addEventListener("resize",()=>{if(!$("cookies").hidden)altura()});
+$("cMais").addEventListener("click",()=>{const abre=$("cTexto").hidden;$("cTexto").hidden=!abre;$("cMais").setAttribute("aria-expanded",abre);$("cMais").textContent=abre?"Ver menos":"Saiba mais";altura()});addEventListener("resize",()=>{if(!$("cookies").hidden)altura()});
 // Toques em "Pedir pelo WhatsApp" e "Falar no WhatsApp" (sem opção escolhida o botão não tem link e não conta)
 document.addEventListener("click",ev=>{const a=ev.target.closest('a[href*="wa.me/"]');if(!a)return;const u=a.closest(".u");
 medir("clique_whatsapp",{content_type:a.textContent.trim(),content_id:a.id==="pWa"?$("pName").textContent:u?u.querySelector("h3").textContent:a.closest(".nt-hero")?"Capa de fim de ano":"Busca sem resultado"})});
