@@ -103,6 +103,18 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 .topo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:#26301a;color:#fbf9f3;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .topo.on{opacity:1;visibility:visible;transform:none}
 
+/* Aviso de cookies */
+.cookies{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--fundo);border-top:2px solid var(--ouro);box-shadow:0 -6px 12px rgba(40,50,20,.08);padding:12px max(16px,4vw) max(12px,env(safe-area-inset-bottom));font-size:14px;line-height:1.4;max-height:60vh;overflow:auto}
+.cookies>div{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ctxt{flex:1 1 300px}
+.cookies p{margin:0}
+.cookies a{color:var(--olive)}
+.cookies summary{cursor:pointer;color:var(--olive);padding:4px 0}
+.cbts{display:flex;gap:10px;flex:1 1 220px;max-width:360px}
+.cbts button{flex:1;min-height:44px;border:1.5px solid var(--olive);border-radius:4px;background:#fff;color:var(--olive);font-weight:700;cursor:pointer}
+body.com-aviso .topo{display:none}
+body.com-aviso{padding-bottom:var(--aviso,130px)}
+
 /* Painel do produto */
 .sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center;background:rgba(40,50,20,.5)}
 .panel{background:var(--fundo);width:min(560px,100%);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:10px 10px 0 0;padding-bottom:0;animation:up .22s ease-out}
@@ -229,7 +241,13 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 <p class="src" id="fimAno">Fim de ano: as unidades fecham em 25/12 e 01/01/2027. Dias 24/12 e 31/12: horário normal.</p>
 <p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada ou entrega.</p>
 </div></section>
-<footer>Doceria Amorosa · Belém (PA) · Preços sujeitos a alteração.<br>Alérgicos: doces, salgados e pães contêm glúten e lactose.</footer>
+<footer>Doceria Amorosa · Belém (PA) · Preços sujeitos a alteração.<br>Alérgicos: doces, salgados e pães contêm glúten e lactose.<br><button class="linkbtn" id="cAbrir" type="button" hidden>Preferências de cookies</button></footer>
+
+<section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden><div>
+<div class="ctxt"><p>Usamos cookies do Google Analytics para contar visitas e melhorar o cardápio. Você aceita?</p>
+<details><summary>Saiba mais</summary><p>O Google Analytics mostra quantas pessoas visitam o cardápio, de onde vêm, que aparelho usam e quais produtos e botões tocam. Não pedimos seu nome nem telefone. Os cookies ficam no aparelho por até 2 anos. Se você recusar, o cardápio funciona igual. Para mudar de ideia, toque em "Preferências de cookies" no fim da página. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados</a></p></details></div>
+<div class="cbts"><button type="button" id="cNao">Recusar</button><button type="button" id="cSim">Aceitar</button></div>
+</div></section>
 
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pName" id="panel">
 <button class="close" id="x" type="button" aria-label="Fechar">×</button>
@@ -256,6 +274,42 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 
 <button class="topo" id="topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
 <script>
+// ===== Google Analytics 4 =====
+// TROCAR AQUI: código de medição da Amorosa (começa com "G-").
+// Enquanto estiver "G-XXXXXXXXXX" (provisório), nada é medido e o aviso de cookies não aparece.
+const GA4_ID="G-XXXXXXXXXX";
+// Só mede no endereço oficial, para testes e cópias não entrarem nos números.
+const GA4_SITE="cardapio.doceriaamorosa.com";
+// medir(evento, dados): só envia depois que a pessoa toca em "Aceitar"
+let medir=()=>{};
+(()=>{
+if(!/^G-[A-Z0-9]+$/.test(GA4_ID)||GA4_ID==="G-XXXXXXXXXX"||location.hostname!==GA4_SITE)return;
+const $=id=>document.getElementById(id),CHAVE="amorosa-cookies",DESLIGA="ga-disable-"+GA4_ID;
+let carregado=false;
+const ler=()=>{try{return localStorage.getItem(CHAVE)}catch(_){return null}};
+const guardar=v=>{try{localStorage.setItem(CHAVE,v)}catch(_){}};
+const altura=()=>document.body.style.setProperty("--aviso",$("cookies").offsetHeight+"px");
+const aviso=v=>{$("cookies").hidden=!v;document.body.classList.toggle("com-aviso",v);if(v)altura()};
+const ligar=()=>{window[DESLIGA]=false;
+if(!carregado){carregado=true;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+gtag("js",new Date());gtag("config",GA4_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID;document.head.append(s)}
+medir=(nome,dados)=>gtag("event",nome,dados)};
+const desligar=()=>{medir=()=>{};window[DESLIGA]=true;
+// Apaga os cookies do Analytics (_ga e _ga_...) no subdomínio e no domínio principal
+document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>["",";domain="+GA4_SITE,";domain=."+GA4_SITE.split(".").slice(1).join(".")].forEach(d=>{document.cookie=n+"=;path=/;max-age=0"+d}))};
+$("cSim").addEventListener("click",()=>{guardar("sim");aviso(false);ligar()});
+$("cNao").addEventListener("click",()=>{guardar("nao");aviso(false);desligar()});
+$("cAbrir").hidden=false;$("cAbrir").addEventListener("click",()=>{aviso(true);$("cNao").focus()});
+$("cookies").querySelector("details").addEventListener("toggle",altura);addEventListener("resize",()=>{if(!$("cookies").hidden)altura()});
+// Toques em "Pedir pelo WhatsApp" e "Falar no WhatsApp" (sem opção escolhida o botão não tem link e não conta)
+document.addEventListener("click",ev=>{const a=ev.target.closest('a[href*="wa.me/"]');if(!a)return;const u=a.closest(".u");
+medir("clique_whatsapp",{content_type:a.textContent.trim(),content_id:a.id==="pWa"?$("pName").textContent:u?u.querySelector("h3").textContent:a.closest(".nt-hero")?"Capa de fim de ano":"Busca sem resultado"})});
+const v=ler();if(v==="sim")ligar();else if(v!=="nao")aviso(true);
+})();
+
 {
 // ===== DADOS DO CARDÁPIO =====
 // Abas: 0 Comer na loja, 1 Para levar, 2 Cestas e Kits, 3 Natal e Ano Novo.
@@ -908,6 +962,7 @@ let faltaEm=null;
 $("pWa").addEventListener("click",ev=>{if(!faltaEm)return;ev.preventDefault();const g=$(faltaEm);g.scrollIntoView({behavior:"smooth",block:"center"});g.classList.remove("pisca");void g.offsetWidth;g.classList.add("pisca");const b=g.querySelector("button");if(b)b.focus({preventScroll:true})});
 function open(id){
 const x=all.find(a=>a.id===id);if(!x)return;atual=x;escolha={f:null,o:null,p:null};
+medir("view_item",{items:[{item_id:S[x.si].id+"/"+x.n,item_name:nm(x),item_category:S[x.si].t,item_category2:x.oc}]});
 if($("sheet").hidden)last=document.activeElement;
 const its=inteiras(x);["pInt","pInt2"].forEach((b,i)=>{const r=its[i];$(b).hidden=!r;if(!r)return;const it=r.it;
 $(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de R$ ":" R$ ")+it.p;$(b).onclick=()=>open(it.id)});
@@ -947,7 +1002,7 @@ const close=hide;
 
 
 // Eventos
-$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(!b)return;tab=+b.id.slice(3);try{history.replaceState(null,"","#"+S[tab].id)}catch(_){}renderTabs();render();chipsFade();scrollTo({top:0})});
+$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(!b)return;const antes=tab;tab=+b.id.slice(3);if(tab!==antes)medir("select_content",{content_type:"aba",content_id:S[tab].t});try{history.replaceState(null,"","#"+S[tab].id)}catch(_){}renderTabs();render();chipsFade();scrollTo({top:0})});
 $("tabs").addEventListener("keydown",ev=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;const T=[...$("tabs").querySelectorAll("[role=tab]")];
 T.sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order);const i=T.indexOf(document.activeElement);if(i<0)return;ev.preventDefault();
 const n=ev.key==="Home"?0:ev.key==="End"?T.length-1:(i+(ev.key==="ArrowRight"?1:-1)+T.length)%T.length;T[n].click();$(T[n].id).focus()});
