@@ -37,6 +37,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 header{background:var(--menta);padding:12px 0 0;border-bottom:2px solid var(--ouro);position:relative;overflow:hidden}
 .top{display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;align-items:center;gap:8px}
 h1{font-size:clamp(38px,8vw,56px)}
+h1 a{display:block;width:fit-content;margin:0 auto}
+h1 a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1 img{width:clamp(120px,32vw,180px);height:auto;display:block;margin:0 auto}
 .meta{color:#545c44;font-size:14px;letter-spacing:.02em;margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
 .meta b{color:#26301a;font-weight:500}
@@ -222,7 +224,7 @@ body.com-aviso{padding-bottom:var(--aviso,130px)}
 <div class="wrap">
 <div class="top">
 <div>
-<h1><img src="logo.png" alt="Amorosa"></h1>
+<h1><a href="https://doceriaamorosa.com" aria-label="Amorosa, voltar ao site" title="Voltar ao site da Amorosa"><img src="logo.png" alt="Amorosa"></a></h1>
 <div class="meta"><span><b>Doceria e café</b></span><span>Gentil · Boaventura · Pátio Belém</span></div>
 <button class="linkbtn" id="infoBtn" type="button">Unidades, horários e WhatsApp</button>
 </div>
