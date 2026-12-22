@@ -133,7 +133,11 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 .pdisp{margin:0 0 12px;font-size:14px}
 .pfoot{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;background:var(--fundo);border-top:1px solid var(--linha);box-shadow:0 -6px 12px rgba(40,50,20,.08);margin:18px 0 0;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
 .pfoot .pprice{flex:none}
-.pwa{flex:1;text-align:center;margin:0;padding:14px;font-size:16px}
+.pwa{flex:1;text-align:center;margin:0;padding:14px;font-size:16px;cursor:pointer}
+.pwa.falta{background:#fff;color:var(--olive);border:1.5px solid var(--ouro)}
+@keyframes pisca{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--ouro)}}
+.pisca{animation:pisca .9s ease-out 1;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.pisca{animation:none;outline:2px solid var(--ouro)}}
 .aviso{margin:10px 0 0;font-size:14px;color:#545c44;text-align:center}
 .inteira{display:block;width:100%;margin-top:16px;padding:13px 14px;min-height:48px;border:1px solid var(--ouro);border-radius:4px;background:#fff;font-weight:500;cursor:pointer}
 .ok{display:block;width:calc(100% - 40px);margin:18px 20px 0;border:1px solid var(--linha);border-radius:4px;background:none;color:var(--ink);font-weight:500;padding:14px;min-height:48px;cursor:pointer}
@@ -218,14 +222,14 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 <section class="info" id="unidades"><div class="wrap">
 <h2>Unidades e contatos</h2>
 <div class="units">
-<div class="u"><h3>Unidade Gentil</h3><p>Av. Gentil Bittencourt, 2113, São Brás, Belém (PA)</p><p>Seg. a sáb. 8h às 20h</p><p>Dom. e feriados 9h às 18h</p><p>(91) 3249-6670 · (91) 3229-0107</p><p>WhatsApp (91) 98418-1505</p><a class="wa" href="https://wa.me/5591984181505" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-<div class="u"><h3>Unidade Boaventura</h3><p>R. Boaventura da Silva, 341, Reduto, Belém (PA), 66053-050</p><p>Seg. a sáb. 9h às 21h</p><p>Dom. e feriados 10h às 19h</p><p>boaventura@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0275</p><a class="wa" href="https://wa.me/5591989150275" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<div class="u"><h3>Unidade Gentil</h3><p>Av. Gentil Bittencourt, 2113, São Brás, Belém (PA)</p><p>Seg. a sáb. 8h às 20h</p><p>Dom. e feriados 9h às 18h</p><p>(91) 3249-6670 · (91) 3229-0107</p><p>WhatsApp (91) 98418-1505</p><a class="wa" href="https://wa.me/5591984181505" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+<div class="u"><h3>Unidade Boaventura</h3><p>R. Boaventura da Silva, 341, Reduto, Belém (PA), 66053-050</p><p>Seg. a sáb. 9h às 21h</p><p>Dom. e feriados 10h às 19h</p><p>boaventura@doceriaamorosa.com</p><p>WhatsApp (91) 98915-0275</p><a class="wa" href="https://wa.me/5591989150275" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 <div class="u"><h3>Unidade Pátio Belém</h3><p>Tv. Padre Eutíquio, 1078, Batista Campos, Belém (PA), 66023-710</p><p>Seg. a sáb. 10h às 21h30</p><p>Dom. e feriados 12h às 20h30</p><p>patiobelem@doceriaamorosa.com</p></div>
 </div>
 <p class="src" id="fimAno">Fim de ano: as unidades fecham em 25/12 e 01/01/2027. Dias 24/12 e 31/12: horário normal.</p>
 <p class="src">Encomendas: pedido pelo WhatsApp da Unidade Gentil, com retirada ou entrega.</p>
 </div></section>
-<footer>Doceria Amorosa · Belém (PA) · Preços de 12/12/2026, sujeitos a alteração.<br>Nossos doces, salgados e pães contêm glúten e lactose.</footer>
+<footer>Doceria Amorosa · Belém (PA) · Preços sujeitos a alteração.<br>Alérgicos: doces, salgados e pães contêm glúten e lactose.</footer>
 
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pName" id="panel">
 <button class="close" id="x" type="button" aria-label="Fechar">×</button>
@@ -245,9 +249,9 @@ footer{font-size:14px;color:#545c44;text-align:center;padding:20px 16px 40px}
 <button class="inteira" id="pInt" type="button" hidden></button>
 <button class="inteira" id="pInt2" type="button" hidden style="margin-top:8px"></button>
 </div>
-<button class="ok" id="ok" type="button">Voltar ao cardápio</button>
+<button class="ok" id="ok" type="button" hidden>Voltar ao cardápio</button>
 <div class="pfoot"><div class="pprice" id="pPrice"></div>
-<a class="wa pwa" id="pWa" target="_blank" rel="noopener" hidden>Encomendar pelo WhatsApp</a></div>
+<a class="wa pwa" id="pWa" target="_blank" rel="noopener" hidden>Pedir pelo WhatsApp</a></div>
 </div></div>
 
 <button class="topo" id="topo" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
@@ -442,7 +446,7 @@ const S=[
 ["Pirulito de alfajor","20,00"]]}]},
 {id:"cestas-kits",t:"Cestas e Kits",ts:"Cestas",src:"Somente por encomenda, até 24h antes, pelo WhatsApp da Unidade Gentil.",c:[
 {n:"Para presentear",i:[
-["Cesta de Café da Manhã",null,"Café da manhã completo numa cesta de vime, com flores naturais.",[["Com bule e xícara","680,00"],["Sem bule e xícara","580,00"]],null,"Mais de 25 itens · pães, doces, bolo, frutas e flores",["Frutas","Pães","Doces sortidos","Canudinho recheado 200 g (16 unid.)","Pão de Rosas","Pão de batata com salame","Croutons","Torradinhas de coração","Neguinho decorado","Bolo caseiro","Sachê de biscoitos","Mini torta alemã","Tartelete","Geleia","Creme de chocolate","Iogurte","Suco","Leite 1 L","Queijo e presunto fatiados","Manteiga e açúcar","Arranjo de flores naturais","Bule e xícara (opcional)","Talheres","Guardanapos de renda e de papel","Cesta de vime"]],
+["Cesta de Café da Manhã",null,"Café da manhã completo numa cesta de vime, com flores naturais.",[["Com bule e xícara","680,00"],["Sem bule e xícara","580,00"]],null,"A partir de 28 itens · pães, doces, bolo, frutas e flores",["Embalagem com frutas","Embalagem com pães","Embalagem de docinhos","16 canudinhos com recheio (200 g)","Pão de Rosas","Pão de batata com salame","Croutons de orégano","Torradas de coração","Neguinho decorado","Bolo caseiro","Sachê de biscoitos","Mini torta alemã","Geleia","Tartelete","Chantyfé","Pão de mel","Nescau","Iogurte","Suco Casa Perini","Leite 1 L","Frios: queijo e presunto","Manteiga","Açúcar","Arranjo de flores naturais","Bule de chá (versão com bule e xícara)","Xícara de chá (versão com bule e xícara)","Talheres","Cesta de vime","Lenço rendado","Lenço de papel"]],
 ["Cesta de Lanche",null,"Escolha a versão adulto ou infantil.",null,[["Adulto",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Tartelete","Neguinho decorado","Pão de Rosas","Sachê de biscoitos","Suco","Refrigerante","Copo e guardanapo","Arranjo de flores","Cesta de vime"]],["Infantil",[["Cesta","352,00"]],["Doces sortidos","Canudinho recheado 200 g","Sanduíche","Neguinho decorado","Iogurte","Cereal","Achocolatado","Chocolate","Revista de passatempos","Revista Recreio ou ursinho de pelúcia","Copo e guardanapo"]]],"Adulto ou infantil · lanche completo com Neguinho"],
 ["Caixa Festiva","242,00","Uma caixa com os clássicos da Amorosa.",null,null,"Pães, biscoitos, doces e Neguinho",["Pão de Rosas ou canudinhos recheados","Recheio de queijo","Pacote de pão de batata","Doces sortidos","Castanhinha","Monteiro Lopes","Sachê de torradinhas de coração","Neguinho","Geleia"]]]},
 {n:"Festa em casa ou no trabalho",i:[
@@ -804,7 +808,7 @@ const nome=s=>s.replace(/^.*\/|\.jpg$/g,"");
 const pos=s=>{const v=MINI[nome(s)]??50;return v+"% "+v+"%"};
 const ar=s=>`aspect-ratio:${DEIT.has(nome(s))?"auto 3/2":"1"};object-position:${pos(s)}`;
 const alerg=x=>ALERG[chave(x)];
-const algTxt=a=>"Alergia: "+a.map(z=>z[0]+(z[1]?" ("+z[1]+")":"")).join(" e ");
+const algTxt=a=>{let c=0;return "Alérgicos: "+a.map(z=>(/^pode conter/.test(z[0])?z[0]:(c++?"":"contém ")+z[0])+(z[1]?" ("+z[1]+")":"")).join(" e ")};
 const prazo=n=>n==="Bolos artísticos"?"5 dias":"24h";
 const antecipada=x=>x.cat==="Bolos artísticos"||x.n==="Chocotone recheado";
 const soNatal=x=>SO_NATAL.has(x.n);
@@ -828,7 +832,7 @@ const ex=achar((q,w)=>w.includes(q));if(ex.size)return{ok:ex,aprox:false};
 return{ok:achar((q,w)=>w.includes(q)||parece(q,w)),aprox:true}};
 
 const NATAL_HERO=POS_NATAL
-?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
+?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>
 <div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
 <p class="nt-prazo">Encomendas de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
 <p class="nt-prazo">Fechado em ${HOJE<new Date(2026,11,26)?"<b>25/12</b> e ":""}<b>01/01/2027</b>. Dia <b>31/12</b>: horário normal.</p></div>`
@@ -838,7 +842,7 @@ const NATAL_HERO=POS_NATAL
 <p class="nt-prazo" style="margin-top:0">Natal: produtos à pronta entrega nas lojas até <b>24/12</b>, enquanto durar o estoque.</p>
 <p class="nt-prazo">Ano Novo: encomendas pelo WhatsApp da Unidade Gentil até <b>31/12/2026</b>.</p>
 <p class="nt-prazo">Fechado em <b>25/12</b> e <b>01/01/2027</b>. Dias <b>24/12</b> e <b>31/12</b>: horário normal.</p></div>`
-:`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-capa-arvore.jpg" alt="Bolo Árvore de Natal da Amorosa"><h2>Natal e Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua ceia.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Natal ou Ano Novo.")}" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a></div>
+:`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-capa-arvore.jpg" alt="Bolo Árvore de Natal da Amorosa"><h2>Natal e Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua ceia.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Natal ou Ano Novo.")}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>
 <div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
 <p class="nt-prazo">Encomendas de Natal até <b>22/12/2026</b> e de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
 <p class="nt-prazo">Fechado em <b>25/12</b> e <b>01/01/2027</b>.</p>
@@ -859,8 +863,8 @@ const dica=(B.aprox&&items.length?'<p class="bq">Mostrando nomes parecidos com o
 // Em cada categoria, produtos com foto vêm antes dos sem foto
 const cats=s.c.map((c,ci)=>({c,ci,its:items.filter(x=>x.ci===ci).sort((a,b)=>!thumbSrc(a)-!thumbSrc(b))})).filter(g=>g.its.length);
 $("chips").innerHTML=cats.map(g=>`<button type="button" data-go="cat-${tab}-${g.ci}">${e(g.c.n)}</button>`).join("");$("chips").scrollLeft=0;
-$("list").innerHTML=(tab===ABA_NATAL&&!q?NATAL_HERO:"")+(s.src?`<p class="src">${e(s.src)}</p>`:"")+`<details class="gl"><summary><b>Alergias:</b> doces, salgados e pães contêm glúten e lactose. <span>Saiba mais</span></summary>Outros alergênicos conhecidos aparecem em cada produto. Se você tem alergia, confirme com a loja antes de pedir.</details>`+dica
-+(cats.length?cats.map(g=>`<section class="cat" id="cat-${tab}-${g.ci}"><h2>${e(g.c.n)}</h2><div class="grid">${g.its.map(card).join("")}</div></section>`).join(""):`<p class="empty">${outras.length?"Nada nesta aba.":"Nada encontrado com essa busca."}<br><button type="button" data-limpar>Limpar busca</button>${outras.length?"":`<a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Vocês têm "+q+"?")}" target="_blank" rel="noopener">Perguntar no WhatsApp</a>`}</p>`)}
+$("list").innerHTML=(tab===ABA_NATAL&&!q?NATAL_HERO:"")+(s.src?`<p class="src">${e(s.src)}</p>`:"")+`<details class="gl"><summary><b>Alérgicos:</b> doces, salgados e pães contêm glúten e lactose. <span>Saiba mais</span></summary>Outros alergênicos conhecidos aparecem em cada produto. Se você tem alergia, confirme com a loja antes de pedir.</details>`+dica
++(cats.length?cats.map(g=>`<section class="cat" id="cat-${tab}-${g.ci}"><h2>${e(g.c.n)}</h2><div class="grid">${g.its.map(card).join("")}</div></section>`).join(""):`<p class="empty">${outras.length?"Nada nesta aba.":"Nada encontrado com essa busca."}<br><button type="button" data-limpar>Limpar busca</button>${outras.length?"":`<a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Vocês têm "+q+"?")}" target="_blank" rel="noopener">Falar no WhatsApp</a>`}</p>`)}
 
 // Categoria ativa acompanha a rolagem
 const chipOn=id=>{const C=$("chips");let on=null;[...C.children].forEach(c=>{const v=c.dataset.go===id;c.classList.toggle("on",v);if(v)on=c});
@@ -895,8 +899,13 @@ const setWa=()=>{const x=atual;if(!x)return;const orc=x.n==="Bolos artísticos";
 const det=[escolha.f,escolha.o&&!GEN.has(escolha.o)?escolha.o:null].filter(Boolean).join(", ");
 const loja=x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL&&(soNatal(x)||/^Natal/.test(escolha.f||""));
 const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):loja?"Olá, tudo bem? Vocês têm à pronta entrega: "+nm(x)+(det?" ("+det+")":"")+"?":"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
-if(x.si===ABA_NATAL){$("pWa").textContent=loja?"Perguntar no WhatsApp":"Encomendar pelo WhatsApp";if(FIM_ENC_NATAL&&!POS_NATAL)$("pAviso").textContent=loja?"Produto de Natal à pronta entrega nas lojas até 24/12, enquanto durar o estoque. Pergunte no WhatsApp da Unidade Gentil se ainda tem.":"Encomenda de Ano Novo pelo WhatsApp da Unidade Gentil, até 31/12. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço)."}
-$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(txt)};
+if(x.si===ABA_NATAL){$("pWa").textContent=loja?"Falar no WhatsApp":"Pedir pelo WhatsApp";if(FIM_ENC_NATAL&&!POS_NATAL)$("pAviso").textContent=loja?"Produto de Natal à pronta entrega nas lojas até 24/12, enquanto durar o estoque. Pergunte no WhatsApp da Unidade Gentil se ainda tem.":"Encomenda de Ano Novo pelo WhatsApp da Unidade Gentil, até 31/12. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço)."}
+$("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(txt);
+const falta=x.s&&x.s.length>1&&escolha.f==null?"pFlav":x.o&&x.o.length>1&&escolha.o==null||x.s&&escolha.f!=null&&x.s.find(f=>f[0]===escolha.f)[1].length>1&&escolha.o==null?"pOpts":null;
+faltaEm=falta;$("pWa").classList.toggle("falta",!!falta);if(falta){$("pWa").removeAttribute("href");$("pWa").textContent=falta==="pFlav"?$("pFlT").textContent:x.si===2?"Escolha a opção":"Escolha o tamanho"}
+else if(x.si!==ABA_NATAL&&$("pWa").dataset.txt)$("pWa").textContent=$("pWa").dataset.txt};
+let faltaEm=null;
+$("pWa").addEventListener("click",ev=>{if(!faltaEm)return;ev.preventDefault();const g=$(faltaEm);g.scrollIntoView({behavior:"smooth",block:"center"});g.classList.remove("pisca");void g.offsetWidth;g.classList.add("pisca");const b=g.querySelector("button");if(b)b.focus({preventScroll:true})});
 function open(id){
 const x=all.find(a=>a.id===id);if(!x)return;atual=x;escolha={f:null,o:null,p:null};
 if($("sheet").hidden)last=document.activeElement;
@@ -912,7 +921,7 @@ const setAl=a=>{$("pAl").hidden=!a;$("pAl").textContent=a?algTxt(a):""};setAl(al
 let opts=x.o;
 const pick=i=>{[...$("pOpts").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));$("pPrice").textContent=(opts.length<2&&x.o?opts[i][0]+" · ":"")+"R$ "+opts[i][1];escolha.o=opts[i][0];escolha.p=opts[i][1];setWa()};
 const showOpts=()=>{const v=!opts||opts.length<2;$("pOpts").hidden=v;$("pOptT").hidden=v;
-if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${e(o[0])}</span><b>R$ ${e(o[1])}</b></button>`).join("");pick(0)}
+if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${e(o[0])}</span><b>R$ ${e(o[1])}</b></button>`).join("");if(opts.length<2)pick(0);else{const ps=new Set(opts.map(o=>o[1]));$("pPrice").textContent=(ps.size>1?"a partir de ":"")+"R$ "+menor(opts);escolha.o=null;escolha.p=null;setWa()}}
 else{$("pOpts").innerHTML="";$("pPrice").textContent=(x.n==="Bolos artísticos"?"a partir de ":"")+"R$ "+x.p;escolha.o=null;escolha.p=x.n==="Bolos artísticos"?null:x.p;setWa()}};
 $("pOpts").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
 const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e(t)}</li>`).join(""):""};
@@ -920,7 +929,7 @@ const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e
 const orc=x.n==="Bolos artísticos";
 $("pWa").hidden=$("pAviso").hidden=x.si<1;
 $("pAviso").textContent=orc&&x.si===1?"Orçamento pelo WhatsApp da Unidade Gentil. Complete a mensagem com a data, o número de pessoas e como quer o bolo.":x.si===2?"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com a data e, se for entrega, o endereço. A loja confirma horário e taxa.":"Pedido pelo WhatsApp da Unidade Gentil. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço). A loja confirma horário e taxa.";
-$("pWa").textContent=orc?"Pedir orçamento pelo WhatsApp":x.si===1?"Pedir pelo WhatsApp":"Encomendar pelo WhatsApp";setWa();
+$("pWa").dataset.txt=orc?"Pedir orçamento pelo WhatsApp":"Pedir pelo WhatsApp";$("pWa").textContent=$("pWa").dataset.txt;setWa();
 showList(x.L);
 $("pOptT").textContent=x.si===2?"Escolha a opção":"Escolha o tamanho ou a opção";
 $("pFlT").textContent=x.si===ABA_NATAL?"Escolha o modelo":x.si===2?"Escolha a opção":"Escolha o sabor";
@@ -930,7 +939,7 @@ const flav=i=>{[...$("pFlav").children].forEach((b,j)=>b.setAttribute("aria-chec
 const k=x.si+":"+x.n+"|"+f[0];setAl(k in ALERG?ALERG[k]:alerg(x));photo(chave(x)+"|"+f[0]);fit();showOpts()};
 $("pFlav").innerHTML=x.s.map((f,i)=>`<button type="button" role="radio" aria-checked="false" data-f="${i}">${e(f[0])}</button>`).join("");
 $("pFlav").onclick=ev=>{const b=ev.target.closest("[data-f]");if(b)flav(+b.dataset.f)};
-flav(Math.max(0,x.s.findIndex(f=>FOTOS[chave(x)+"|"+f[0]])))}else{$("pFlav").innerHTML="";showOpts()}
+if(x.s.length<2)flav(0);else{const fp=x.s.find(f=>FOTOS[chave(x)+"|"+f[0]]);if(!fotos(chave(x)).length&&fp)photo(chave(x)+"|"+fp[0]);opts=null;$("pOpts").hidden=$("pOptT").hidden=true;$("pOpts").innerHTML="";$("pPrice").textContent=(new Set(x.s.flatMap(f=>f[1]).map(o=>o[1])).size>1?"a partir de ":"")+"R$ "+x.p;escolha.o=null;escolha.p=null;setWa()}}else{$("pFlav").innerHTML="";showOpts()}
 FUNDO().forEach(el=>el.inert=true);$("sheet").hidden=false;$("panel").scrollTop=0;document.querySelector("#panel .pbody").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus()}
 const FUNDO=()=>[...document.querySelectorAll("body>header,body>.bar,body>main,body>section,body>footer,#topo")];
 function hide(){FUNDO().forEach(el=>el.inert=false);$("sheet").hidden=true;document.body.style.overflow="";if(last)last.focus()}
