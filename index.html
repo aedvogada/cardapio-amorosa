@@ -746,6 +746,7 @@ const ALERG={
 "1:Cento de salgados coquetel":[[M,"risole de camarão"]],
 "1:Prato com 23 canudinhos":[[M,"recheio de camarão"]],
 "1:Cento de bolinho de bacalhau":[[X]],
+"1:Doce Lanche":[[O,"cajuzinho"]],
 "1:Bandeja com 10 doces":[["pode conter oleaginosas","cajuzinho"]],
 "1:Prato de doces":[["pode conter oleaginosas","cajuzinho"]],
 "1:Bombom embalado":[[O,"sabor castanha"]],
@@ -795,7 +796,7 @@ if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}
 else if(ch==='"')q=true;else if(ch===","){r.push(v);v=""}else if(ch==="\n"){r.push(v);R.push(r);r=[];v=""}else if(ch!=="\r")v+=ch}
 if(v||r.length){r.push(v);R.push(r)}return R};
 const precoTxt=v=>{v=String(v||"").replace(/R\$|\s/g,"");if(!/\d/.test(v))return null;
-const n=v.includes(",")?parseFloat(v.replace(/\./g,"").replace(",",".")):parseFloat(v);return isNaN(n)?null:n.toFixed(2).replace(".",",")};
+const n=v.includes(",")||/^\d{1,3}(\.\d{3})+$/.test(v)?parseFloat(v.replace(/\./g,"").replace(",",".")):parseFloat(v);return isNaN(n)?null:n.toFixed(2).replace(".",",")};
 // Linhas da planilha -> categorias de cada aba (mesmo formato de S) e disponibilidade
 function daPlanilha(R){
 const sa=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -858,9 +859,11 @@ const menor=L=>L.slice().sort((a,b)=>num(a[1])-num(b[1]))[0][1];
 // Lista única de produtos. Item: [nome, preço, descrição, opções, sabores, resumo, itens]
 const all=[];
 S.forEach((s,si)=>s.c.forEach((c,ci)=>c.i.forEach((it,ii)=>{const[n,p,d,o,sab,r,L]=it;
-all.push({si,ci,id:`${si}-${ci}-${ii}`,n,cat:c.n,oc:c.orig?c.orig[ii]:c.n,d:d||"",o:o||null,s:sab||null,r:r||"",L:L||null,p:p||(sab?menor(sab.flatMap(f=>f[1])):menor(o))})})));
+all.push({si,ci,id:`${si}-${ci}-${ii}`,n,cat:c.n,oc:c.orig?c.orig[ii]:c.n,d:d||"",o:o||null,s:sab||null,r:r||"",L:L||null,p:p||(sab?menor(sab.flatMap(f=>f[1])):o?menor(o):null)})})));
 all.forEach(x=>{const d=NOME[x.si+":"+x.cat+"/"+x.n];if(d)x.dn=d});
 const nm=x=>x.dn||x.n;
+// Produto sem preço na planilha (vazio ou em texto) aparece como "Sob consulta"
+const reais=p=>p?"R$ "+p:"Sob consulta";
 const chave=x=>{const k=x.si+":"+x.oc+"/"+x.n;return k in FOTOS||k in ALERG?k:x.si+":"+x.n};
 const fotos=k=>FOTOS[k]||[];
 const thumbSrc=x=>fotos(chave(x))[0]||(x.s?x.s.map(f=>fotos(chave(x)+"|"+f[0])[0]).find(Boolean):null);
@@ -889,6 +892,8 @@ const busca=q=>{const Q=pals(q);if(!Q.length)return{ok:new Set(all),aprox:false}
 if(!PW)PW=new Map(all.map(x=>[x,pals([x.n,x.dn||"",x.d,x.cat,x.r,...(x.o||[]).map(o=>o[0]),...(x.s||[]).map(f=>f[0]),...(x.L||[])].join(" "))]));
 const achar=f=>new Set(all.filter(x=>Q.every(q=>PW.get(x).some(w=>f(q,w)))));
 const ex=achar((q,w)=>w.includes(q));if(ex.size)return{ok:ex,aprox:false};
+// Palavras do nome escritas juntas: "kitkat" acha "Kit Kat"
+const jt=new Set(all.filter(x=>{const w=pals(nm(x)),J=w.slice(1).map((b,i)=>w[i]+b);return Q.every(q=>PW.get(x).some(p=>p.includes(q))||q.length>4&&J.some(j=>j.includes(q)))}));if(jt.size)return{ok:jt,aprox:false};
 return{ok:achar((q,w)=>w.includes(q)||parece(q,w)),aprox:true}};
 
 const NATAL_HERO=POS_NATAL
@@ -914,7 +919,7 @@ if(POS_ANO_NOVO&&$("fimAno"))$("fimAno").hidden=true;
 function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>POS_ANO_NOVO&&i===ABA_NATAL?"":`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="list" tabindex="${i===tab?0:-1}"><span class="tl">${e(s.t)}</span><span class="ts">${e(s.ts||s.t)}</span></button>`).join("");$("list").setAttribute("aria-labelledby","tab"+tab)}
 function card(x){const th=thumbSrc(x),a=alerg(x),precos=new Set((x.s?x.s.flatMap(f=>f[1]):x.o||[]).map(o=>o[1]));
 const sz=x.s?`<span class="sz">${x.s.length} ${x.si===ABA_NATAL?(x.s.length>1?"modelos":"modelo"):x.si===2?(x.s.length>1?"opções":"opção"):x.s.length>1?"sabores":"sabor"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":e(x.o[0][0])}</span>`:"";
-return`<button type="button" class="item${th?"":" np"}" data-id="${x.id}"><span><span class="nm">${e(nm(x))}<span class="go" aria-hidden="true"> ›</span></span>${x.r||x.d?`<span class="ds">${e(x.r||x.d)}</span>`:""}<span class="mt"><span class="pr">${x.n==="Bolos artísticos"||precos.size>1?"a partir de ":""}R$ ${e(x.p)}</span>${sz}${etiqueta(x)}</span>${a?`<span class="alg">${algTxt(a)}</span>`:""}</span>${th?`<span class="ph"><img src="${e(th)}" alt="" loading="lazy" style="object-position:${pos(th)}"></span>`:""}</button>`}
+return`<button type="button" class="item${th?"":" np"}" data-id="${x.id}"><span><span class="nm">${e(nm(x))}<span class="go" aria-hidden="true"> ›</span></span>${x.r||x.d?`<span class="ds">${e(x.r||x.d)}</span>`:""}<span class="mt"><span class="pr">${x.n==="Bolos artísticos"&&x.p||precos.size>1?"a partir de ":""}${e(reais(x.p))}</span>${sz}${etiqueta(x)}</span>${a?`<span class="alg">${algTxt(a)}</span>`:""}</span>${th?`<span class="ph"><img src="${e(th)}" alt="" loading="lazy" style="object-position:${pos(th)}"></span>`:""}</button>`}
 function render(){
 const q=$("q").value.trim(),s=S[tab],B=busca(q);
 const items=all.filter(x=>x.si===tab&&(!q||B.ok.has(x)&&x.cat!=="Mais pedidos"));
@@ -932,7 +937,9 @@ if(on){const l=on.offsetLeft-C.offsetLeft-(C.clientWidth-on.offsetWidth)/2;C.scr
 const spy=()=>{const L=[...document.querySelectorAll("section.cat")];if(!L.length)return;const top=$("list").getBoundingClientRect().top>innerHeight?null:document.querySelector(".bar").getBoundingClientRect().bottom+24;
 if(top===null)return;let a=null;for(const s of L){if(s.getBoundingClientRect().top<=top)a=s;else break}chipOn(a?a.id:null)};
 let spyT=0;addEventListener("scroll",()=>{if(!spyT)spyT=requestAnimationFrame(()=>{spyT=0;spy()})},{passive:true});
-const chipsFade=()=>{const C=$("chips");C.classList.toggle("mais",C.scrollLeft+C.clientWidth<C.scrollWidth-4)};
+// A barra muda de altura conforme as categorias: o espaço da rolagem acompanha
+const espaco=()=>{document.documentElement.style.scrollPaddingTop=document.querySelector(".bar").offsetHeight+3+"px"};
+const chipsFade=()=>{espaco();const C=$("chips");C.classList.toggle("mais",C.scrollLeft+C.clientWidth<C.scrollWidth-4)};
 $("chips").addEventListener("scroll",chipsFade,{passive:true});addEventListener("resize",chipsFade);
 
 // Galeria do painel: a altura acompanha a foto que está na tela, inclusive enquanto desliza
@@ -958,20 +965,23 @@ const GEN=new Set(["Unidade","Cesta","Kit","Caixa"]);
 const setWa=()=>{const x=atual;if(!x)return;const orc=x.n==="Bolos artísticos";
 const det=[escolha.f,escolha.o&&!GEN.has(escolha.o)?escolha.o:null].filter(Boolean).join(", ");
 const loja=x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL&&(soNatal(x)||/^Natal/.test(escolha.f||""));
-const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):loja?"Olá, tudo bem? Vocês têm à pronta entrega: "+nm(x)+(det?" ("+det+")":"")+"?":"Olá, tudo bem? Gostaria de fazer uma encomenda: "+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
-if(x.si===ABA_NATAL){$("pWa").textContent=loja?"Falar no WhatsApp":"Pedir pelo WhatsApp";if(FIM_ENC_NATAL&&!POS_NATAL)$("pAviso").textContent=loja?"Produto de Natal à pronta entrega nas lojas até 24/12, enquanto durar o estoque. Pergunte no WhatsApp da Unidade Gentil se ainda tem.":"Encomenda de Ano Novo pelo WhatsApp da Unidade Gentil, até 31/12. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço)."}
+// Sem versão "Natal" ou "Ano Novo" (Panetone, Macarons...): até 24/12 serve para os dois, então a mensagem não fala em encomenda
+const ambos=x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL&&!loja&&!/^Ano Novo/.test(escolha.f||"");
+const txt=orc?"Olá! Gostaria de um orçamento: "+nm(x):loja?"Olá, tudo bem? Vocês têm à pronta entrega: "+nm(x)+(det?" ("+det+")":"")+"?":"Olá, tudo bem? Gostaria de "+(ambos?"pedir: ":"fazer uma encomenda: ")+nm(x)+(det?" ("+det+")":"")+(escolha.p?" · R$ "+escolha.p:"");
+if(x.si===ABA_NATAL){$("pWa").textContent=loja?"Falar no WhatsApp":"Pedir pelo WhatsApp";if(FIM_ENC_NATAL&&!POS_NATAL)$("pAviso").textContent=loja?"Produto de Natal à pronta entrega nas lojas até 24/12, enquanto durar o estoque. Pergunte no WhatsApp da Unidade Gentil se ainda tem.":ambos?"À pronta entrega nas lojas até 24/12, enquanto durar o estoque. Para o Ano Novo, encomende até 31/12. A mensagem do WhatsApp já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço).":"Encomenda de Ano Novo pelo WhatsApp da Unidade Gentil, até 31/12. A mensagem já vai com o produto: complete com o dia e diga se vai buscar ou se quer entrega (com o endereço)."}
 $("pWa").href="https://wa.me/5591984181505?text="+encodeURIComponent(txt);
 const falta=x.s&&x.s.length>1&&escolha.f==null?"pFlav":x.o&&x.o.length>1&&escolha.o==null||x.s&&escolha.f!=null&&x.s.find(f=>f[0]===escolha.f)[1].length>1&&escolha.o==null?"pOpts":null;
-faltaEm=falta;$("pWa").classList.toggle("falta",!!falta);if(falta){$("pWa").removeAttribute("href");$("pWa").textContent=falta==="pFlav"?$("pFlT").textContent:x.si===2?"Escolha a opção":"Escolha o tamanho"}
+const opcoes=x.s?(x.s.find(f=>f[0]===escolha.f)||[])[1]:x.o;
+faltaEm=falta;$("pWa").classList.toggle("falta",!!falta);if(falta){$("pWa").removeAttribute("href");$("pWa").textContent=falta==="pFlav"?$("pFlT").textContent:x.si===2||!(opcoes||[]).some(o=>/\d/.test(o[0]))?"Escolha a opção":"Escolha o tamanho"}
 else if(x.si!==ABA_NATAL&&$("pWa").dataset.txt)$("pWa").textContent=$("pWa").dataset.txt};
 let faltaEm=null;
 $("pWa").addEventListener("click",ev=>{if(!faltaEm)return;ev.preventDefault();const g=$(faltaEm);g.scrollIntoView({behavior:"smooth",block:"center"});g.classList.remove("pisca");void g.offsetWidth;g.classList.add("pisca");const b=g.querySelector("button");if(b)b.focus({preventScroll:true})});
 function open(id){
 const x=all.find(a=>a.id===id);if(!x)return;atual=x;escolha={f:null,o:null,p:null};
 medir("view_item",{items:[{item_id:S[x.si].id+"/"+x.n,item_name:nm(x),item_category:S[x.si].t,item_category2:x.oc}]});
-if($("sheet").hidden)last=document.activeElement;
+if($("sheet").hidden){last=document.activeElement;if(!noHist())try{history.pushState({painel:1},"")}catch(_){}}
 const its=inteiras(x);["pInt","pInt2"].forEach((b,i)=>{const r=its[i];$(b).hidden=!r;if(!r)return;const it=r.it;
-$(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de R$ ":" R$ ")+it.p;$(b).onclick=()=>open(it.id)});
+$(b).textContent=(r.lb||(it.n.startsWith("Bolo")?"Quer o bolo inteiro?":it.n.startsWith("Pão")?"Quer o pão inteiro?":"Quer a torta inteira?"))+(it.o&&it.o.length>1?" A partir de ":" ")+reais(it.p);$(b).onclick=()=>open(it.id)});
 photo(chave(x));
 $("pCat").textContent=x.oc;$("pName").textContent=nm(x);
 const extra=x.si===1&&DISP[x.n]?(DISP[x.n]==="P"?"À pronta entrega. Confirme pelo WhatsApp antes de buscar":"Encomende até "+prazo(x.n)+" antes. Pagamento antecipado")+".":x.si===2?"Encomende até 24h antes. Pagamento antecipado.":x.si===ABA_NATAL&&FIM_ENC_NATAL&&!POS_NATAL?natalTxt(x)+".":"";
@@ -983,7 +993,7 @@ let opts=x.o;
 const pick=i=>{[...$("pOpts").children].forEach((b,j)=>b.setAttribute("aria-checked",j===i));$("pPrice").textContent=(opts.length<2&&x.o?opts[i][0]+" · ":"")+"R$ "+opts[i][1];escolha.o=opts[i][0];escolha.p=opts[i][1];setWa()};
 const showOpts=()=>{const v=!opts||opts.length<2;$("pOpts").hidden=v;$("pOptT").hidden=v;
 if(opts){$("pOpts").innerHTML=opts.map((o,i)=>`<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${e(o[0])}</span><b>R$ ${e(o[1])}</b></button>`).join("");if(opts.length<2)pick(0);else{const ps=new Set(opts.map(o=>o[1]));$("pPrice").textContent=(ps.size>1?"a partir de ":"")+"R$ "+menor(opts);escolha.o=null;escolha.p=null;setWa()}}
-else{$("pOpts").innerHTML="";$("pPrice").textContent=(x.n==="Bolos artísticos"?"a partir de ":"")+"R$ "+x.p;escolha.o=null;escolha.p=x.n==="Bolos artísticos"?null:x.p;setWa()}};
+else{$("pOpts").innerHTML="";$("pPrice").textContent=(x.n==="Bolos artísticos"&&x.p?"a partir de ":"")+reais(x.p);escolha.o=null;escolha.p=x.n==="Bolos artísticos"?null:x.p;setWa()}};
 $("pOpts").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
 const showList=L=>{$("pList").hidden=!L;$("pList").innerHTML=L?L.map(t=>`<li>${e(t)}</li>`).join(""):""};
 // WhatsApp da Unidade Gentil, com o nome do produto na mensagem
@@ -1004,15 +1014,20 @@ if(x.s.length<2)flav(0);else{const fp=x.s.find(f=>FOTOS[chave(x)+"|"+f[0]]);if(!
 FUNDO().forEach(el=>el.inert=true);$("sheet").hidden=false;$("panel").scrollTop=0;document.querySelector("#panel .pbody").scrollTop=0;fit();document.body.style.overflow="hidden";$("x").focus()}
 const FUNDO=()=>[...document.querySelectorAll("body>header,body>.bar,body>main,body>section,body>footer,#topo")];
 function hide(){FUNDO().forEach(el=>el.inert=false);$("sheet").hidden=true;document.body.style.overflow="";if(last)last.focus()}
-const close=hide;
+// O painel entra no histórico: o botão "voltar" do celular fecha o painel em vez de sair do site
+const noHist=()=>!!(history.state&&history.state.painel);
+const close=()=>{if(noHist())history.back();else hide()};
+addEventListener("popstate",()=>{if(!$("sheet").hidden)hide()});
 
 
 // Eventos
 $("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(!b)return;const antes=tab;tab=+b.id.slice(3);if(tab!==antes)medir("select_content",{content_type:"aba",content_id:S[tab].t});try{history.replaceState(null,"","#"+S[tab].id)}catch(_){}renderTabs();render();chipsFade();scrollTo({top:0})});
+// Link de aba (#natal etc.) aberto com o site já carregado
+addEventListener("hashchange",()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1)),b=i>=0&&i!==tab&&$("tab"+i);if(b)b.click()});
 $("tabs").addEventListener("keydown",ev=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(ev.key))return;const T=[...$("tabs").querySelectorAll("[role=tab]")];
 T.sort((a,b)=>getComputedStyle(a).order-getComputedStyle(b).order);const i=T.indexOf(document.activeElement);if(i<0)return;ev.preventDefault();
 const n=ev.key==="Home"?0:ev.key==="End"?T.length-1:(i+(ev.key==="ArrowRight"?1:-1)+T.length)%T.length;T[n].click();$(T[n].id).focus()});
-$("chips").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;chipOn(b.dataset.go);const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:suave()})});
+$("chips").addEventListener("click",ev=>{const b=ev.target.closest("[data-go]");if(!b)return;espaco();chipOn(b.dataset.go);const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:suave()})});
 $("list").addEventListener("click",ev=>{if(ev.target.closest("[data-unidades]")){$("unidades").scrollIntoView({behavior:"smooth"});return}if(ev.target.closest("[data-limpar]")){$("q").value="";render();$("q").focus();return}const t=ev.target.closest("[data-tab]");if(t){$("tab"+t.dataset.tab).click();return}const b=ev.target.closest(".item");if(b)open(b.dataset.id)});
 $("q").addEventListener("input",()=>{render();chipsFade()});
 $("x").addEventListener("click",close);$("ok").addEventListener("click",close);
