@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardápio Amorosa</title>
-<meta name="description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, com encomendas de Natal e Ano Novo. Peça pelo WhatsApp.">
+<meta name="description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, à pronta entrega ou por encomenda. Peça pelo WhatsApp.">
 <meta name="theme-color" content="#faf8f2">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Amorosa">
 <meta property="og:title" content="Cardápio Amorosa">
-<meta property="og:description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, com encomendas de Natal e Ano Novo. Peça pelo WhatsApp.">
+<meta property="og:description" content="Cardápio digital da Amorosa: bolos, tortas, salgados, pães, doces, cestas e kits, à pronta entrega ou por encomenda. Peça pelo WhatsApp.">
 <meta property="og:url" content="https://cardapio.doceriaamorosa.com/">
 <meta property="og:image" content="https://cardapio.doceriaamorosa.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -211,6 +211,8 @@ body.com-aviso{padding-bottom:var(--aviso,130px)}
 .nt-hero h2{font-size:clamp(34px,9vw,46px);color:var(--fundo)}
 .nt-hero p{margin:0 auto;max-width:34ch;color:#e9e3cc;font-size:15px}
 .nt-hero .wa{border:0;cursor:pointer;margin-top:12px;background:var(--fundo);color:var(--olive);font-size:15px;padding:12px 18px;position:relative;z-index:1}
+/* Capa de Ano Novo em telas largas: foto de um lado, texto do outro, para o topo do bolo aparecer inteiro */
+@media(min-width:600px){.nt-an{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0}.nt-an .nt-topo{margin:0}.nt-an .nt-capa{aspect-ratio:4/3;max-height:none;object-position:50% 0}.nt-an .nt-topo h2{font-size:clamp(28px,4vw,40px)}.nt-an .nt-lado{padding:22px 24px}}
 .nt-como{margin:14px 0 0;border:1px solid var(--ouro);border-radius:6px;padding:16px 18px;background:#fff}
 .nt-como h3{font-size:24px;margin:0 0 6px}
 .nt-como ol{margin:0;padding-left:1.3em}
@@ -839,11 +841,14 @@ const ABA_NATAL=3;
 const HOJE=(()=>{const m=/[?&]dia=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);return m?new Date(+m[1],m[2]-1,+m[3]):new Date()})();
 const FIM_ENC_NATAL=HOJE>=new Date(2026,11,22); // a partir de 22/12: encomendas de Natal encerradas; Natal à pronta entrega na loja; saem os bolos artísticos de Natal
 const POS_NATAL=HOJE>=new Date(2026,11,25);   // a partir de 25/12 (loja fechada): sai o que é só de Natal, fica Ano Novo
-const POS_ANO_NOVO=HOJE>=new Date(2027,0,2);  // a partir de 02/01/2027: some a aba e o aviso de fim de ano
+const POS_ANO_NOVO=HOJE>=new Date(2027,0,1);  // a partir de 01/01/2027 (loja fechada): some a aba
+const FIM_AVISO=HOJE>=new Date(2027,0,2);     // a partir de 02/01/2027: some o aviso de fim de ano
 // Produtos só de Natal (saem em 25/12). Opções que começam com "Natal" também saem.
 const SO_NATAL=new Set(["Rosca natalina","Bolo Kit Kat Papai Noel","Bolo Kit Kat Árvore de Natal","Bolo Feliz Natal","Bolo Sagrada Família","Bolo Árvore de Natal"]);
+// Produtos com foto e decoração de Natal: também saem da aba Ano Novo (continuam em Para levar os que já estão lá)
+const SEM_ANO_NOVO=new Set(["Pirulito de suspiro","Espeto decorado","Pirulito alfajor","Cone de suspiro","Macarons","Coração de brigadeiros"]);
 if(POS_NATAL){const N=S[ABA_NATAL];N.t=N.ts="Ano Novo";
-N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
+N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0])&&!SEM_ANO_NOVO.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
 N.c=N.c.filter(c=>c.i.length)}
 else if(FIM_ENC_NATAL){const N=S[ABA_NATAL];N.c=N.c.filter(c=>c.n!=="Bolos artísticos")}
 const lista=v=>v?v.split(" ").map(n=>"fotos/"+n+".jpg"):[];
@@ -892,7 +897,7 @@ const ex=achar((q,w)=>w.includes(q));if(ex.size)return{ok:ex,aprox:false};
 return{ok:achar((q,w)=>w.includes(q)||parece(q,w)),aprox:true}};
 
 const NATAL_HERO=POS_NATAL
-?`<div class="nt-hero"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div>
+?`<div class="nt-hero nt-an"><div class="nt-topo"><img class="nt-capa" src="fotos/natal-an-mini-1.jpg" alt="Mini bolo de Ano Novo da Amorosa"><h2>Ano Novo Amorosa</h2></div><div class="nt-lado"><p>Bolos, lembranças e delícias para a sua virada.</p><a class="wa" href="https://wa.me/5591984181505?text=${encodeURIComponent("Olá! Quero fazer uma encomenda de Ano Novo.")}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div></div>
 <div class="nt-como"><h3>Como encomendar</h3><ol><li>Escolha os produtos abaixo.</li><li>Chame a Unidade Gentil no WhatsApp.</li></ol>
 <p class="nt-prazo">Encomendas de Ano Novo até <b>31/12/2026</b>, enquanto durar o estoque.</p>
 <p class="nt-prazo">Fechado em ${HOJE<new Date(2026,11,26)?"<b>25/12</b> e ":""}<b>01/01/2027</b>. Dia <b>31/12</b>: horário normal.</p></div>`
@@ -910,7 +915,7 @@ const NATAL_HERO=POS_NATAL
 
 const hi=S.findIndex(s=>s.id===location.hash.slice(1));
 let tab=hi>=0&&!(POS_ANO_NOVO&&hi===ABA_NATAL)?hi:POS_ANO_NOVO?0:ABA_NATAL;
-if(POS_ANO_NOVO&&$("fimAno"))$("fimAno").hidden=true;
+if(FIM_AVISO&&$("fimAno"))$("fimAno").hidden=true;
 function renderTabs(){$("tabs").innerHTML=S.map((s,i)=>POS_ANO_NOVO&&i===ABA_NATAL?"":`<button type="button" role="tab" id="tab${i}" aria-selected="${i===tab}" aria-controls="list" tabindex="${i===tab?0:-1}"><span class="tl">${e(s.t)}</span><span class="ts">${e(s.ts||s.t)}</span></button>`).join("");$("list").setAttribute("aria-labelledby","tab"+tab)}
 function card(x){const th=thumbSrc(x),a=alerg(x),precos=new Set((x.s?x.s.flatMap(f=>f[1]):x.o||[]).map(o=>o[1]));
 const sz=x.s?`<span class="sz">${x.s.length} ${x.si===ABA_NATAL?(x.s.length>1?"modelos":"modelo"):x.si===2?(x.s.length>1?"opções":"opção"):x.s.length>1?"sabores":"sabor"}</span>`:x.o?`<span class="sz">${x.o.length>1?x.o.length+" opções":e(x.o[0][0])}</span>`:"";
