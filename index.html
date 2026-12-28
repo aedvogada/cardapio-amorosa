@@ -845,10 +845,8 @@ const POS_ANO_NOVO=HOJE>=new Date(2027,0,1);  // a partir de 01/01/2027 (loja fe
 const FIM_AVISO=HOJE>=new Date(2027,0,2);     // a partir de 02/01/2027: some o aviso de fim de ano
 // Produtos só de Natal (saem em 25/12). Opções que começam com "Natal" também saem.
 const SO_NATAL=new Set(["Rosca natalina","Bolo Kit Kat Papai Noel","Bolo Kit Kat Árvore de Natal","Bolo Feliz Natal","Bolo Sagrada Família","Bolo Árvore de Natal"]);
-// Produtos com foto e decoração de Natal: também saem da aba Ano Novo (continuam em Para levar os que já estão lá)
-const SEM_ANO_NOVO=new Set(["Pirulito de suspiro","Espeto decorado","Pirulito alfajor","Cone de suspiro","Macarons","Coração de brigadeiros"]);
 if(POS_NATAL){const N=S[ABA_NATAL];N.t=N.ts="Ano Novo";
-N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0])&&!SEM_ANO_NOVO.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
+N.c.forEach(c=>{c.i=c.i.filter(it=>!SO_NATAL.has(it[0]));c.i.forEach(it=>{if(it[4])it[4]=it[4].filter(f=>!/^Natal/.test(f[0]))});if(c.n==="Lembranças natalinas")c.n="Lembranças"});
 N.c=N.c.filter(c=>c.i.length)}
 else if(FIM_ENC_NATAL){const N=S[ABA_NATAL];N.c=N.c.filter(c=>c.n!=="Bolos artísticos")}
 const lista=v=>v?v.split(" ").map(n=>"fotos/"+n+".jpg"):[];
