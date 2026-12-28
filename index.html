@@ -254,7 +254,7 @@ body.com-aviso{padding-bottom:var(--aviso,130px)}
 
 <section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden><div>
 <div><p>Usamos cookies do Google Analytics para contar visitas e melhorar o cardápio. Você aceita?</p>
-<div id="cTexto" hidden><p>O Google Analytics mostra quantas pessoas visitam o cardápio, de onde vêm, que aparelho usam e quais produtos e botões tocam. Não pedimos seu nome nem telefone. Os cookies ficam no aparelho por até 2 anos. Se você recusar, o cardápio funciona igual. Para mudar de ideia, toque em "Preferências de cookies" no fim da página. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados</a></p></div></div>
+<div id="cTexto" hidden><p>O Google Analytics mostra quantas pessoas visitam o cardápio, de onde vêm, que aparelho usam e quais produtos e botões tocam. Não pedimos seu nome nem telefone. Os cookies ficam no aparelho por até 2 anos. Se você recusar, o cardápio funciona igual. Mesmo assim, contamos o total de visitas com o Cloudflare, que não usa cookies nem identifica você. Para mudar de ideia, toque em "Preferências de cookies" no fim da página. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados</a></p></div></div>
 <div class="cbts"><button type="button" id="cMais" aria-expanded="false" aria-controls="cTexto">Saiba mais</button><button type="button" id="cNao">Recusar</button><button type="button" id="cSim">Aceitar</button></div>
 </div></section>
 
@@ -1042,5 +1042,8 @@ renderTabs();render();chipsFade();
 }
 }
 </script>
+<!-- Cloudflare Web Analytics: conta todas as visitas, sem cookies, inclusive de quem recusa o Google Analytics. "spa": false evita contar troca de aba como nova visualização -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39d549c02d034ff58242f41b6b43168c", "spa": false}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
